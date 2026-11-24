@@ -102,7 +102,8 @@ end)
 Each callback gets the text the one before it left, so several mods can add to the same text.
 
 The first `on_describe` places the hook it needs in the game. Before loader 2.35.0 a mod called
-`rq.skill.install()` first; old mods still do, and it does no harm.
+`rq.skill.install()` first. That call is deprecated since 2.70.0: it still works, and
+`logs\rqmod.log` notes the mod that makes it, so leave it out.
 
 ## 5. Watch a fight
 

@@ -22,7 +22,7 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.chest.install`](#rqchestinstall) | Patches the red chest's roll. |
+| ~~[`rq.chest.install`](#rqchestinstall)~~ | *Deprecated.* Patches the red chest's roll. |
 | [`rq.chest.get`](#rqchestget) | Reads a number kept for this session, such as a pity count. |
 | [`rq.chest.set`](#rqchestset) | Keeps a number for this session. |
 
@@ -32,7 +32,9 @@ end)
 rq.chest.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: `rq.chest.on_attempt` and `on_result` place the patch. It keeps working in every 2.x.
 
 Patches the red chest's roll.
 

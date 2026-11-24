@@ -22,6 +22,8 @@ The page buttons are a mod's own: `install{ buttons = false }`, then `rq.gamebut
 `"skill-window"` group that set the page and call `rq.skilllist.refresh`. `install()` with no
 options adds two such entries for the mod, Previous Page and Next Page (`<mod id>.skilllist-prev`
 and `-next`), for mods made before 2.17.0; `on_page` greys them and `on_buttons` gets their ids.
+Those two buttons, with `on_page` and `on_buttons`, are deprecated since 2.70.0; they keep working
+in every 2.x.
 
 ```lua
 rq.skilllist.install({ buttons = false })
@@ -50,7 +52,7 @@ rq.gamebutton.add({ group = "skill-window", id = "next", label = "Next Page",
 rq.skilllist.install(opts) -> boolean
 ```
 
-`since 0.2.0` `changed 2.17.0` `changed 2.18.0`
+`since 0.2.0` `changed 2.17.0` `changed 2.18.0` `changed 2.70.0`
 
 Turns the paged list on, and with `buttons` adds Previous Page and Next Page.
 
@@ -64,7 +66,7 @@ entries were added (before, they always took the first row).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `opts` *(optional)* | `{buttons?: boolean}` | `buttons = false` leaves out Previous Page and Next Page, for a mod that makes its own with `rq.gamebutton`. Default true. |
+| `opts` *(optional)* | `{buttons?: boolean}` | `buttons = false` leaves out Previous Page and Next Page, for a mod that makes its own with `rq.gamebutton`. Default true; the buttons it adds are deprecated since 2.70.0. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
@@ -73,6 +75,8 @@ entries were added (before, they always took the first row).
 > Changed in 2.17.0: `opts.buttons`; the buttons are at y 660 (were 652), under the list's picture.
 
 > Changed in 2.18.0: The buttons are the calling mod's `"skill-window"` entries, placed in the order
+
+> Changed in 2.70.0: The buttons it adds without `buttons = false` are deprecated: make them with `rq.gamebutton`.
 
 ### rq.skilllist.set_page
 
@@ -145,8 +149,8 @@ Raises an error before `rq.skilllist.install`.
 | Name | Summary |
 | --- | --- |
 | [`rq.skilllist.on_open`](#rqskillliston_open) | Calls `fn` when the Potential Skills menu opens, after the page is set to 1 and before the grid is built. |
-| [`rq.skilllist.on_page`](#rqskillliston_page) | Calls `fn` to decide the page. |
-| [`rq.skilllist.on_buttons`](#rqskillliston_buttons) | Calls `fn` after each build of the list, with the ids of the Previous and Next that `install()` added. |
+| ~~[`rq.skilllist.on_page`](#rqskillliston_page)~~ | *Deprecated.* Calls `fn` to decide the page. |
+| ~~[`rq.skilllist.on_buttons`](#rqskillliston_buttons)~~ | *Deprecated.* Calls `fn` after each build of the list, with the ids of the Previous and Next that `install()` added. |
 
 ### rq.skilllist.on_open
 
@@ -179,7 +183,9 @@ built.
 rq.skilllist.on_page(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 2.18.0` `changed 0.23.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 0.14.0` `changed 2.18.0` `changed 0.23.0`
+
+> **Deprecated since 2.70.0.** Make the page buttons with `rq.gamebutton` (group `"skill-window"`) and `rq.skilllist.set_page`, as the example under `rq.skilllist` does: `on_page` decides only the Previous and Next that `install` adds. It keeps working in every 2.x.
 
 Calls `fn` to decide the page.
 
@@ -208,7 +214,9 @@ stays between 1 and the page count.
 rq.skilllist.on_buttons(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 2.18.0` `changed 0.23.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 0.14.0` `changed 2.18.0` `changed 0.23.0`
+
+> **Deprecated since 2.70.0.** Make the page buttons with `rq.gamebutton` (group `"skill-window"`) and `rq.skilllist.set_page`, as the example under `rq.skilllist` does: each `rq.gamebutton` entry is already an agent control. It keeps working in every 2.x.
 
 Calls `fn` after each build of the list, with the ids of the Previous and Next that `install()` added.
 

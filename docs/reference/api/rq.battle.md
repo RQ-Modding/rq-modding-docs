@@ -23,7 +23,7 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.battle.install`](#rqbattleinstall) | Installs the ally skill select hooks. |
+| ~~[`rq.battle.install`](#rqbattleinstall)~~ | *Deprecated.* Installs the ally skill select hooks. |
 | [`rq.battle.familiar`](#rqbattlefamiliar) | Returns the familiar in the current fight. |
 | [`rq.battle.escape`](#rqbattleescape) | Returns the escape chance of the current fight. |
 | [`rq.battle.set_escape`](#rqbattleset_escape) | Sets the escape chance of the current fight. |
@@ -32,7 +32,7 @@ end)
 | [`rq.battle.reveal_weakness`](#rqbattlereveal_weakness) | Shows enemies' weaknesses as the game's Weakness Search does. |
 | [`rq.battle.taunt`](#rqbattletaunt) | The ally the game's taunt names now, or nil. |
 | [`rq.battle.set_taunt`](#rqbattleset_taunt) | Names the ally the enemies aim at, as the game's taunt does, or clears it with nil. |
-| [`rq.battle.install_flame`](#rqbattleinstall_flame) | Installs the hooks the flame, the buffs and the marks need. |
+| ~~[`rq.battle.install_flame`](#rqbattleinstall_flame)~~ | *Deprecated.* Installs the hooks the flame, the buffs and the marks need. |
 | [`rq.battle.set_flame`](#rqbattleset_flame) | Shows or hides the enemies' "charging" flame on an ally. |
 | [`rq.battle.set_buff`](#rqbattleset_buff) | Adds, changes or removes a mod's buff on a character. |
 | [`rq.battle.set_rank_buff`](#rqbattleset_rank_buff) | Adds, changes or removes a buff that stays on a card, whoever stands there. |
@@ -63,7 +63,9 @@ end)
 rq.battle.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: `rq.battle.on_select_key`, `in_ally_select`, `actor` and `skill_usable` place the hooks. It keeps working in every 2.x.
 
 Installs the ally skill select hooks.
 
@@ -315,7 +317,9 @@ See also: [`rq.battle.taunt`](rq.battle.md#rqbattletaunt)
 rq.battle.install_flame() -> boolean
 ```
 
-`since 0.12.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.12.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: `rq.battle.set_flame` and `set_mark` place the hook. It keeps working in every 2.x.
 
 Installs the hooks the flame, the buffs and the marks need.
 

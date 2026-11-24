@@ -1,6 +1,6 @@
 # rq.quests
 
-`since 0.2.0`
+`since 0.2.0` `changed 2.70.0`
 
 Lists the quests and follows them: clears, endings, quest moments and state.
 
@@ -242,7 +242,7 @@ rq.quests.refresh() -- Take greys if that was the last one
 rq.quests.get(no) -> rq.QuestData
 ```
 
-`since 2.39.0` `changed 2.41.0` `changed 2.42.0`
+`since 2.39.0` `changed 2.41.0` `changed 2.42.0` `changed 2.70.0`
 
 Returns a quest's data, as the quest list shows it.
 
@@ -270,6 +270,8 @@ rq.log(q.name, q.difficulty, q.fame, #q.conditions, q.can_take)
 > Changed in 2.41.0: Takes a mod's quest's id; gives `text_id` and `main`. The description of `kind`'s
 
 > Changed in 2.42.0: Gives `map` for a mod's quest with a map.
+
+> Changed in 2.70.0: Gives the quest number as `no`; `id` is deprecated.
 
 See also: [`rq.quests.edit`](rq.quests.md#rqquestsedit)
 

@@ -39,7 +39,7 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 
 | Name | Summary |
 | --- | --- |
-| [`rq.chara.install`](#rqcharainstall) | Installs the hooks the skill and buy-list calls need. |
+| ~~[`rq.chara.install`](#rqcharainstall)~~ | *Deprecated.* Installs the hooks the skill and buy-list calls need. |
 | [`rq.chara.grant`](#rqcharagrant) | Gives a character a skill (`ＣＳ追加`). |
 | [`rq.chara.rank`](#rqchararank) | Returns a character's rank in a skill (`ＣＳ有無／ランク`). |
 | [`rq.chara.slots`](#rqcharaslots) | Lists the rows of a character's skill list that hold a skill. |
@@ -88,7 +88,9 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 rq.chara.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: the calls that need its hooks place them. It keeps working in every 2.x.
 
 Installs the hooks the skill and buy-list calls need.
 

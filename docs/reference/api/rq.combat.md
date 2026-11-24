@@ -23,7 +23,7 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.combat.install`](#rqcombatinstall) | Installs the hooks the combat callbacks need. |
+| ~~[`rq.combat.install`](#rqcombatinstall)~~ | *Deprecated.* Installs the hooks the combat callbacks need. |
 | [`rq.combat.rules`](#rqcombatrules) | Returns what a skill can do in a fight: crit, stun, poison and accuracy. |
 | [`rq.combat.set_rules`](#rqcombatset_rules) | Changes what a skill can do in a fight: its crit, stun or poison rule, in the fight and in `rq.combat.rules` together. |
 
@@ -33,7 +33,9 @@ end)
 rq.combat.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: the callbacks place the hooks. It keeps working in every 2.x.
 
 Installs the hooks the combat callbacks need.
 

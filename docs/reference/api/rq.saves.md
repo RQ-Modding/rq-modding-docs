@@ -24,7 +24,7 @@ if id then rq.saves.switch(id) end
 
 | Name | Summary |
 | --- | --- |
-| [`rq.saves.install`](#rqsavesinstall) | Wraps `T_Title@checkSelect` so `rq.saves.title` works. |
+| ~~[`rq.saves.install`](#rqsavesinstall)~~ | *Deprecated.* Wraps `T_Title@checkSelect` so `rq.saves.title` works. |
 | [`rq.saves.title`](#rqsavestitle) | Returns whether the title screen waits for a choice. |
 | [`rq.saves.active`](#rqsavesactive) | Returns the active profile's id. |
 | [`rq.saves.list`](#rqsaveslist) | Lists the profiles: the base first, then the others by creation time. |
@@ -47,7 +47,9 @@ if id then rq.saves.switch(id) end
 rq.saves.install() -> boolean
 ```
 
-`since 0.3.0`
+`deprecated 2.70.0` `since 0.3.0`
+
+> **Deprecated since 2.70.0.** Remove the call: the engine places the hook when the game starts. It keeps working in every 2.x.
 
 Wraps `T_Title@checkSelect` so `rq.saves.title` works.
 

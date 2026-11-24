@@ -15,7 +15,7 @@ Since 2.35.0 each call places the hooks it needs the first time (`rq.skill.insta
 
 | Name | Summary |
 | --- | --- |
-| [`rq.skill.install`](#rqskillinstall) | Wraps `スキル_説明文１`, the hover text on the status and fight screens, so `on_describe` can rewrite it, and the game's skill list at boot, so `define` and `patch` are applied. |
+| ~~[`rq.skill.install`](#rqskillinstall)~~ | *Deprecated.* Wraps `スキル_説明文１`, the hover text on the status and fight screens, so `on_describe` can rewrite it, and the game's skill list at boot, so `define` and `patch` are applied. |
 | [`rq.skill.get`](#rqskillget) | Returns a skill's fields. |
 | [`rq.skill.define`](#rqskilldefine) | Defines a new skill. |
 | [`rq.skill.patch`](#rqskillpatch) | Changes an existing skill, field by field. |
@@ -29,7 +29,9 @@ Since 2.35.0 each call places the hooks it needs the first time (`rq.skill.insta
 rq.skill.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: every `rq.skill` call places the hook. It keeps working in every 2.x.
 
 Wraps `スキル_説明文１`, the hover text on the status and fight screens, so `on_describe` can rewrite
 it, and the game's skill list at boot, so `define` and `patch` are applied.

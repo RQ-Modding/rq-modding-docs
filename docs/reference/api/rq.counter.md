@@ -18,7 +18,7 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.counter.install`](#rqcounterinstall) | Installs the patch `on_guard_counter` needs. |
+| ~~[`rq.counter.install`](#rqcounterinstall)~~ | *Deprecated.* Installs the patch `on_guard_counter` needs. |
 
 ### rq.counter.install
 
@@ -26,7 +26,9 @@ end)
 rq.counter.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: `rq.counter.on_guard_counter` places the patch. It keeps working in every 2.x.
 
 Installs the patch `on_guard_counter` needs.
 

@@ -1,6 +1,6 @@
 # rq
 
-`since 0.2.0`
+`since 0.2.0` `changed 2.70.0`
 
 The global table every mod uses to reach the game.
 
@@ -14,6 +14,11 @@ them from `rq.on_frame` or a callback. The queries `rq.units()`, `rq.items()`, `
 Every `on_*` call, `rq.on_frame` and `rq.ain.hook` return a function that removes the callback.
 It works at once, also from inside the callback, and calling it twice is harmless. Definitions
 (`define`, `edit`) are not callbacks and have no remover.
+
+A call or field marked deprecated keeps working in every 2.x. Its entry names what to use instead,
+an editor with the Lua language server strikes the call through, and the first time a mod makes a
+deprecated call, `logs\rqmod.log` gets one line naming the mod and the call. 3.0.0 removes only
+what a 2.x deprecated first, and keeps each removed call working where it can, with that line.
 
 ```lua
 local remove

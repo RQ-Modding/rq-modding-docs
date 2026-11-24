@@ -1,6 +1,6 @@
 # rq.orb
 
-`since 0.2.0` `changed 2.35.0`
+`since 0.2.0` `changed 2.35.0` `changed 2.70.0`
 
 The blue Recovery Spring on the map (`回復の泉`, object 203).
 
@@ -8,20 +8,21 @@ The engine patches the party heal inside `回復の泉処理`; Lua decides who h
 `on_heal`. The rest of the spring (Carolie, the flash, clearing the cell) stays the game's. The calls
 that write raise an error for a slot with no character.
 
-The other calls are older names for what `rq.party` and `rq.chara` do anywhere: `roster`,
-`get_state` and `set_state` are `rq.party.roster`, `state` and `set_state`; `full_heal` is
-`rq.chara.heal`; the HP and the status are `rq.chara.get` and `rq.chara.set`'s `hp`, `hp_max` and
-`status`. They stay. Since 2.35.0 each call places the spring's patch the first time; before, a
-call made without `rq.orb.install` read 0 and wrote nothing.
+The other calls are older names for what `rq.party` and `rq.chara` do anywhere, deprecated since
+2.70.0: `roster`, `get_state` and `set_state` are `rq.party.roster`, `state` and `set_state`;
+`full_heal` is `rq.chara.heal`; the HP and the status are `rq.chara.get` and `rq.chara.set`'s `hp`,
+`hp_max` and `status`. They keep working in every 2.x. Since 2.35.0 each call places the
+spring's patch the first time; before, a call made without `rq.orb.install` read 0 and wrote
+nothing.
 
 ```lua
 rq.orb.on_heal(function()
-  for _, m in ipairs(rq.orb.roster()) do
+  for _, m in ipairs(rq.party.roster()) do
     if m.state == 1 or m.state == 2 then
-      rq.orb.full_heal(m.iic)
+      rq.chara.heal(m.iic)
     elseif m.state == 3 then  -- revive the spent at 30%
-      rq.orb.set_state(m.iic, 2)
-      rq.orb.set_hp(m.iic, math.max(1, math.floor(m.max_hp * 3 / 10)))
+      rq.party.set_state(m.iic, 2)
+      rq.chara.set(m.iic, { hp = math.max(1, math.floor(m.hp_max * 3 / 10)) })
     end
   end
 end)
@@ -31,15 +32,15 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.orb.install`](#rqorbinstall) | Patches the spring's party heal so it calls `on_heal`. |
-| [`rq.orb.roster`](#rqorbroster) | Lists the roster members, slots 20 to 200 with a state other than 0. |
-| [`rq.orb.get_state`](#rqorbget_state) | Returns where a character is (`登録状態`). The same as `rq.party.state`. |
-| [`rq.orb.set_state`](#rqorbset_state) | Sets where a character is (`登録状態`), with no check. `rq.party.set_state` checks the move. |
-| [`rq.orb.set_status`](#rqorbset_status) | Sets a character's status (`状態変化`). The same as `rq.chara.set(iic, { status = n })`. |
-| [`rq.orb.get_hp`](#rqorbget_hp) | Returns a character's HP. The same as `rq.chara.get(iic).hp`. |
-| [`rq.orb.get_max_hp`](#rqorbget_max_hp) | Returns a character's most HP. The same as `rq.chara.get(iic).hp_max`. |
-| [`rq.orb.set_hp`](#rqorbset_hp) | Sets a character's HP. The same as `rq.chara.set(iic, { hp = n })`. |
-| [`rq.orb.full_heal`](#rqorbfull_heal) | Fills a character's HP (`Ｃ補給／体力`), also a downed character's. `rq.chara.heal` leaves the downed as they are, as the game's party heals do. |
+| ~~[`rq.orb.install`](#rqorbinstall)~~ | *Deprecated.* Patches the spring's party heal so it calls `on_heal`. |
+| ~~[`rq.orb.roster`](#rqorbroster)~~ | *Deprecated.* Lists the roster members, slots 20 to 200 with a state other than 0. |
+| ~~[`rq.orb.get_state`](#rqorbget_state)~~ | *Deprecated.* Returns where a character is (`登録状態`). The same as `rq.party.state`. |
+| ~~[`rq.orb.set_state`](#rqorbset_state)~~ | *Deprecated.* Sets where a character is (`登録状態`), with no check. `rq.party.set_state` checks the move. |
+| ~~[`rq.orb.set_status`](#rqorbset_status)~~ | *Deprecated.* Sets a character's status (`状態変化`). The same as `rq.chara.set(iic, { status = n })`. |
+| ~~[`rq.orb.get_hp`](#rqorbget_hp)~~ | *Deprecated.* Returns a character's HP. The same as `rq.chara.get(iic).hp`. |
+| ~~[`rq.orb.get_max_hp`](#rqorbget_max_hp)~~ | *Deprecated.* Returns a character's most HP. The same as `rq.chara.get(iic).hp_max`. |
+| ~~[`rq.orb.set_hp`](#rqorbset_hp)~~ | *Deprecated.* Sets a character's HP. The same as `rq.chara.set(iic, { hp = n })`. |
+| ~~[`rq.orb.full_heal`](#rqorbfull_heal)~~ | *Deprecated.* Fills a character's HP (`Ｃ補給／体力`), also a downed character's. `rq.chara.heal` leaves the downed as they are, as the game's party heals do. |
 
 ### rq.orb.install
 
@@ -47,7 +48,9 @@ end)
 rq.orb.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: every `rq.orb` call places the patch. It keeps working in every 2.x.
 
 Patches the spring's party heal so it calls `on_heal`.
 
@@ -66,7 +69,9 @@ call's error there when it cannot. Calling it still does no harm.
 rq.orb.roster(state) -> rq.OrbMember[]
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.party.roster`, whose rows give `hp_max` in the place of `max_hp`, and `status`. It keeps working in every 2.x.
 
 Lists the roster members, slots 20 to 200 with a state other than 0.
 
@@ -84,7 +89,9 @@ Lists the roster members, slots 20 to 200 with a state other than 0.
 rq.orb.get_state(iic) -> integer
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.party.state`. It keeps working in every 2.x.
 
 Returns where a character is (`登録状態`). The same as `rq.party.state`.
 
@@ -102,7 +109,9 @@ Returns where a character is (`登録状態`). The same as `rq.party.state`.
 rq.orb.set_state(iic, state)
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.party.set_state`, which checks the move. It keeps working in every 2.x.
 
 Sets where a character is (`登録状態`), with no check. `rq.party.set_state` checks the move.
 
@@ -117,7 +126,9 @@ Sets where a character is (`登録状態`), with no check. `rq.party.set_state` 
 rq.orb.set_status(iic, status)
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.chara.set(iic, { status = n })`. It keeps working in every 2.x.
 
 Sets a character's status (`状態変化`). The same as `rq.chara.set(iic, { status = n })`.
 
@@ -132,7 +143,9 @@ Sets a character's status (`状態変化`). The same as `rq.chara.set(iic, { sta
 rq.orb.get_hp(iic) -> integer
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.chara.get(iic).hp`. It keeps working in every 2.x.
 
 Returns a character's HP. The same as `rq.chara.get(iic).hp`.
 
@@ -150,7 +163,9 @@ Returns a character's HP. The same as `rq.chara.get(iic).hp`.
 rq.orb.get_max_hp(iic) -> integer
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.chara.get(iic).hp_max`. It keeps working in every 2.x.
 
 Returns a character's most HP. The same as `rq.chara.get(iic).hp_max`.
 
@@ -168,7 +183,9 @@ Returns a character's most HP. The same as `rq.chara.get(iic).hp_max`.
 rq.orb.set_hp(iic, hp)
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.chara.set(iic, { hp = n })`. It keeps working in every 2.x.
 
 Sets a character's HP. The same as `rq.chara.set(iic, { hp = n })`.
 
@@ -183,7 +200,9 @@ Sets a character's HP. The same as `rq.chara.set(iic, { hp = n })`.
 rq.orb.full_heal(iic)
 ```
 
-`since 0.2.0`
+`deprecated 2.70.0` `since 0.2.0`
+
+> **Deprecated since 2.70.0.** Use `rq.chara.heal`; for a downed character, `rq.chara.set(iic, { status = 0 })` first. It keeps working in every 2.x.
 
 Fills a character's HP (`Ｃ補給／体力`), also a downed character's. `rq.chara.heal` leaves the downed
 as they are, as the game's party heals do.

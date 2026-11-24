@@ -1,6 +1,10 @@
 # rq.OrbMember
 
-A roster member, from `rq.orb.roster`. `rq.party.roster` gives the same with `hp_max` and `status`.
+`deprecated 2.70.0`
+
+> **Deprecated since 2.70.0.** Use `rq.PartyMember`, the rows of `rq.party.roster`, with `hp_max` in the place of `max_hp`, and `status`. It keeps working in every 2.x.
+
+A roster member, from `rq.orb.roster`.
 
 ## Fields
 

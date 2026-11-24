@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.69.0.
+Loader version 2.70.0.
 
 ## Namespaces
 
@@ -183,7 +183,7 @@ Loader version 2.69.0.
 | [`rq.Offer`](types/rq.Offer.md) | A row `rq.chara.on_offer` adds to the skill buy list. |
 | [`rq.OfferCtx`](types/rq.OfferCtx.md) | What `rq.chara.on_offer` gets for the character whose buy list the game just filled. |
 | [`rq.OfferRow`](types/rq.OfferRow.md) | A row of the skill buy list, from `rq.chara.offers`. |
-| [`rq.OrbMember`](types/rq.OrbMember.md) | A roster member, from `rq.orb.roster`. `rq.party.roster` gives the same with `hp_max` and `status`. |
+| [`rq.OrbMember`](types/rq.OrbMember.md) | A roster member, from `rq.orb.roster`. |
 | [`rq.OrderUnit`](types/rq.OrderUnit.md) | One unit of a fight, as `rq.battle.on_order` lists it. |
 | [`rq.PartyMember`](types/rq.PartyMember.md) | A recruited character, from `rq.party.roster`. |
 | [`rq.PhysicalCtx`](types/rq.PhysicalCtx.md) | What `rq.combat.on_physical` gets for one physical hit. |
@@ -290,3 +290,33 @@ Loader version 2.69.0.
 | `rq.ImageFit` | `"stretch"\|"contain"\|"cover"\|"none"` |
 | `rq.GameButtonState` | `"button"\|"row"\|"aside"\|"hidden"` |
 | `rq.StatusPageMode` | `"party"\|"party-edit"\|"party-store"\|"battle-result"` |
+
+## Deprecated
+
+A deprecated call or field keeps working in every 2.x. The first time a mod makes a deprecated call, `logs\rqmod.log` gets one line naming the mod and the call. 3.0.0 removes only what a 2.x deprecated first, and keeps each removed call working where it can, with that line.
+
+| Entry | Deprecated in | Instead |
+| --- | --- | --- |
+| [`rq.OrbMember`](types/rq.OrbMember.md) | 2.70.0 | Use `rq.PartyMember`, the rows of `rq.party.roster`, with `hp_max` in the place of `max_hp`, and `status`. |
+| [`rq.Quest.id`](types/rq.Quest.md) | 2.70.0 | Use `no`: elsewhere a quest's `id` is the id of a quest a mod defined. |
+| [`rq.QuestData.id`](types/rq.QuestData.md) | 2.70.0 | Use `no`: elsewhere a quest's `id` is the id of a quest a mod defined (`text_id` here). |
+| [`rq.battle.install`](api/rq.battle.md#rqbattleinstall) | 2.70.0 | Remove the call: `rq.battle.on_select_key`, `in_ally_select`, `actor` and `skill_usable` place the hooks. |
+| [`rq.battle.install_flame`](api/rq.battle.md#rqbattleinstall_flame) | 2.70.0 | Remove the call: `rq.battle.set_flame` and `set_mark` place the hook. |
+| [`rq.chara.install`](api/rq.chara.md#rqcharainstall) | 2.70.0 | Remove the call: the calls that need its hooks place them. |
+| [`rq.chest.install`](api/rq.chest.md#rqchestinstall) | 2.70.0 | Remove the call: `rq.chest.on_attempt` and `on_result` place the patch. |
+| [`rq.combat.install`](api/rq.combat.md#rqcombatinstall) | 2.70.0 | Remove the call: the callbacks place the hooks. |
+| [`rq.counter.install`](api/rq.counter.md#rqcounterinstall) | 2.70.0 | Remove the call: `rq.counter.on_guard_counter` places the patch. |
+| [`rq.orb.full_heal`](api/rq.orb.md#rqorbfull_heal) | 2.70.0 | Use `rq.chara.heal`; for a downed character, `rq.chara.set(iic, { status = 0 })` first. |
+| [`rq.orb.get_hp`](api/rq.orb.md#rqorbget_hp) | 2.70.0 | Use `rq.chara.get(iic).hp`. |
+| [`rq.orb.get_max_hp`](api/rq.orb.md#rqorbget_max_hp) | 2.70.0 | Use `rq.chara.get(iic).hp_max`. |
+| [`rq.orb.get_state`](api/rq.orb.md#rqorbget_state) | 2.70.0 | Use `rq.party.state`. |
+| [`rq.orb.install`](api/rq.orb.md#rqorbinstall) | 2.70.0 | Remove the call: every `rq.orb` call places the patch. |
+| [`rq.orb.roster`](api/rq.orb.md#rqorbroster) | 2.70.0 | Use `rq.party.roster`, whose rows give `hp_max` in the place of `max_hp`, and `status`. |
+| [`rq.orb.set_hp`](api/rq.orb.md#rqorbset_hp) | 2.70.0 | Use `rq.chara.set(iic, { hp = n })`. |
+| [`rq.orb.set_state`](api/rq.orb.md#rqorbset_state) | 2.70.0 | Use `rq.party.set_state`, which checks the move. |
+| [`rq.orb.set_status`](api/rq.orb.md#rqorbset_status) | 2.70.0 | Use `rq.chara.set(iic, { status = n })`. |
+| [`rq.saves.install`](api/rq.saves.md#rqsavesinstall) | 2.70.0 | Remove the call: the engine places the hook when the game starts. |
+| [`rq.shop.install`](api/rq.shop.md#rqshopinstall) | 2.70.0 | Remove the call: `rq.shop.on_stock`, `in_stock` and `stock` place the hook. |
+| [`rq.skill.install`](api/rq.skill.md#rqskillinstall) | 2.70.0 | Remove the call: every `rq.skill` call places the hook. |
+| [`rq.skilllist.on_buttons`](api/rq.skilllist.md#rqskillliston_buttons) | 2.70.0 | Make the page buttons with `rq.gamebutton` (group `"skill-window"`) and `rq.skilllist.set_page`, as the example under `rq.skilllist` does: each `rq.gamebutton` entry is already an agent control. |
+| [`rq.skilllist.on_page`](api/rq.skilllist.md#rqskillliston_page) | 2.70.0 | Make the page buttons with `rq.gamebutton` (group `"skill-window"`) and `rq.skilllist.set_page`, as the example under `rq.skilllist` does: `on_page` decides only the Previous and Next that `install` adds. |

@@ -84,3 +84,12 @@ result feeds the next, such as `rq.skill.on_describe`, a mod that wants the last
 
 So a mod written for 1.8.0 runs on every later 1.x. The [Changelog](../changelog.md) lists every
 version.
+
+A call or field that a major version will remove is **deprecated** first, in a minor version, and
+keeps working in every later 2.x. Its entry in the [API reference](../reference/index.md) says
+since when and what to use instead, with its name struck through, as an editor with the Lua
+language server strikes its calls through; the reference's index lists them all. The first time a
+mod makes a deprecated call, `logs\rqmod.log` gets one line naming the mod, the call and what to use
+instead. 3.0.0 removes only what a 2.x deprecated first, and keeps each removed call working where
+it can, with that line. A value a mod compares, such as a `kind`, cannot be deprecated so: it changes
+only in the major version, and the reference says so from the 2.x before it.

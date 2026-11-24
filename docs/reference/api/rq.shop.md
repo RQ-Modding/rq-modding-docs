@@ -18,7 +18,7 @@ end)
 
 | Name | Summary |
 | --- | --- |
-| [`rq.shop.install`](#rqshopinstall) | Wraps the end of `Ｔアイテム屋` so `on_stock` callbacks run and `stock` works. |
+| ~~[`rq.shop.install`](#rqshopinstall)~~ | *Deprecated.* Wraps the end of `Ｔアイテム屋` so `on_stock` callbacks run and `stock` works. |
 | [`rq.shop.in_stock`](#rqshopin_stock) | Returns whether an item is already on sale in the shop. |
 | [`rq.shop.stock`](#rqshopstock) | Puts one item on sale, through the game's `Ｔアイテム屋／入荷品`. |
 | [`rq.shop.restocks`](#rqshoprestocks) | Returns whether the shop puts another copy of an item on sale on the next visit, once the one on sale is bought. |
@@ -33,7 +33,9 @@ end)
 rq.shop.install() -> boolean
 ```
 
-`since 0.2.0` `changed 2.35.0`
+`deprecated 2.70.0` `since 0.2.0` `changed 2.35.0`
+
+> **Deprecated since 2.70.0.** Remove the call: `rq.shop.on_stock`, `in_stock` and `stock` place the hook. It keeps working in every 2.x.
 
 Wraps the end of `Ｔアイテム屋` so `on_stock` callbacks run and `stock` works.
 
