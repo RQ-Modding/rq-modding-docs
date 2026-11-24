@@ -48,7 +48,9 @@ the time between frames with the longest of the last second, the time the driver
 frame with VSync on or off, the game's CPU in percent of one core, its screen updates a second, the
 memory, the GPU that draws the game and the monitor the window is on, with its refresh rate. When
 another GPU drives that monitor (an external GPU's, say), it names that GPU: each frame is then
-copied from one GPU to the other, which costs time every frame. The game draws a frame only when
+copied from one GPU to the other, which costs time every frame. Windows draws the game on the GPU
+of its main display, so making the monitor you play on Windows' main display, and starting the game
+again, lets that monitor's GPU draw it with nothing copied; the log says so when it would help. The game draws a frame only when
 something on the screen changed, so a still screen shows few frames: it updates about as often as
 the monitor shows frames and draws none, and Rendering Stats asks for four frames a second to show
 its numbers. A mod reads the same numbers with
