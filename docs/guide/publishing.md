@@ -11,7 +11,8 @@ A mod is its folder. To share it, zip the folder so that the zip holds the folde
 - **`loader`** is the lowest RQ MOD version that has every call you use. Each entry in the
   [API reference](../reference/index.md) shows when it was added and changed.
 - **`version`** goes up with every release, so players and bug reports can tell them apart.
-- **A README** for players: what the mod does, its keys and settings, and what it changes in a save.
+- **A README** for players: what the mod does, with a picture of it in the game (the template's
+  **Showcase**), its keys and settings, and what it changes in a save.
 - **A license.** Without one, others may not reuse your code. The RQ Modding mods use MIT. Code examples from these docs are public domain (CC0), so they can go
   into a mod under any license.
 

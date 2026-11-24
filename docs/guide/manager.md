@@ -99,6 +99,7 @@ In the game folder, beside `mods`:
 | `backup\` | The last version of RQ MOD and of each mod, for Back to the last version |
 | `save-copies\` | The copies of the save folder |
 | `rq-manager.log` | What it did. Attach it to a bug report |
+| `busy` | Only while a Manager changes the folder (since 1.0.1); gone when it ends |
 
 Its own settings (the game folders it was used on) are in `%LOCALAPPDATA%\RQ Manager`. To stop using
 the Manager, delete its folder `RQ Manager` and that folder; the game folder's `rq-manager` can go too
@@ -110,6 +111,7 @@ the Manager, delete its folder `RQ Manager` and that folder; the game folder's `
 | --- | --- |
 | The Manager cannot write in the folder | The game is in a folder Windows protects, such as `Program Files`. RQ MOD writes its logs and saves there too: move the game to a folder of yours, such as `C:\Games`, and pick it again. |
 | `xsystem4.exe` runs from this folder | Close the game (or Rance Browser), then try again. |
+| Another RQ Manager is changing this folder | Another Manager window, or a script, is installing or updating there. Wait for it to finish: the window looks again each second and carries on by itself (since 1.0.1). |
 | The site did not answer | No network, or GitHub is down. The list read last time is shown, with its date; turning off and on, removing and going back still work. |
 | A file does not match the list's SHA-256 | The download was damaged or changed. Nothing was written. Try again later; if it stays, tell us. |
 | The catalog is of a format this RQ Manager cannot read | Update RQ Manager (the bar at the top offers it). |
