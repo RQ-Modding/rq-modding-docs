@@ -55,8 +55,10 @@ Animated WebP has full color and soft edges; GIF has 256 colors and on-or-off tr
 at the file's own speed, or at `fps` frames a second. `clock = "real"` keeps that speed when the
 game runs faster with `rq.speed`.
 
-`rq.image.info(no)` gives `frames`, `ms` (one loop) and `drawn`, which says the game drew the moving
-frames in the last quarter second. Use `drawn` to check where your picture moves.
+`rq.image.info(no)` gives `frames`, `ms` (one loop) and `drawn`, which says the frame on the screen
+holds the moving picture (until 2.69.0: the game drew it in the last quarter second). Use `drawn` to
+check where your picture moves. The game draws a frame only when something on the screen changed,
+so a moving picture asks for one at each of its frames while it is on the screen.
 
 ```lua
 local i = rq.image.info(SEA)

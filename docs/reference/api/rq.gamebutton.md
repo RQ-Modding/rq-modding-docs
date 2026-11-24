@@ -158,10 +158,12 @@ or an id the mod already has.
 rq.gamebutton.groups() -> rq.GameButtonGroup[]
 ```
 
-`since 2.16.0`
+`since 2.16.0` `changed 2.69.0`
 
 Lists the groups and their entries.
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `groups` | [`rq.GameButtonGroup`](../types/rq.GameButtonGroup.md) `[]` | One for each group. |
+
+> Changed in 2.69.0: The `"system-menu"` group lists its entries again (from 2.59.0 it listed none and its `row` was false).

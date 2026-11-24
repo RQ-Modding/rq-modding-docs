@@ -16,6 +16,7 @@ with `hold f3`, `key 7`, `release f3`.
 | Name | Summary |
 | --- | --- |
 | [`rq.debug.action`](#rqdebugaction) | Adds a row to the F3 menu, replaces it, or removes it. |
+| [`rq.debug.stats`](#rqdebugstats) | Returns the game's frame and CPU times, and the GPU and monitor it draws for. |
 
 ### rq.debug.action
 
@@ -51,3 +52,36 @@ rq.debug.action("my-toggle")  -- remove it again
 | Returns | Type | Description |
 | --- | --- | --- |
 | `ok` | `boolean` | true when the row was added, replaced or removed. |
+
+### rq.debug.stats
+
+```lua
+rq.debug.stats() -> rq.DebugStats
+```
+
+`since 2.69.0`
+
+Returns the game's frame and CPU times, and the GPU and monitor it draws for.
+
+The engine keeps these numbers always, at the cost of two clock reads a frame and one an update,
+whether or not F3's Rendering Stats shows them. For a stretch's average, take the counts at its start and end:
+`(b.time_ms - a.time_ms) / (b.frames - a.frames)` is the mean time between frames, and
+`(b.cpu_ms - a.cpu_ms) / (b.time_ms - a.time_ms) * 100` the CPU in percent of one core.
+
+The window's monitor and its GPU are also written to `logs\rqmod.log` when the game starts and
+when the window moves to another monitor.
+
+```lua
+local a = rq.debug.stats()
+rq.after(3000, function()
+  local b = rq.debug.stats()
+  local frames = b.frames - a.frames
+  rq.log(("%.2f ms a frame, CPU %.0f%% of a core on %s"):format(
+    frames > 0 and (b.time_ms - a.time_ms) / frames or 0,
+    (b.cpu_ms - a.cpu_ms) / (b.time_ms - a.time_ms) * 100, b.gpu))
+end)
+```
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `stats` | [`rq.DebugStats`](../types/rq.DebugStats.md) | The numbers now. |

@@ -705,7 +705,7 @@ See also: [`rq.battle.get_face`](rq.battle.md#rqbattleget_face)
 rq.battle.get_face(iic) -> {face?: integer|string, temp?: integer|string, temp_ms?: integer, card?: integer, drawn: boolean}|nil
 ```
 
-`since 1.12.0`
+`since 1.12.0` `changed 2.69.0`
 
 Returns what `rq.battle.set_face` set for a character.
 
@@ -715,7 +715,9 @@ Returns what `rq.battle.set_face` set for a character.
 
 | Returns | Type | Description |
 | --- | --- | --- |
-| `face` | `{face?: integer\|string, temp?: integer\|string, temp_ms?: integer, card?: integer, drawn: boolean}\|nil` | `face` the lasting face and `temp` the one for a while (a CG number or the GIF's name; left out for the game's), `temp_ms` the ms left, `card` the card (1 to 5) in a fight, `drawn` whether it was drawn in the last 250 ms; nil when nothing is set. |
+| `face` | `{face?: integer\|string, temp?: integer\|string, temp_ms?: integer, card?: integer, drawn: boolean}\|nil` | `face` the lasting face and `temp` the one for a while (a CG number or the GIF's name; left out for the game's), `temp_ms` the ms left, `card` the card (1 to 5) in a fight, `drawn` whether the frame on the screen holds it; nil when nothing is set. |
+
+> Changed in 2.69.0: `drawn` is whether the frame on the screen holds the face (it was: drawn in the last 250 ms).
 
 ### rq.battle.in_ally_select
 

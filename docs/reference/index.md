@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.68.0.
+Loader version 2.69.0.
 
 ## Namespaces
 
@@ -113,6 +113,7 @@ Loader version 2.68.0.
 | [`rq.CreateCtx`](types/rq.CreateCtx.md) | What `rq.chara.on_create` gets. |
 | [`rq.CritCtx`](types/rq.CritCtx.md) | What `rq.combat.on_crit` gets where the game rolls a critical. |
 | [`rq.DebugAction`](types/rq.DebugAction.md) | A row on the F3 debug menu. |
+| [`rq.DebugStats`](types/rq.DebugStats.md) | The game's frame and CPU times, and the GPU and monitor it draws for, as `rq.debug.stats` returns them. |
 | [`rq.DungeonArea`](types/rq.DungeonArea.md) | One area of `rq.dungeon.areas()`. |
 | [`rq.DungeonCamera`](types/rq.DungeonCamera.md) | The camera range `rq.dungeon.camera` patches. |
 | [`rq.DungeonInfo`](types/rq.DungeonInfo.md) | Where the party is in a dungeon, from `rq.dungeon.info()`. |

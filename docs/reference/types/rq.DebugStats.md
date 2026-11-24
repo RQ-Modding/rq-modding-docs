@@ -1,0 +1,37 @@
+# rq.DebugStats
+
+The game's frame and CPU times, and the GPU and monitor it draws for, as `rq.debug.stats` returns them.
+
+The first group is smoothed or covers the last whole second, as F3's Rendering Stats shows it.
+The counts (`frames`, `updates`, `time_ms`, `cpu_ms`, `swap_total_ms`) only grow: take them at the
+start and end of a stretch to average it exactly.
+
+## Fields
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `fps` | `number` | Frames shown in the last whole second. A still screen shows none: the game draws a frame only when something on the screen changed (F3's Rendering Stats asks for four a second to show its numbers). |
+| `avg_fps` | `number` | Frames shown a second since the first frame. |
+| `frame_ms` | `number` | Time between two shown frames in ms, smoothed over the frames shown. |
+| `worst_ms` | `number` | The longest time between two shown frames in the last whole second, in ms. |
+| `swap_ms` | `number` | Time the driver took to take a frame (`SDL_GL_SwapWindow`) in ms, smoothed. It grows when the GPU is busy, when the game waits for the monitor (VSync) or when each frame is copied to another GPU (`copied`). |
+| `cpu` | `number` | The game's CPU time in the last whole second, in percent of one core: 100 is one core busy all the time. Every thread counts. |
+| `updates_per_second` | `number` | The game's screen updates in the last whole second, drawn or not. On a still screen the game updates about as often as the monitor shows frames and draws none. |
+| `memory_mb` | `number` | The game's working set in MB, read once a second. |
+| `frames` | `integer` | Frames shown since the first. |
+| `updates` | `integer` | The game's screen updates since it started, drawn or not. |
+| `time_ms` | `number` | Time since the first frame was shown, in ms. |
+| `cpu_ms` | `number` | The game's CPU time since it started, every thread, in ms. |
+| `swap_total_ms` | `number` | Time spent in `SDL_GL_SwapWindow` since the first frame, in ms. |
+| `gpu` | `string` | The GPU that draws the game, as OpenGL names it (`GL_RENDERER` up to its first "/"). |
+| `gl_vendor` | `string` | OpenGL's vendor (`GL_VENDOR`). |
+| `gl_version` | `string` | OpenGL's version string (`GL_VERSION`). |
+| `monitor` | `string` | The monitor the window is on, as Windows names it. |
+| `refresh` | `integer` | That monitor's refresh rate in Hz, 0 when unknown. |
+| `shown_by` | `string` | The GPU that drives that monitor, "" when Windows does not say. |
+| `copied` | `boolean` | The game is drawn by one GPU and shown by another, so every frame is copied between them, which costs time each frame (`swap_ms`). Windows draws an OpenGL game on one GPU wherever its window goes. |
+| `vsync` | `boolean` | The game asks the driver to wait for the monitor before it shows a frame (the game's Wait for VSync setting), which caps `fps` at the monitor's `refresh`. A driver's own setting can force it on or off. |
+
+## Used by
+
+[`rq.debug.stats`](../api/rq.debug.md#rqdebugstats)

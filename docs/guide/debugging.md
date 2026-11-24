@@ -43,6 +43,18 @@ rq.debug.action({
 
 Rows can go on pages of their own with `page`. Keys 6, F3, `+`, `-` and M are the engine's.
 
+Rendering Stats shows the frames shown in the last whole second (and the average since the start),
+the time between frames with the longest of the last second, the time the driver took to take a
+frame with VSync on or off, the game's CPU in percent of one core, its screen updates a second, the
+memory, the GPU that draws the game and the monitor the window is on, with its refresh rate. When
+another GPU drives that monitor (an external GPU's, say), it names that GPU: each frame is then
+copied from one GPU to the other, which costs time every frame. The game draws a frame only when
+something on the screen changed, so a still screen shows few frames: it updates about as often as
+the monitor shows frames and draws none, and Rendering Stats asks for four frames a second to show
+its numbers. A mod reads the same numbers with
+[`rq.debug.stats`](../reference/api/rq.debug.md) (2.69.0), and `logs\rqmod.log` names the GPU and
+the monitor when the game starts and when the window moves to another monitor.
+
 ## Errors in callbacks
 
 An error inside a callback does not stop the game: it is logged and the other mods' callbacks still
@@ -62,5 +74,5 @@ if not ok then rq.log(err) end
 | `run error ...\init.lua: ...` | An error at the top level of `init.lua`. |
 | `rq.<call>: the game is not running yet` at startup | A call that reads the game ran at the top level. Move it into `rq.on_frame` or a callback ([When code runs](sandbox.md#when-code-runs)). |
 | A HUD element flickers or shows once | HUD calls draw for one frame. Draw it on every `rq.on_frame`. |
-| A timer runs out too soon | `rq.on_frame` runs per game update, which can be thousands of times a second on a still screen. Measure time with `rq.time_ms`, or let `rq.after`, `rq.every` and `rq.wait` (2.33.0) count it ([Waiting and timers](game-state.md#waiting-and-timers)). |
+| A timer runs out too soon | `rq.on_frame` runs once per game update. Updates come about as often as the monitor shows frames, and while the screen moves with VSync off they can come hundreds of times a second (before 2.69.0, thousands on a still screen). Measure time with `rq.time_ms`, or let `rq.after`, `rq.every` and `rq.wait` (2.33.0) count it ([Waiting and timers](game-state.md#waiting-and-timers)). |
 | Two mods fight over one thing | Load order decides who goes last: see `loadAfter` in [mod.json](manifest.md). |
