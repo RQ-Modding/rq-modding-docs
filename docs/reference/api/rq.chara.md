@@ -386,15 +386,15 @@ This is what the game's price (`スキルポン`) reads when it raises the cost 
 rq.chara.define(def) -> integer
 ```
 
-`since 0.4.0`
+`since 0.4.0` `changed 2.70.1`
 
 Registers a character template.
 
 Nothing joins the roster until `rq.chara.recruit`. Defining the same id again replaces the
 template. Up to 96 templates.
 
-Raises an error for a missing or too long id, an id whose number another id already has, or a
-97th template.
+Raises an error for a missing or too long id, an id whose number another id already has, `lines`
+that is not a list of at most 5, or a 97th template.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -403,6 +403,8 @@ Raises an error for a missing or too long id, an id whose number another id alre
 | Returns | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The character number the id maps to, 1000 or more. |
+
+> Changed in 2.70.1: `lines` takes up to 5 and raises an error for more: a sixth closed the game when the character was made.
 
 See also: [`rq.chara.recruit`](rq.chara.md#rqchararecruit)
 
