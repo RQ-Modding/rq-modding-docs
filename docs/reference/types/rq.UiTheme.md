@@ -28,7 +28,8 @@ A look for the kit: pieces, text styles, colors and sounds.
 | `knob` | [`rq.UiPiece`](rq.UiPiece.md) | The slider knob. |
 | `knob_hot` | [`rq.UiPiece`](rq.UiPiece.md) | The knob while hovered or dragged. |
 | `list_text` | [`rq.HudTextStyle`](rq.HudTextStyle.md) | List row text. |
-| `list_current` | `{r: integer, g: integer, b: integer}` | The color of the chosen list row. |
+| `list_current` | [`rq.HudTextStyle`](rq.HudTextStyle.md) `\|{r: integer, g: integer, b: integer}` | The chosen list row's text: its color, or since 2.68.0 any of its style's fields (an outline, a size) over `list_text`. |
+| `list_hover` *(optional)* | [`rq.HudTextStyle`](rq.HudTextStyle.md) | The text of the list row under the mouse, over `list_text` and `list_current`, as the 3D tab's rows turn red. Not on a disabled row. Since 2.68.0. |
 | `scrollbar` | `{r: integer, g: integer, b: integer, a: integer}` | A list's scroll bar. |
 | `sound` | `{hover?: integer, click?: integer, error?: integer}` | Sound numbers; nil plays none. |
 | `button_style` *(optional)* | `string` | The button style `rq.uikit.button` draws without `opts.style`. The hub theme's is "large". Since 2.6.0. |

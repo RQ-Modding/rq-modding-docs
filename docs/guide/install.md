@@ -80,20 +80,26 @@ game may have it on.
 ## A larger window
 
 The game is drawn at 1024 by 768. In a larger window or in full screen it is scaled up with a filter,
-which you pick in Config, **Other 2**, under **Magnification**: Standard (the game's own), Bicubic,
-Nearest (square pixels), Lanczos or xBRZ (for pixel art). Each row's tip says how it looks. The same
-five are in the menu of the window's title bar (a right click on it), with a mark on the one in use.
-The Window tab has the game's two, Standard and Bicubic. Until you pick one, the game uses Lanczos.
+which you pick in Config, **Other 2**: RQ MOD's settings are in the boxes there, laid out as the game's
+3D tab. Click **Magnification** in the box at the left, then a filter in the box at the top right:
+Standard (the game's own), Bicubic, Nearest (square pixels), Lanczos, xBRZ (for pixel art) or FSR 1
+(AMD's FidelityFX Super Resolution 1, the crispest text and lines). The box under them says how each
+one looks. The same six are in the menu of the window's title bar (a right click on it), with a mark
+on the one in use. The Window tab has the game's two, Standard and Bicubic. Until you pick one, the
+game uses Lanczos. FSR 1 only enlarges: in a window no larger than 1024 by 768 it draws as Lanczos.
 
 On a monitor that Windows scales above 100% (Settings, System, Display, Scale; 125% is common on
 laptops), the window keeps the size Windows gives it there, and the game is drawn into the screen's
-own pixels with the filter you picked, so it is larger than 1024 by 768 there too: Lanczos or xBRZ
-keep it sharpest.
+own pixels with the filter you picked, so it is larger than 1024 by 768 there too: FSR 1, Lanczos or
+xBRZ keep it sharpest.
 
 The 3D (a fight's monsters, a quest's map) is drawn at the window's own pixels when the window is
 larger than 1024 by 768, so it is as sharp as the window allows, while the rest is scaled up with the
-filter. To scale it up with the rest instead, untick **3D at the window's size** under the filters on
-**Other 2**, or in the title bar's menu.
+filter. To scale it up with the rest instead, pick **3D at the Window's Size** in the box at the left
+of **Other 2**, then **Disabled**, or untick it in the title bar's menu.
+
+Discord Rich Presence (your Discord profile shows that you are playing, while the Discord app is
+open) is a setting of the same box: **Discord Rich Presence**, then **Disabled** to turn it off.
 
 ## Smoother 3D
 

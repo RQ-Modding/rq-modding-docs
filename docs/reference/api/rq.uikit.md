@@ -468,7 +468,7 @@ Raises an error without `w` and `h`.
 rq.uikit.list(items, index, opts) -> integer|nil, boolean
 ```
 
-`since 1.7.0` `changed 2.5.0` `changed 2.6.0`
+`since 1.7.0` `changed 2.5.0` `changed 2.6.0` `changed 2.68.0`
 
 Draws rows on a dark block that scroll by the wheel.
 
@@ -478,11 +478,25 @@ the list is at least 100 high.
 
 Raises an error without `w` and `h`.
 
+Agents see each row in `rq.ui.get` as `row-<list id>-<row>`, the row named by its `id` when it has
+one (2.68.0), else by its text. A list drawn as the game's 3D tab draws its own (no bar, the chosen
+row blue and the hovered one red, as Config's Other 2 shows RQ MOD's settings since 2.68.0):
+
+```lua
+local th = rq.uikit.copy_theme(rq.uikit.themes.config)
+th.list_text = { font = "game", face = 258, size = 20, spacing = 2, outline = { 64, 64, 96 } }
+th.list_current = { r = 0, g = 0, b = 255, outline = { 255, 255, 255 } }
+th.list_hover = { r = 255, g = 0, b = 0, outline = { 128, 128, 128 } }
+rq.uikit.use(th)
+local i, changed = rq.uikit.list({ { text = "Fast", id = "fast" }, { text = "Slow", id = "slow" } }, pick,
+  { id = "speed", x = 580, y = 111, w = 298, h = 156, row_h = 20, block = false, bar = false, inset = 2 })
+```
+
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `items` | `(string\|{text: string, disabled?: boolean, tip?: string\|` [`rq.UiTip`](../types/rq.UiTip.md) `})[]` | The rows; `tip` since 2.13.0. |
+| `items` | `(string\|{text: string, disabled?: boolean, tip?: string\|` [`rq.UiTip`](../types/rq.UiTip.md) `, id?: string\|integer})[]` | The rows; `tip` since 2.13.0; `id` (2.68.0) names the row for agents instead of its text. |
 | `index` *(optional)* | `integer` | The chosen row; nil for none. |
-| `opts` | [`rq.UiPlace`](../types/rq.UiPlace.md) `\|{row_h?: integer, block?: boolean}` | `w` and `h` are needed. `row_h` (default 30), `block = false` leaves out the dark block. |
+| `opts` | [`rq.UiPlace`](../types/rq.UiPlace.md) `\|{row_h?: integer, block?: boolean, bar?: boolean, inset?: integer}` | `w` and `h` are needed. `row_h` (default 30), `block = false` leaves out the dark block, `bar = false` (2.68.0) draws no bar under the chosen and the hovered rows (the theme's `list_current` and `list_hover` show them), `inset` (2.68.0) the text's left inset inside a row in pixels (default 10). |
 
 | Returns | Type | Description |
 | --- | --- | --- |
@@ -492,6 +506,8 @@ Raises an error without `w` and `h`.
 > Changed in 2.5.0: Stays inside a clip of your own; before, its clip replaced yours.
 
 > Changed in 2.6.0: The game's scroll bar with a theme that has `scroll`.
+
+> Changed in 2.68.0: Added a row's `id`, `opts.bar` and `opts.inset`, the theme's `list_hover`, and `list_current` as a whole style.
 
 ### rq.uikit.menu
 
