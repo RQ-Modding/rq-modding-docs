@@ -1,12 +1,17 @@
 # rq.skill
 
-`since 0.2.0` `changed 2.35.0`
+`since 0.2.0` `changed 2.35.0` `changed 2.71.0`
 
 Reads, defines and patches skills, and rewrites their hover text.
 
 Skill numbers run 1 to 1000; the game's end near 600. A text id such as `"mymod:slash"` becomes a
 stable number from 700 to 999. Strings are UTF-8 in Lua. The calls that write raise an error for a
-number outside 1 to 1000. Up to 128 `define` and `patch` calls in all.
+number outside 1 to 1000. Up to 1024 `define` and `patch` calls in all, every mod's together (128
+before 2.71.0).
+
+A skill number belongs to the mod that defined it first (since 2.71.0): the same mod may define it
+again, which replaces its definition, but another mod's `define` of it, or of a text id whose
+number it is, raises an error naming both mods. Before, the second definition overwrote the first.
 
 Since 2.35.0 each call places the hooks it needs the first time (`rq.skill.install`): before, a
 `define` or `patch` without it was never applied, and `get` gave empty names.
@@ -71,18 +76,28 @@ Returns a skill's fields.
 rq.skill.define(spec) -> integer
 ```
 
-`since 0.2.0` `changed 0.5.0`
+`since 0.2.0` `changed 0.5.0` `changed 2.71.0`
 
 Defines a new skill.
 
-The row is written at the end of every `Ｓ起動時登録`, and at once when boot already ran.
+The row is written at the end of every `Ｓ起動時登録`, and at once when boot already ran. Each kind
+is written as the game writes its own skills of that kind; the fields left out keep the kind's
+defaults.
 
-Raises an error for a missing id, a too long id, a text id whose number another has, or past 128
-calls.
+A special or support skill may do what it does in Lua: `on_use` runs in a fight once for each
+target, after the game's own steps for the skill (see `rq.SkillUseCtx`). A skill's own effect is
+a Flash file under `Data/Flash/Battle/<ef>.swf`, added with `rq.image.add_flash`.
+
+Raises an error for a missing id, a too long id, a kind not of the six, a number or text id
+another mod defined (naming both), a text id whose number another text id has, an `on_use` that is
+not a function or on a skill neither special nor support, or past 1024 calls.
 
 ```lua
 local SLASH = rq.skill.define({ id = "mymod:slash", kind = "physical", name = "Slash",
   target = 1, bairitsu = 120, desc = "A quick cut.$Front row." })
+local BOLT = rq.skill.define({ id = "mymod:bolt", kind = "magic", name = "Bolt", target = 2,
+  bairitsu = 150, element = rq.ids.element.ELECTRIC, ef = "mymod_bolt" })
+rq.image.add_flash("Data/Flash/Battle/mymod_bolt.swf", "fx/bolt.aff")
 ```
 
 | Parameter | Type | Description |
@@ -95,18 +110,22 @@ local SLASH = rq.skill.define({ id = "mymod:slash", kind = "physical", name = "S
 
 > Changed in 0.5.0: Text ids; returns the number.
 
+> Changed in 2.71.0: The kinds "magic", "special", "support" and "ability"; `element` and the other fields of the skill's row; `on_use`; another mod's number refused; 1024 calls.
+
 ### rq.skill.patch
 
 ```lua
 rq.skill.patch(id, fields)
 ```
 
-`since 0.5.0`
+`since 0.5.0` `changed 2.71.0`
 
 Changes an existing skill, field by field.
 
 Fields left out stay as the game made them. Patches apply after `Ｓ起動時登録`, in call order with
 the defines, and at once when boot already ran. An unknown field is logged and skipped.
+
+Raises an error past 1024 `define` and `patch` calls, every mod's together.
 
 ```lua
 rq.skill.patch(246, { name = "Quick Start", desc = "Acts first.$Two ranks." })
@@ -116,6 +135,8 @@ rq.skill.patch(246, { name = "Quick Start", desc = "Acts first.$Two ranks." })
 | --- | --- | --- |
 | `id` | `integer\|string` | A skill number or text id. |
 | `fields` | [`rq.SkillPatch`](../types/rq.SkillPatch.md) | The fields to change. |
+
+> Changed in 2.71.0: 1024 calls (128 before).
 
 ### rq.skill.sort_as
 

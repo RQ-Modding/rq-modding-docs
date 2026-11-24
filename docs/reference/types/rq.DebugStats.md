@@ -31,6 +31,10 @@ start and end of a stretch to average it exactly.
 | `shown_by` | `string` | The GPU that drives that monitor, "" when Windows does not say. |
 | `copied` | `boolean` | The game is drawn by one GPU and shown by another, so every frame is copied between them, which costs time each frame (`swap_ms`). Windows draws an OpenGL game on one GPU wherever its window goes: the main display's when the game starts. With an external GPU, make the monitor you play on Windows' main display and start the game again: its GPU draws the game, with nothing copied. A laptop that shows its frames through its integrated GPU copies them on its own panel too. |
 | `vsync` | `boolean` | The game asks the driver to wait for the monitor before it shows a frame (the game's Wait for VSync setting), which caps `fps` at the monitor's `refresh`. A driver's own setting can force it on or off. |
+| `pictures` | `integer` | The mods' pictures (`rq.image.add`, `compose`, `replace` and the characters' faces and portraits). Since 2.71.0. |
+| `picture_mb` | `number` | The pixels of the still and composed pictures read and kept, in MB: at most 128 once a picture is drawn (see `rq.image`). Since 2.71.0. |
+| `picture_decodes` | `integer` | The pictures read since the game started, again after being let go too. Since 2.71.0. |
+| `picture_drops` | `integer` | The pictures let go to keep within 128 MB since the game started. Since 2.71.0. |
 
 ## Used by
 

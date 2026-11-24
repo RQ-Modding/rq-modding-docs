@@ -1,6 +1,6 @@
 # rq.image
 
-`since 0.6.0` `changed 2.25.0` `changed 2.63.0` `changed 2.64.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.63.0` `changed 2.64.0` `changed 2.71.0`
 
 Images from a mod's folder, shown by the game as CGs.
 
@@ -33,6 +33,13 @@ a model's textures.
 
 A PNG of any kind works in every call: 16-bit, grey, a palette, 1 to 4 bits, a see-through colour
 (`tRNS`) and interlaced files. A broken one is refused with a reason (2.64.0).
+
+**Many pictures** (2.71.0). `add` and `compose` take as many keys as the 90,000 numbers from 900000
+hold (256 before), every mod's together. A still picture and a `compose` are read when they are
+first drawn and kept, all of them within 128 MB of pixels (4 bytes a pixel: a 1024 by 768 picture
+is 3 MB); past it, the one drawn longest ago is let go and read again from its file or its layers
+the next time it is drawn, the same picture. A screen already showing a picture keeps it.
+`rq.debug.stats` counts them. Moving pictures are read when they are added and always kept.
 
 ```lua
 rq.chara.define({ id = "mymod:alice", name = "Alice", face = "faces/alice.png", class = 1 })
@@ -67,23 +74,27 @@ rq.image.replace(2000, "faces/rance.webp", { fit = "cover" })
 rq.image.add(key, path, opts) -> integer
 ```
 
-`since 0.6.0` `changed 2.25.0` `changed 2.64.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.64.0` `changed 2.71.0`
 
 Registers a file from the mod's folder as a new CG number.
 
-The number comes from the key (900000 and up), so it is the same every run and safe to keep in a
-save. Without `w` and `h` the file keeps its own size. A GIF or an animated WebP is a moving picture
-(see `rq.image`); it is read when it is added, so a bad file is an error here.
+The number comes from the key: 900000 + an FNV-1a hash of the key modulo 90000, so it is the same
+every run. A key whose number another key already holds takes the next free one (since 2.71.0;
+before, an error), which then depends on the order of the calls: keep a key, not its number, where
+it must outlast a change of mods. Without `w` and `h` the file keeps its own size. A GIF or an
+animated WebP is a moving picture (see `rq.image`); it is read when it is added, so a bad file is an
+error here.
 
 Raises an error for a file not in the mod's folder, a path outside it, an unknown fit, a too long
-key, a key whose number another key has, or past 256 mod images; for a moving picture also for a bad
-`fps` or `clock`, a file it cannot read, a GIF over 1024 pixels a side or a WebP over 4096, and the
-limits in `rq.image`. A call that raises an error adds nothing, except that a moving picture that
-cannot be read takes away the image the key had.
+key, or all 90,000 numbers taken; for a moving picture also for a bad `fps` or `clock`, a file it
+cannot read, a GIF over 1024 pixels a side or a WebP over 4096, and the limits in `rq.image`. A call
+that raises an error adds nothing, except that a moving picture that cannot be read takes away the
+image the key had.
 
-A still picture is read at its first use. Any kind of PNG works (see `rq.image`); a PNG with a
-see-through colour (`tRNS`) shows it see-through. A still picture that cannot be read then, or one
-over 16384 pixels a side, is not drawn and the log says why.
+A still picture is read at its first use, and again after it was let go (see `rq.image`). Any kind
+of PNG works (see `rq.image`); a PNG with a see-through colour (`tRNS`) shows it see-through. A
+still picture that cannot be read then, or one over 16384 pixels a side, is not drawn and the log
+says why.
 
 ```lua
 local ICON = rq.image.add("mymod:icon", "icons/star.png", { fit = "contain", w = 56, h = 56 })
@@ -103,6 +114,8 @@ local SEA = rq.image.add("mymod:sea", "bg/sea.webp", { fps = 12 })  -- a moving 
 > Changed in 2.25.0: A GIF or an animated WebP is a moving picture; `opts.fps` and `opts.clock`.
 
 > Changed in 2.64.0: Every kind of PNG; a see-through colour; at most 16384 pixels a side.
+
+> Changed in 2.71.0: No cap of 256; a key whose number is taken gets the next free one; kept within 128 MB.
 
 ### rq.image.replace
 
@@ -182,14 +195,15 @@ and `drawn`.
 rq.image.compose(target, layers, opts) -> integer
 ```
 
-`since 1.8.0` `changed 2.5.0` `changed 2.11.0`
+`since 1.8.0` `changed 2.5.0` `changed 2.11.0` `changed 2.71.0`
 
 Makes a CG from parts of other CGs, fills and text.
 
-It is built when it is first shown. A key gives a new number as `add` does; a game CG number
-replaces that CG, and `rq.image.restore` undoes it. The size is `opts.w` by `opts.h`, else the game
-CG's own, else the first layer's extent. Other CGs are read as they are when it is built, mod images
-included. Calling it again with the same key or number rebuilds it.
+It is built when it is first shown, and built again when it is shown after it was let go (see
+`rq.image`). A key gives a new number as `add` does; a game CG number replaces that CG, and
+`rq.image.restore` undoes it. The size is `opts.w` by `opts.h`, else the game CG's own, else the
+first layer's extent. Other CGs are read as they are when it is built, mod images included.
+Calling it again with the same key or number rebuilds it.
 
 A text layer with `font = "game"` is drawn by the game when `compose` is called, or, before the
 game runs (in `init.lua`), when the CG is first built.
@@ -218,6 +232,8 @@ local TAB = rq.image.compose("mymod:tab", {
 > Changed in 2.5.0: Text layers take `font = "game"`.
 
 > Changed in 2.11.0: A text layer's `shadow.a`.
+
+> Changed in 2.71.0: No cap of 256; kept within 128 MB, built again after it was let go.
 
 ### rq.image.add_gif
 

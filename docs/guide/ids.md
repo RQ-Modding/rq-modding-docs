@@ -46,18 +46,50 @@ rq.chara.define({ id = "mymod:alice", name = "Alice", class = 1 })
 rq.item.define({ id = "mymod:lens", name = "Lens", price = 2000 })
 ```
 
-The calls that take a number also take that text id. The engine turns each text id into a number,
-always the same number for the same text, so saves that hold it stay valid:
+The calls that take a number also take that text id. Each text id has a number, always the same
+number for the same text, so saves that hold it stay valid:
 
 | Kind | Numbers for text ids |
 | --- | --- |
 | characters | 1000 to 9999 |
 | items | 1000 to 9999 |
+| monsters and enemy groups | 1000 to 9999 |
 | skills | 700 to 999 |
 
-Two text ids can land on the same number; `define` then raises an error, and a new id fixes it.
-Never change a text id after players have it in a save. Start the id with your mod's id, so two mods
-do not pick the same text.
+The number is a hash of the id unless the mod picks one (below). Two text ids can land on the same
+number; `define` then raises an error naming both ids and both mods. Never change a text id after
+players have it in a save. Start the id with your mod's id, so two mods do not pick the same text.
+`rq.chara.no`, `rq.item.no` and `rq.monster.no` give an id's number, and `id_of` the id of a number
+(loader 2.71.0).
+
+## Numbers for a large project
+
+A hash is fine for a few ids: with 20 in one kind, two land on one number about one time in 50. A
+project with a hundred characters or items meets one 42% of the time, and a new id would then be a
+new number in every save. Since loader 2.71.0 `rq.chara.define`, `rq.item.define`,
+`rq.monster.define` and `rq.monster.group` take a `no` of the mod's own, from 1000 to 9999:
+
+```lua
+rq.chara.define({ id = "mygame:alice", no = 4001, name = "Alice", class = 1 })
+rq.item.define({ id = "mygame:old_sword", no = 4001, name = "Old Sword", type = "weapon", price = 300 })
+rq.monster.define({ id = "mygame:slime", no = 4001, base = rq.ids.monster.CAN_CAN, name = "Slime" })
+```
+
+Characters, items, monsters and groups are numbered apart, so one block serves all four. Pick a
+block for the project, such as 4000 to 4999, and write it in its README, so other mods keep away
+from it. The id still finds its template in every call that takes one, and a number another id
+holds, by its `no` or by its hash, is an error naming both ids and both mods.
+
+Skills have fewer numbers: 1 to 1000, the game's own up to 599. Text ids hash into the 300 numbers
+from 700 to 999, so twenty of them land two on one number about half the time. A project with many
+skills numbers them: first 600 to 699 and 1000, which no text id is given, then 700 to 999, where
+`rq.skill.define` refuses a number a text id already took. A skill number belongs to the mod that
+defined it first; another mod's `define` of it is an error naming both mods.
+
+A number, once a save holds it, is the project's for good: changing it is renaming, as with an id.
+
+Pictures are numbered by their keys (`rq.image.add`): a key whose number another key holds takes
+the next free one, so keep a picture's key, not its number, where it must outlast a change of mods.
 
 ## Names instead of numbers
 

@@ -37,6 +37,7 @@ local KING = rq.monster.define({ id = "mymod:king_roach", base = rq.ids.monster.
 | [`rq.monster.edit`](#rqmonsteredit) | Changes a monster each time the game builds it: in fights, as a familiar, in the game's name lookups and in `rq.monster.get`. |
 | [`rq.monster.define`](#rqmonsterdefine) | Defines a monster of the mod's own, on a game monster's data. |
 | [`rq.monster.group`](#rqmonstergroup) | Defines an enemy group of the mod's own. |
+| [`rq.monster.no`](#rqmonsterno) | Returns the number of a mod's monster or group by its text id. |
 | [`rq.monster.models`](#rqmonstermodels) | Lists the game's model table, with the models mods made after it. |
 | [`rq.monster.model`](#rqmonstermodel) | Makes a model of the game's at another size or place, for a monster's `model` field. |
 
@@ -135,13 +136,13 @@ See also: [`rq.battle.on_choose`](rq.battle.md#rqbattleon_choose)
 rq.monster.define(def) -> integer
 ```
 
-`since 2.40.0`
+`since 2.40.0` `changed 2.71.0`
 
 Defines a monster of the mod's own, on a game monster's data.
 
 The monster is `base` with the fields given, as `rq.monster.edit` would change it, under its own
-number: 1000 + an FNV-1a hash of `id` modulo 9000, as an item's text id (`rq.item.define`), so it
-is the same every run. The game builds it as it builds `base` (its look, its motions, the world's
+number: `def.no`, else 1000 + an FNV-1a hash of `id` modulo 9000, as an item's text id
+(`rq.item.define`), so it is the same every run. The game builds it as it builds `base` (its look, its motions, the world's
 rules) and counts it as its own: its kills and whether its weak point is known are kept in the
 save under its id (`rq.monster.get`'s `kills` and `weak_known`). It fights through
 `rq.battle.start`'s `enemies` (by number or id), a group of the mod's (`rq.monster.group`), or as
@@ -154,12 +155,14 @@ the quest storage not full, not in a boss fight), giving the item and showing th
 `rq.monster.edit` says.
 
 The mod that defined an id may define it again, which replaces the definition from the next
-build. A mod's monster that is not loaded any more (a save that holds its number) is built as
-the game's Data-less Ghost, with a line in the log.
+build, under a new `no` too. A mod's monster that is not loaded any more (a save that holds its
+number) is built as the game's Data-less Ghost, with a line in the log. `rq.monster.no` gives an
+id's number.
 
-Raises an error for a `def` that is not a table, an `id` that is not a text, a `base` that is not
-a game monster, an unknown field, a value of the wrong kind (as `rq.monster.edit`), a bad
-`capture`, an id whose number another id has, or an id another mod defined.
+Raises an error for a `def` that is not a table, an `id` that is not a text, a `no` that is not a
+whole number from 1000 to 9999, a `base` that is not a game monster, an unknown field, a value of
+the wrong kind (as `rq.monster.edit`), a bad `capture`, an id whose number another id has (naming
+both ids and their mods), or an id another mod defined.
 
 ```lua
 local CAN = rq.ids.monster.CAN_CAN
@@ -181,19 +184,22 @@ rq.item.define({ id = "mymod:jelly_familiar", name = "Blue Jelly", type = "item"
 | --- | --- | --- |
 | `no` | `integer` | The monster's number, 1000 to 9999. |
 
+> Changed in 2.71.0: `no`; the error names both mods.
+
 ### rq.monster.group
 
 ```lua
 rq.monster.group(def) -> integer
 ```
 
-`since 2.40.0`
+`since 2.40.0` `changed 2.71.0`
 
 Defines an enemy group of the mod's own.
 
 A group is what the game draws on a quest's map: a line-up of up to five enemies, the fight's EXP
 and its rank. Put it in an area's list with `rq.encounters.set_groups`, or fight it with
-`rq.battle.start`'s `group`. Its number is 1000 + an FNV-1a hash of `id` modulo 9000.
+`rq.battle.start`'s `group`. Its number is `def.no`, else 1000 + an FNV-1a hash of `id` modulo
+9000; `rq.monster.no` gives it.
 
 The line-up is drawn as the game draws one: a number from 1 to 5, drawn again once when it is the
 last fight's, picks `lineups[(n - 1) % #lineups + 1]`; an enemy standing on the map takes the 6th
@@ -207,8 +213,8 @@ group 135 when it has none, with a line in the log.
 Raises an error for a `def` that is not a table, an `id` that is not a text, an unknown field, a
 `name` that is not a text, an `exp` or `rank` that is not whole and 0 or more, `lineups` that are
 not a list of 1 to 6 lists, a rank outside 1 to 5, a monster number the game's list does not have
-(below 1000), a line-up with no monster, an id whose number another id has, or an id another mod
-defined.
+(below 1000), a line-up with no monster, a `no` that is not a whole number from 1000 to 9999, an
+id whose number another id has (naming both ids and their mods), or an id another mod defined.
 
 ```lua
 local R = rq.ids.monster.COCKROACH
@@ -224,6 +230,36 @@ rq.dungeon.on_area(function() rq.encounters.set_groups({ ROACHES, 12 }) end)
 | Returns | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The group's number, 1000 to 9999. |
+
+> Changed in 2.71.0: `no`; a line-up's text id found when it is drawn; the error names both mods.
+
+### rq.monster.no
+
+```lua
+rq.monster.no(id) -> integer|nil
+```
+
+`since 2.71.0`
+
+Returns the number of a mod's monster or group by its text id.
+
+The number `rq.monster.define` or `rq.monster.group` gave the id: its `no`, else the id's hash. A
+monster's id is looked up first, then a group's.
+
+Raises an error for an id that is not a text.
+
+```lua
+local KING = rq.monster.no("mymod:king_roach")
+local SWARM = rq.monster.no("mymod:roaches")
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The text id. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer\|nil` | The number, or nil when no mod defined that id. |
 
 ### rq.monster.models
 

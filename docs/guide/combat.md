@@ -319,6 +319,36 @@ enemies' rolls take that ally first while it stands, is not hidden and is in the
 reaches. `rq.battle.taunt()` reads it and `rq.battle.set_taunt(iic)` sets it (nil clears it). It
 lasts until it changes or the fight ends. A taunt state is in [Battle states](states.md#a-state-that-changes-the-rules).
 
+## A skill of your own
+
+`rq.skill.define` makes a skill of any of the game's six kinds (loader 2.71.0): `"physical"`,
+`"magic"`, `"special"`, `"support"`, `"ability"` and `"knowledge"`, each written as the game writes
+its own of that kind. A physical or magic skill does the game's damage, with its `bairitsu`, its
+`element` and the callbacks above. A special or support skill does what its `on_use` does, in Lua,
+once for each target:
+
+```lua
+-- Drain: a tenth of the target's HP, given to the user
+rq.skill.define({ id = "mymod:drain", kind = "special", name = "Drain", target = 2,
+  desc = "Takes a tenth of the target's HP.$The user gets it.",
+  on_use = function(ctx)
+    local got = ctx:damage(math.floor(rq.chara.get(ctx.target).hp_max / 10))
+    ctx:heal(got, { target = ctx.user })
+    ctx:log(" " .. rq.chara.get(ctx.user).short .. " drinks it in.")
+  end })
+```
+
+- `ctx:damage(n)` takes HP and shows the game's number on the target, after the skill's effect. At
+  0 HP the target goes down as from the user's hit: the game's death handling runs, with Kalar's
+  curse, Hanny Zippo and Rich Enemy, and Persevere can save it. The last enemy's down wins the fight.
+  `{ lethal = false }` stops at 1 HP.
+- `ctx:heal(n)` gives HP, shown as the game's heal.
+- Both write the game's line in the battle log (" X took N damage.", " X recovered N HP."), and
+  `ctx:log` adds yours. `{ target = iic }` aims either at another character in the fight.
+
+`ctx.user` and `ctx.target` are roster slots, and `ctx.side` the user's side. The skill's `ef` and
+its own Flash file are in [Animations](./animations#a-skills-own-effect).
+
 ## Not yet
 
 These are on the [Roadmap](../roadmap.md):

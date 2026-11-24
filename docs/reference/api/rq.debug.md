@@ -59,7 +59,7 @@ rq.debug.action("my-toggle")  -- remove it again
 rq.debug.stats() -> rq.DebugStats
 ```
 
-`since 2.69.0`
+`since 2.69.0` `changed 2.71.0`
 
 Returns the game's frame and CPU times, and the GPU and monitor it draws for.
 
@@ -85,3 +85,5 @@ end)
 | Returns | Type | Description |
 | --- | --- | --- |
 | `stats` | [`rq.DebugStats`](../types/rq.DebugStats.md) | The numbers now. |
+
+> Changed in 2.71.0: `pictures`, `picture_mb`, `picture_decodes` and `picture_drops`.

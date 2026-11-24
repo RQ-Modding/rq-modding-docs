@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.70.1.
+Loader version 2.71.0.
 
 ## Namespaces
 
@@ -233,6 +233,7 @@ Loader version 2.70.1.
 | [`rq.SkillResetCtx`](types/rq.SkillResetCtx.md) | What `rq.chara.on_skill_reset` gets. |
 | [`rq.SkillSpec`](types/rq.SkillSpec.md) | A new skill for `rq.skill.define`. |
 | [`rq.SkillStep`](types/rq.SkillStep.md) | A step for `rq.chara.learnable`'s `after`: a skill set to a level. |
+| [`rq.SkillUseCtx`](types/rq.SkillUseCtx.md) | What a skill's `on_use` gets (`rq.skill.define`): the skill's user and one target, and what the skill does to them. |
 | [`rq.SoundOpts`](types/rq.SoundOpts.md) | How `rq.sound.play` and `play_flash` play a sound. |
 | [`rq.SpawnHandle`](types/rq.SpawnHandle.md) | What `rq.spawn` returns, to follow or stop the job. |
 | [`rq.Sprite`](types/rq.Sprite.md) | A mod sprite among the game's own, made by `rq.sprite.new`. |

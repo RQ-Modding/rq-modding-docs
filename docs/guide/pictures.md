@@ -119,7 +119,11 @@ of the game's, or play one anywhere.
 - **Every kind of PNG** works since loader 2.64.0: 8 or 16 bits, grey, a palette, interlaced, a
   transparent colour. A broken or cut-off file is refused with the reason, and a picture over 16384
   pixels a side is refused before it is read.
-- **Limits:** 256 mod pictures; 64 moving pictures, with 1024 frames each and 64 million pixels in
+- **Many pictures:** since loader 2.71.0 the only limit is the 90,000 numbers from 900000. A still
+  picture and a `compose` are read when first drawn and kept, all of them within 128 MB of pixels (a
+  1024 by 768 picture is 3 MB); past it, the one drawn longest ago is let go and read again the next
+  time it is drawn. `rq.debug.stats()`' `picture_mb` shows how much is kept.
+- **Limits:** 64 moving pictures, with 1024 frames each and 64 million pixels in
   all; a GIF up to 1024 pixels a side and a WebP up to 4096; 256 Flash pictures and 32 million pixels.
   Past a limit the call raises an error, as it does for a file it cannot read, so you see it when the
   mod loads.

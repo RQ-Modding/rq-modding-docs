@@ -175,6 +175,21 @@ rq.image.add_flash("Data/Flash/Battle/ファイヤーレーザー.swf", "flash/m
 Every fight now plays yours for Fire Laser. `rq.image.remove_flash(key)` gives the game's file back.
 A replacement counts for every mod: when two mods replace the same file, the last one loaded wins.
 
+## A skill's own effect
+
+A skill's `ef` names the file a fight plays for it, `Data/Flash/Battle/<ef>.swf`. A mod's skill can
+name a file the game does not have, and the mod adds it under that name (loader 2.71.0):
+
+```lua
+rq.image.add_flash("Data/Flash/Battle/mymod_ring.swf", "flash/ring.aff")
+rq.skill.define({ id = "mymod:ring_strike", kind = "special", name = "Ring Strike", target = 2,
+  ef = "mymod_ring", desc = "A ring of light.$One enemy.",
+  on_use = function(ctx) ctx:damage(300) end })
+```
+
+The fight plays the ring over the target, as it plays a game skill's effect; make the file 400 by
+400, as above. `on_use` is what the skill does ([Combat rules](./combat#a-skill-of-your-own)).
+
 To take one of the game's files apart in another program, `unpack` writes it as a plain SWF, which
 viewers such as JPEXS Free Flash Decompiler open, and `list` names them all:
 

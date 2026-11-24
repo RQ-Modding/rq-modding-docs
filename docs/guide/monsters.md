@@ -46,8 +46,8 @@ end)
 
 `rq.monster.define` makes a new monster from a game monster (`base`) and any field `edit` takes. The
 game builds it as it builds the base: the same model and motions, the same world's rules. Its
-number is 1000 + a hash of its id, so it is the same every run and safe in a save; the calls that
-take a monster take its id too.
+number is its `no` (loader 2.71.0), else 1000 + a hash of its id, so it is the same every run and
+safe in a save; the calls that take a monster take its id too.
 
 ```lua
 local ROACH = rq.ids.monster.COCKROACH
@@ -75,7 +75,9 @@ What to know:
   save under its id, and `get` returns them.
 - It can be a familiar: an item with `subtype = 20` whose first effect is its number (see
   [`rq.item`](../reference/api/rq.item.md)).
-- Two ids can hash to the same number. `define` then raises an error naming both; change one id.
+- Two ids can hash to the same number. `define` then raises an error naming both; give one a `no`
+  of its own (loader 2.71.0), which keeps its id. A large project numbers its monsters from a block
+  of its own ([Numbers and ids](./ids#numbers-for-a-large-project)).
 
 ## Capture
 
@@ -159,6 +161,9 @@ end)
 `{}` leaves the area with no random fights. A fight a mod opens can take a group too:
 `rq.battle.start({ group = "mymod:swarm" })` draws a line-up and pays the group's EXP, unless `exp`
 is given.
+
+A group takes a `no` as a monster does (loader 2.71.0). Since then a line-up may also name a
+monster the mod defines after the group: the id is looked up when the line-up is drawn.
 
 ## A bigger model
 

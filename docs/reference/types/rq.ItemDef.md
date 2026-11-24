@@ -6,7 +6,8 @@ An item template for `rq.item.define`.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `id` | `string` | The text id, such as "mymod:binoculars". It becomes a stable number from 1000 up. |
+| `id` | `string` | The text id, such as "mymod:binoculars". It becomes a stable number from 1000 up: `no`, else the id's hash. |
+| `no` *(optional)* | `integer` | The item number, 1000 to 9999, picked by the mod. Default: 1000 + an FNV-1a hash of `id` modulo 9000. Since 2.71.0. |
 | `name` | `string` | The name. |
 | `type` *(optional)* | `"weapon"\|"armor"\|"item"\|"special"\|"quest"\|"none"` | The slot: weapon (1), armor (11), item (17), special (21), quest (22), none (23, cannot be equipped). Default "item". |
 | `subtype` *(optional)* | `integer` | The detailed kind (`種類詳細`, `rq.ids.item_kind`); a familiar is 20. |

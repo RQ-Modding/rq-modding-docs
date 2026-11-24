@@ -41,6 +41,7 @@ rq.item.transform(ii, "mymod:broken_lens")                       -- later, it br
 | [`rq.item.equipped`](#rqitemequipped) | Returns the instances a character has equipped. |
 | [`rq.item.number`](#rqitemnumber) | Returns the item number of an instance. |
 | [`rq.item.id_of`](#rqitemid_of) | Returns the text id of a defined item number. |
+| [`rq.item.no`](#rqitemno) | Returns the item number of a defined text id. |
 | [`rq.item.lock`](#rqitemlock) | Locks an item in the vault or the storage, or unlocks it, as the vault's LOCK and UNDO LOCK do (`アイテム_ＬＯＣＫ`, `アイテム_ＵＮＬＯＣＫ`). |
 | [`rq.item.sell`](#rqitemsell) | Sells an item from the vault, the storage or a character's gear, as the vault's SELL does (`アイテム_売却`): the game asks "Sell ...?" first, and on Yes the item goes, the shop restocks it, and you get 100 gold for an item priced over 1000, else 10. |
 | [`rq.item.donate`](#rqitemdonate) | Donates an item from the vault, the storage or a character's gear, as the vault's DONATE does (`アイテム_寄付`): the game asks "Donate ...?" first, and on Yes the item goes, the shop restocks it, and the donations count goes up by one. |
@@ -56,13 +57,16 @@ rq.item.transform(ii, "mymod:broken_lens")                       -- later, it br
 rq.item.define(def) -> integer
 ```
 
-`since 0.8.0`
+`since 0.8.0` `changed 2.71.0`
 
 Registers an item template.
 
-No instance exists until it is given or stocked.
+No instance exists until it is given or stocked. Defining the same id again replaces the template.
+Up to 1024 templates, every mod's together. The number is `def.no`, else the id's hash, and the
+save keeps it in each instance; `rq.item.no` gives an id's number.
 
-Raises an error for a text id whose number another id already has.
+Raises an error for a `no` that is not a whole number from 1000 to 9999, a text id whose number
+another id already has (naming both ids and their mods), or a 1025th template.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -71,6 +75,8 @@ Raises an error for a text id whose number another id already has.
 | Returns | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The item number. |
+
+> Changed in 2.71.0: `no`; 1024 templates (128 before); the error names both mods.
 
 ### rq.item.give
 
@@ -195,14 +201,14 @@ Name, price, effects and description change, as for a "broken" version of an ite
 rq.item.edit(who, patch)
 ```
 
-`since 0.8.0` `changed 0.15.0` `changed 2.65.1`
+`since 0.8.0` `changed 0.15.0` `changed 2.65.1` `changed 2.71.0`
 
 Patches an item number, for every new instance and the ones in the save.
 
 The patch takes the same fields as `rq.item.set`. It applies to every new instance, and to the ones
 already in the save after each load, or on the next frame when called later (all fields but `place`
 and `no`; an equipped item recalculates its owner). The save then keeps those values, also when the
-mod is removed. Each mod keeps one patch per item.
+mod is removed. Each mod keeps one patch per item; up to 1024 patches, every mod's together.
 
 A patch's `info` stays when the game builds an item's description again from its kind and effects
 (its appraisal after a quest, gear that grows, the move to the third world); with several patches,
@@ -216,6 +222,8 @@ the last one with an `info` gives it.
 > Changed in 0.15.0: Reaches instances already in the save.
 
 > Changed in 2.65.1: A patch's `info` stays through the game's own description.
+
+> Changed in 2.71.0: 1024 patches (128 before).
 
 ### rq.item.equip
 
@@ -309,6 +317,33 @@ Returns the text id of a defined item number.
 | Returns | Type | Description |
 | --- | --- | --- |
 | `id` | `string\|nil` | The text id, or nil when no mod defined that number. |
+
+### rq.item.no
+
+```lua
+rq.item.no(id) -> integer|nil
+```
+
+`since 2.71.0`
+
+Returns the item number of a defined text id.
+
+The number `rq.item.define` gave the id: its `no`, else the id's hash. The calls that take an item
+take the text id too; this is for those that take a number only, such as `rq.item.find`.
+
+```lua
+local lenses = rq.item.find(rq.item.no("mymod:lens"))
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The text id. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer\|nil` | The item number, or nil when no mod defined that id. |
+
+See also: [`rq.item.id_of`](rq.item.md#rqitemid_of)
 
 ### rq.item.lock
 

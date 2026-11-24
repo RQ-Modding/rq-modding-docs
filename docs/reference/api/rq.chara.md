@@ -63,6 +63,7 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 | [`rq.chara.dismiss`](#rqcharadismiss) | Removes a character from the roster (`Ｃ削除`). |
 | [`rq.chara.number`](#rqcharanumber) | Returns the character number in a roster slot. |
 | [`rq.chara.id_of`](#rqcharaid_of) | Returns the text id of a defined character number. |
+| [`rq.chara.no`](#rqcharano) | Returns the character number of a defined text id. |
 | [`rq.chara.edit`](#rqcharaedit) | Patches a character, again at the end of every recalculation, so it covers old saves too. |
 | [`rq.chara.get`](#rqcharaget) | Returns everything known about a character. |
 | [`rq.chara.set`](#rqcharaset) | Writes character fields by the names `rq.chara.get` uses. |
@@ -386,15 +387,19 @@ This is what the game's price (`スキルポン`) reads when it raises the cost 
 rq.chara.define(def) -> integer
 ```
 
-`since 0.4.0` `changed 2.70.1`
+`since 0.4.0` `changed 2.70.1` `changed 2.71.0`
 
 Registers a character template.
 
 Nothing joins the roster until `rq.chara.recruit`. Defining the same id again replaces the
-template. Up to 96 templates.
+template. Up to 1024 templates, every mod's together.
 
-Raises an error for a missing or too long id, an id whose number another id already has, `lines`
-that is not a list of at most 5, or a 97th template.
+The number is `def.no`, else the id's hash (see `rq.CharaDef.no`), and the save keeps it: a
+character keeps its number as long as its id and `no` stay. `rq.chara.no` gives an id's number.
+
+Raises an error for a missing or too long id, a `no` that is not a whole number from 1000 to 9999,
+an id whose number another id already has (naming both ids and their mods), `lines` that is not a
+list of at most 5, or a 1025th template.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -405,6 +410,8 @@ that is not a list of at most 5, or a 97th template.
 | `no` | `integer` | The character number the id maps to, 1000 or more. |
 
 > Changed in 2.70.1: `lines` takes up to 5 and raises an error for more: a sixth closed the game when the character was made.
+
+> Changed in 2.71.0: `no`; 1024 templates (96 before); the error names both mods.
 
 See also: [`rq.chara.recruit`](rq.chara.md#rqchararecruit)
 
@@ -609,20 +616,47 @@ Returns the text id of a defined character number.
 | --- | --- | --- |
 | `id` | `string\|nil` | The text id, or nil when no mod defined that number. |
 
+### rq.chara.no
+
+```lua
+rq.chara.no(id) -> integer|nil
+```
+
+`since 2.71.0`
+
+Returns the character number of a defined text id.
+
+The number `rq.chara.define` gave the id: its `no`, else the id's hash.
+
+```lua
+local ALICE = rq.chara.no("mymod:alice")
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The text id. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer\|nil` | The character number, or nil when no mod defined that id. |
+
+See also: [`rq.chara.id_of`](rq.chara.md#rqcharaid_of)
+
 ### rq.chara.edit
 
 ```lua
 rq.chara.edit(who, patch)
 ```
 
-`since 0.4.0` `changed 1.2.1`
+`since 0.4.0` `changed 1.2.1` `changed 2.71.0`
 
 Patches a character, again at the end of every recalculation, so it covers old saves too.
 
 Each mod keeps one patch per character; calling again replaces it. Every edited character is
 recalculated once right after a save loads. A patch made later, with the save already loaded,
 waits for the character's next recalculation; `rq.chara.recalc` applies it now. `weapon`, `armor`,
-`item` and `special` apply only when the character is created. Up to 192 patches.
+`item` and `special` apply only when the character is created. Up to 1024 patches, every mod's
+together.
 
 ```lua
 rq.chara.edit("mymod:alice", { init = { spd = 10 }, weakness_known = true })
@@ -634,6 +668,8 @@ rq.chara.edit("mymod:alice", { init = { spd = 10 }, weakness_known = true })
 | `patch` | [`rq.CharaEdit`](../types/rq.CharaEdit.md) | The fields to set. |
 
 > Changed in 1.2.1: Edited characters are recalculated once after a save loads.
+
+> Changed in 2.71.0: 1024 patches (192 before).
 
 ### rq.chara.get
 

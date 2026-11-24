@@ -233,7 +233,7 @@ The boss stands on the room's wide spot, the open middle of a large room. Its fi
 with the boss's rules (no escape, the boss music), and a loss ends the quest as a failure.
 
 ```lua
-rq.monster.group({ id = "mymod:queen", enemies = { 0, rq.ids.monster.COCKROACH, 0 } })
+rq.monster.group({ id = "mymod:queen", lineups = { { 0, rq.ids.monster.COCKROACH, 0 } } })
 
 rq.quests.define({
   id = "mymod:roach_queen",
