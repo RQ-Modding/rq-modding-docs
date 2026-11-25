@@ -39,7 +39,7 @@ local KING = rq.monster.define({ id = "mymod:king_roach", base = rq.ids.monster.
 | [`rq.monster.group`](#rqmonstergroup) | Defines an enemy group of the mod's own. |
 | [`rq.monster.no`](#rqmonsterno) | Returns the number of a mod's monster or group by its text id. |
 | [`rq.monster.models`](#rqmonstermodels) | Lists the game's model table, with the models mods made after it. |
-| [`rq.monster.model`](#rqmonstermodel) | Makes a model of the game's at another size or place, for a monster's `model` field. |
+| [`rq.monster.model`](#rqmonstermodel) | Makes a model for a monster's `model` field: a game model at another size, place or look, or a 3D model of the mod's own file. |
 
 ### rq.monster.get
 
@@ -267,7 +267,7 @@ local SWARM = rq.monster.no("mymod:roaches")
 rq.monster.models() -> rq.ModelInfo[]
 ```
 
-`since 2.40.0` `changed 2.64.0`
+`since 2.40.0` `changed 2.64.0` `changed 2.73.0`
 
 Lists the game's model table, with the models mods made after it.
 
@@ -283,18 +283,22 @@ for _, m in ipairs(rq.monster.models()) do rq.log(m.model, m.name, m.scale) end
 
 > Changed in 2.64.0: `textures` on a mod's model with textures of its own.
 
+> Changed in 2.73.0: `file` and `hit` on a mod's model.
+
 ### rq.monster.model
 
 ```lua
 rq.monster.model(def) -> integer
 ```
 
-`since 2.40.0` `changed 2.64.0`
+`since 2.40.0` `changed 2.64.0` `changed 2.73.0`
 
-Makes a model of the game's at another size or place, for a monster's `model` field.
+Makes a model for a monster's `model` field: a game model at another size, place or look, or a
+3D model of the mod's own file.
 
-It adds an entry after the game's model table, with the base's 3D file and motions, and returns its
-number; the table is built again with it each time the game reads it. The number comes from the
+It adds an entry after the game's model table, with the base's 3D file and motions (or the mod's
+file and its animations), and returns its number; the table is built again with it each time the
+game reads it. The number comes from the
 order of the calls in a run, so give it to a monster (`rq.monster.define` or `edit`) at the top
 level of the mod and do not keep it in a save. The mod that made an id may call again, which
 changes the same model: give every field again, as an omitted one goes back to the base's (and
@@ -306,18 +310,35 @@ on the same path; the names it does not give follow `rq.image.texture`, then the
 from the game's own picture. A change shows as `rq.image.texture`'s does: at the next load of the
 model while the game holds no copy of it. An empty table is no textures.
 
-A mod's model, with textures or not, plays its base's attack effects and waits for its hits as its
-base does: the game's tables of both know the game's model numbers only. The effect table is read
-for the base's number unless it has a row for the model's own number (a mod may add one); the hit
-timing is always the base's. A mod's `rq.ain.hook` on `T_BattleEffectDataManager@search` or
-`戦闘_敵モーション当たり待ち率` sees the number the game then uses.
+With `file`, the model is the mod's own: a glTF 2.0 file made in Blender (or another program that
+writes glTF), read and checked when this is called, drawn by the game's renderer with the game's
+outline and lights, its pictures and animations the file's. Its size and place default to 1 and 0,
+as the base's fit the base's model; its shadow is the base's kind. The animations play the moments
+of a fight by their names (`motions`, `rq.ModelMotions`): an idle, an attack and a damage are needed.
+The file's problems are worded for its maker: the error names the first ones, and `logs\rqmod.log`
+lists every one with the notes (what the game leaves out, such as shape keys) and the animation
+each moment plays. Rance Browser opens the same file, draws it beside a game monster and gives the
+same check. The file stays in memory while the game runs (`rq.debug.stats`' `model_mb`); a call
+with another file changes the model at its next load. The file is read at the call and its model
+built when a fight first shows it: the game's Burner as a file (5,062 triangles, 41 bones, 7
+pictures, 855 KB) is read in about 3 ms and built in about 7.
+
+A mod's model, with textures, a file or neither, plays its base's attack effects and waits for its
+hits as its base does: the game's tables of both know the game's model numbers only. The effect
+table is read for the base's number unless it has a row for the model's own number (a mod may add
+one); the hit timing is the base's unless `hit` gives one. A mod's `rq.ain.hook` on
+`T_BattleEffectDataManager@search` or `戦闘_敵モーション当たり待ち率` sees the number the game then
+uses.
 
 Raises an error for a `def` that is not a table, an `id` that is not a text, an unknown field, a
 `base` that is not a game model, a `scale` that is not above 0 and at most 50, an offset that is
 not a number, an id another mod made, or when the table cannot be read; for `textures` that are
 not a table, a key that is not a texture's name, "*" given anything but colors, "*" on a base
 with no model or no colour texture, or an entry `rq.image.texture` would refuse, each with the
-call's id. A call that raises an error changes nothing.
+call's id; for a `file` that is not a text, outside the mod's folder, missing or larger than
+64 MB, or that the game cannot draw (with the file's problems), `textures` beside it, `motions`
+without it or naming an animation the file lacks, a needed moment with no animation, and a `hit`
+that is not a whole number from 0 to 100. A call that raises an error changes nothing.
 
 ```lua
 local ROACH_MODEL = 100122  -- rq.monster.get(rq.ids.monster.COCKROACH).model
@@ -330,17 +351,23 @@ local BLUE = rq.monster.model({ id = "mymod:blue_roach", base = ROACH_MODEL,
 -- A cyan goldfish of its own, by numbers (the Cockroach is grey, which numbers leave grey).
 local CYAN_FISH = rq.monster.model({ id = "mymod:cyan_fish", base = 100131,
   textures = { ["*"] = { hue = 170 } } })
+-- A slime of the mod's own, its attack's hit at half of it, on the Cockroach's effects.
+local SLIME = rq.monster.model({ id = "mymod:slime", base = ROACH_MODEL, file = "models/slime.glb",
+  motions = { big_attack = "splash" }, hit = 50 })
+rq.monster.define({ id = "mymod:slime", base = rq.ids.monster.COCKROACH, name = "Slime", model = SLIME })
 ```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `def` | [`rq.ModelDef`](../types/rq.ModelDef.md) | The base model and its size and place. |
+| `def` | [`rq.ModelDef`](../types/rq.ModelDef.md) | The base model and its size and place, or the mod's own file. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `model` | `integer` | The model number. |
 
 > Changed in 2.64.0: `textures`; the base's attack effects and hit timing.
+
+> Changed in 2.73.0: `file`, `motions` and `hit`.
 
 ## Events
 

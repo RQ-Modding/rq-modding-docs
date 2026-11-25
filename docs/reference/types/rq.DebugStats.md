@@ -35,6 +35,8 @@ start and end of a stretch to average it exactly.
 | `picture_mb` | `number` | The pixels of the still and composed pictures read and kept, in MB: at most 128 once a picture is drawn (see `rq.image`). Since 2.71.0. |
 | `picture_decodes` | `integer` | The pictures read since the game started, again after being let go too. Since 2.71.0. |
 | `picture_drops` | `integer` | The pictures let go to keep within 128 MB since the game started. Since 2.71.0. |
+| `models` | `integer` | The mods' models of their own files (`rq.monster.model`'s `file`). Since 2.73.0. |
+| `model_mb` | `number` | Their files, kept in memory while the game runs, in MB. Since 2.73.0. |
 | `hd` | `boolean` | The last frame showed HD mode's frame (`rq.ui.window`'s `hd_shown`). Since 2.72.0. |
 | `hd_ms` | `number` | The time HD mode's second drawing of the frame takes the CPU, in ms, smoothed; 0 before the first. Since 2.72.0. |
 | `hd_frames` | `integer` | Frames drawn at the window's size by HD mode since the game started. Since 2.72.0. |
