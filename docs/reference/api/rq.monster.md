@@ -283,7 +283,7 @@ for _, m in ipairs(rq.monster.models()) do rq.log(m.model, m.name, m.scale) end
 
 > Changed in 2.64.0: `textures` on a mod's model with textures of its own.
 
-> Changed in 2.73.0: `file` and `hit` on a mod's model.
+> Changed in 2.73.0: `file` and `hit` on a mod's model; the party's figures of the mods' own, with `figure`.
 
 ### rq.monster.model
 

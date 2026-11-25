@@ -22,6 +22,7 @@ On a map grid, `x` runs east and `z` north.
 | [`rq.dungeon.remove`](#rqdungeonremove) | Removes the object on a cell of the current map. |
 | [`rq.dungeon.looks`](#rqdungeonlooks) | Lists the looks a mod's object can have: the game's props, by name. |
 | [`rq.dungeon.look`](#rqdungeonlook) | Makes a look of the mod's own for its objects on a quest's map: a 3D model of the mod's file. |
+| [`rq.dungeon.figure`](#rqdungeonfigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the party. |
 | [`rq.dungeon.traps`](#rqdungeontraps) | Returns the trap kinds' weights in the current area. |
 | [`rq.dungeon.set_traps`](#rqdungeonset_traps) | Sets the trap kinds' weights in the current area. |
 
@@ -384,6 +385,60 @@ end)
 | Returns | Type | Description |
 | --- | --- | --- |
 | `number` | `integer` | The look's number in the game's object table, 10000 to 19999. |
+
+### rq.dungeon.figure
+
+```lua
+rq.dungeon.figure(def) -> integer|nil
+```
+
+`since 2.73.0`
+
+Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the
+party.
+
+The game draws Rance's figure on the map. With this, the map draws the mod's file in its place:
+a glTF 2.0 file made in Blender (or another program that writes glTF), read and checked when this
+is called, as `rq.monster.model`'s `file` is. Its problems are worded for its maker: the error
+names the first ones, and `logs\rqmod.log` lists every one, with the animations it plays. It is
+drawn with the game's outline, lights and shadow, plays its idle while it stands and its walk
+while it walks, and stands where the game's figure stands, facing where it faces.
+
+It shows from the next map that loads; on a map, as soon as the figure stands still (a step it is
+taking ends first), and a call again with another file shows the new file the same way. A
+character's own figure (`rq.chara.figure`) wins while that character leads the party. The figures
+some story quests show in the game's place stay the game's, and the mod's comes back after them;
+a suspend save resumes with it. Its model is an entry of the game's model table, which
+`rq.monster.models` lists with its id, `file` and `figure`.
+
+One mod sets everyone's figure: the mod that set it may call again with another def (the same id
+changes that figure, another id makes a new one) or with nil, which puts the game's figure back.
+
+Raises an error for a `def` that is neither a table nor nil, an id that is not a text, is a
+monster model's id (`rq.monster.model`) or was made by another mod, an unknown field, a `scale`
+that is not a number above 0 and at most 50, `motions` that is not a table, names a moment other
+than `idle` and `walk` or an animation the file lacks, no animation for the idle or the walk, a
+`file` that is not a text, outside the mod's folder, missing or larger than 64 MB, or that the
+game cannot draw (with the file's problems), and when another mod set everyone's figure. A call
+that raises an error changes nothing.
+
+```lua
+rq.dungeon.figure({ id = "mymod:hero", file = "models/hero.glb" })
+-- a file whose animations have other names, drawn a little smaller than Rance
+rq.dungeon.figure({ id = "mymod:hero", file = "models/hero.glb", scale = 1.8,
+  motions = { idle = "Idle", walk = "Walk" } })
+rq.dungeon.figure(nil) -- the game's figure again
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file, or nil for the game's figure. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `model` | `integer\|nil` | The figure's model number (`rq.monster.models`), or nil for nil. |
+
+See also: [`rq.chara.figure`](rq.chara.md#rqcharafigure)
 
 ### rq.dungeon.traps
 

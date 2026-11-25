@@ -64,6 +64,7 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 | [`rq.chara.number`](#rqcharanumber) | Returns the character number in a roster slot. |
 | [`rq.chara.id_of`](#rqcharaid_of) | Returns the text id of a defined character number. |
 | [`rq.chara.no`](#rqcharano) | Returns the character number of a defined text id. |
+| [`rq.chara.figure`](#rqcharafigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own while this character leads the party. |
 | [`rq.chara.edit`](#rqcharaedit) | Patches a character, again at the end of every recalculation, so it covers old saves too. |
 | [`rq.chara.get`](#rqcharaget) | Returns everything known about a character. |
 | [`rq.chara.set`](#rqcharaset) | Writes character fields by the names `rq.chara.get` uses. |
@@ -643,6 +644,50 @@ local ALICE = rq.chara.no("mymod:alice")
 | `no` | `integer\|nil` | The character number, or nil when no mod defined that id. |
 
 See also: [`rq.chara.id_of`](rq.chara.md#rqcharaid_of)
+
+### rq.chara.figure
+
+```lua
+rq.chara.figure(chara, def) -> integer|nil
+```
+
+`since 2.73.0`
+
+Draws the party's figure on a quest's map from a 3D model of the mod's own while this character
+leads the party.
+
+The party's leader is its first character in rank order (`rq.party.get`). While this character
+leads, the map draws this figure; otherwise the figure `rq.dungeon.figure` set, else the game's.
+On a map the figure follows the leader: read four times a second, it changes as soon as the
+figure stands still, such as after the party screen or a character sent home. The file, its
+animations and its size are as `rq.dungeon.figure` takes them, and so are the story's figures and
+a suspend save.
+
+One mod sets a character's figure: the mod that set it may call again with another def or with
+nil, which takes it away. A figure's id may serve several characters and everyone's figure; each
+call reads its file again.
+
+Raises an error for a character that is neither a number from 1 to 9999 nor the id of a character
+defined before (`rq.chara.define`), when another mod set this character's figure, and for what
+`rq.dungeon.figure` refuses. A call that raises an error changes nothing.
+
+```lua
+rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, { id = "mymod:kenshin", file = "models/kenshin.glb" })
+rq.chara.figure("mymod:alice", { id = "mymod:alice", file = "models/alice.glb",
+  motions = { walk = "run" } })
+rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, nil) -- taken away: Kenshin leads with everyone's figure
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `chara` | `integer\|string` | The character number (`rq.ids.chara`, `rq.chara.number`), or a defined character's id. |
+| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file, or nil to take it away. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `model` | `integer\|nil` | The figure's model number (`rq.monster.models`), or nil for nil. |
+
+See also: [`rq.dungeon.figure`](rq.dungeon.md#rqdungeonfigure)
 
 ### rq.chara.edit
 

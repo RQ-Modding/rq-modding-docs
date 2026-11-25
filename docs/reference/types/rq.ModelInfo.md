@@ -18,6 +18,7 @@ A model in the game's model table, as `rq.monster.models` lists it.
 | `textures` *(optional)* | `table<string, string\|string[]\|` [`rq.TextureColors`](rq.TextureColors.md) `>` | For a mod's model with textures of its own: a copy of the `textures` it was given. `poly` stays the folder it draws. |
 | `file` *(optional)* | `string` | For a mod's model of its own file: the file, as `rq.monster.model` was given it. `poly` is then the file's name without its folder and extension. Since 2.73.0. |
 | `hit` *(optional)* | `integer\|{attack?: integer, big_attack?: integer}` | For a mod's model given a `hit`: a copy of it. Since 2.73.0. |
+| `figure` *(optional)* | `boolean` | True for the party's figure of a mod's own (`rq.dungeon.figure`, `rq.chara.figure`), whose motions 0 and 1 are its idle and walk. Since 2.73.0. |
 
 ## Used by
 

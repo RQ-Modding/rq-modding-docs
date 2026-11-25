@@ -125,6 +125,8 @@ Loader version 2.73.0.
 | [`rq.FightBackground`](types/rq.FightBackground.md) | One of the game's fight backgrounds. |
 | [`rq.FightOpts`](types/rq.FightOpts.md) | What `rq.battle.start` takes. Only `enemies` is needed. |
 | [`rq.FightResult`](types/rq.FightResult.md) | How a fight from `rq.battle.start` ended, its second value. |
+| [`rq.FigureDef`](types/rq.FigureDef.md) | What `rq.dungeon.figure` and `rq.chara.figure` take. |
+| [`rq.FigureMotions`](types/rq.FigureMotions.md) | The animations the party's figure plays on a quest's map (`rq.FigureDef`'s `motions`), each by its name in the file, round and round at the game's 30 frames a second. |
 | [`rq.FlashBitmap`](types/rq.FlashBitmap.md) | One bitmap of a game Flash file, as `rq.image.flash_bitmaps` lists it. |
 | [`rq.FlashBitmapOpts`](types/rq.FlashBitmapOpts.md) | Options for `rq.image.flash_bitmap`. |
 | [`rq.FlashInfo`](types/rq.FlashInfo.md) | What `rq.image.flash_info` returns. |

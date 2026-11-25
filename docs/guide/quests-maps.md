@@ -196,13 +196,42 @@ end)
 Callbacks run in turn, each seeing what the one before left. The scene still names the game's
 chance. It runs for the game's traps and for those a mod placed.
 
+## The party's figure
+
+The map draws the party as one small figure, Rance's. Since 2.73.0, `rq.dungeon.figure` draws a 3D
+model of the mod's own in its place: a glTF file made in Blender, in the mod's folder, read and
+checked as `rq.dungeon.look`'s file is. The figure plays the file's animation named `taiki` round
+and round while it stands and the one named `aruki` while it walks, as the game names Rance's
+(`motions` names others), at the size of Rance's figure unless `scale` gives another: a model as
+tall as Rance's figure in Blender (1.78 m, as Rance Browser exports it) stands as tall as Rance.
+
+```lua
+rq.dungeon.figure({ id = "mymod:hero", file = "models/hero.glb" })
+-- one character's own, while that character leads the party
+rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, { id = "mymod:kenshin", file = "models/kenshin.glb",
+  motions = { walk = "run" } })
+```
+
+- **When it shows.** From the next map that loads; on a map, as soon as the figure stands still.
+  The same id with another file or `scale` changes it the same way, and `nil` gives Rance's back.
+- **The leader.** `rq.chara.figure` gives one character a figure, by its number or the id of a
+  character the mod defined. The map shows it while that character leads, the party's first in
+  rank order, and everyone's figure otherwise; it looks at the leader four times a second, so the
+  figure follows a change of the party at the next stop.
+- **The story's figures.** A few quests turn the party into another figure for their story (at
+  Kawanakajima); those stay the game's, and the mod's comes back after them.
+- **Saves.** A suspend save keeps the game's own mark, so it resumes with the mod's figure, or with
+  Rance's when the mod is not loaded.
+- One mod sets everyone's figure, and one mod each character's. Rance Browser's 3D tab opens the
+  file, says what it plays as the figure and gives the line.
+
 ## Not yet
 
 These are on the [Roadmap](../roadmap.md):
 
-- New 3D models, rooms of a mod's own and warps off the 4 by 4 grid (phase P). New monsters and
-  enemy groups for the game's areas came in 2.40.0 ([Monsters and enemy groups](monsters.md)),
-  quests of a mod's own in 2.41.0 and their maps of the game's rooms in 2.42.0 ([Quests of your
-  own](new-quests.md)).
+- Rooms of a mod's own and warps off the 4 by 4 grid (phase P). New monsters and enemy groups for
+  the game's areas came in 2.40.0 ([Monsters and enemy groups](monsters.md)), quests of a mod's own
+  in 2.41.0 and their maps of the game's rooms in 2.42.0 ([Quests of your own](new-quests.md)), and
+  3D models of a mod's own in 2.73.0: a monster's, an object's look and the party's figure.
 - A trap with a mod's own text and effect: a custom object does it today.
 - Writing the run's EXP so far, its gold and fee.
