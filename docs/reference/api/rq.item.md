@@ -57,7 +57,7 @@ rq.item.transform(ii, "mymod:broken_lens")                       -- later, it br
 rq.item.define(def) -> integer
 ```
 
-`since 0.8.0` `changed 2.71.0`
+`since 0.8.0` `changed 2.71.0` `changed 2.72.0`
 
 Registers an item template.
 
@@ -77,6 +77,8 @@ another id already has (naming both ids and their mods), or a 1025th template.
 | `no` | `integer` | The item number. |
 
 > Changed in 2.71.0: `no`; 1024 templates (128 before); the error names both mods.
+
+> Changed in 2.72.0: `icon` takes an `rq.ImageFile`.
 
 ### rq.item.give
 
@@ -159,12 +161,13 @@ end
 rq.item.set(ii, fields)
 ```
 
-`since 0.8.0`
+`since 0.8.0` `changed 2.72.0`
 
 Writes an instance's fields.
 
 The fields are `name`, `info`, `effects`, `price`, `rarity`, `level`, `icon`, `rank`, `subtype`,
-`type`, `locked`, `vanishes` and `place`. After changing the effects of an equipped item, call
+`type`, `locked`, `vanishes` and `place`; `icon` takes a CG number, a file in the mod's folder or
+an `rq.ImageFile`, as in `rq.item.define`. After changing the effects of an equipped item, call
 `rq.chara.recalc` on its owner.
 
 Raises an error for an unknown field.
@@ -173,6 +176,8 @@ Raises an error for an unknown field.
 | --- | --- | --- |
 | `ii` | `integer` | The instance. |
 | `fields` | `table` | The fields to write. |
+
+> Changed in 2.72.0: `icon` takes an `rq.ImageFile`.
 
 ### rq.item.transform
 
@@ -201,7 +206,7 @@ Name, price, effects and description change, as for a "broken" version of an ite
 rq.item.edit(who, patch)
 ```
 
-`since 0.8.0` `changed 0.15.0` `changed 2.65.1` `changed 2.71.0`
+`since 0.8.0` `changed 0.15.0` `changed 2.65.1` `changed 2.71.0` `changed 2.72.0`
 
 Patches an item number, for every new instance and the ones in the save.
 
@@ -224,6 +229,8 @@ the last one with an `info` gives it.
 > Changed in 2.65.1: A patch's `info` stays through the game's own description.
 
 > Changed in 2.71.0: 1024 patches (128 before).
+
+> Changed in 2.72.0: `icon` takes an `rq.ImageFile`.
 
 ### rq.item.equip
 

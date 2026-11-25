@@ -93,10 +93,22 @@ laptops), the window keeps the size Windows gives it there, and the game is draw
 own pixels with the filter you picked, so it is larger than 1024 by 768 there too: FSR 1, Lanczos or
 xBRZ keep it sharpest.
 
-The 3D (a fight's monsters, a quest's map) is drawn at the window's own pixels when the window is
-larger than 1024 by 768, so it is as sharp as the window allows, while the rest is scaled up with the
-filter. To scale it up with the rest instead, pick **3D at the Window's Size** in the box at the left
-of **Other 2**, then **Disabled**, or untick it in the title bar's menu.
+When the window is larger than 1024 by 768, **Drawn at the Window's Size** (in the box at the left
+of **Other 2**, and in the title bar's menu) says what is drawn at the window's own pixels instead of
+scaled up with the filter:
+
+- **Everything** (HD mode, the default): the text, the menus, the pictures and the 3D. The letters
+  come from the game's font at twice their size, so the text is as sharp as the window allows; each
+  of the game's pictures is enlarged on its own, about as sharp as Lanczos without its halo. The
+  game's art was made at 1024 by 768: only a mod's pictures made at twice the size are sharper than
+  that. See [HD mode](./hd-mode).
+- **3D Only**: a fight's monsters and a quest's map at the window's pixels, the rest scaled up with
+  the filter (the setting before 2.72.0).
+- **Disabled**: the whole picture is drawn at 1024 by 768, then scaled up with the filter.
+
+The filter you pick under **Magnification** is used only where the window shows the 1024 by 768
+picture: with **3D Only** or **Disabled**, and for an instant in HD mode when the window's size
+changes.
 
 Discord Rich Presence (your Discord profile shows that you are playing, while the Discord app is
 open) is a setting of the same box: **Discord Rich Presence**, then **Disabled** to turn it off.

@@ -16,6 +16,7 @@ What `rq.image.info` returns.
 | `frames` *(optional)* | `integer` | A moving picture's frames. Since 2.25.0. |
 | `ms` *(optional)* | `integer` | A moving picture's loop, in ms. Since 2.25.0. |
 | `drawn` *(optional)* | `boolean` | A moving picture is in the frame on the screen. Since 2.25.0; the frame on the screen since 2.69.0 (it was the last quarter second). |
+| `scale` *(optional)* | `1\|2` | With `mod`: 2 for a picture given at twice its size (`rq.ImageOpts`' `scale`), else 1. Since 2.72.0. |
 
 ## Used by
 

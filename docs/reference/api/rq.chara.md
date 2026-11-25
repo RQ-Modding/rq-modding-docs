@@ -387,7 +387,7 @@ This is what the game's price (`スキルポン`) reads when it raises the cost 
 rq.chara.define(def) -> integer
 ```
 
-`since 0.4.0` `changed 2.70.1` `changed 2.71.0`
+`since 0.4.0` `changed 2.70.1` `changed 2.71.0` `changed 2.72.0`
 
 Registers a character template.
 
@@ -412,6 +412,8 @@ list of at most 5, or a 1025th template.
 > Changed in 2.70.1: `lines` takes up to 5 and raises an error for more: a sixth closed the game when the character was made.
 
 > Changed in 2.71.0: `no`; 1024 templates (96 before); the error names both mods.
+
+> Changed in 2.72.0: `face` and `portrait` take an `rq.ImageFile`.
 
 See also: [`rq.chara.recruit`](rq.chara.md#rqchararecruit)
 
@@ -648,7 +650,7 @@ See also: [`rq.chara.id_of`](rq.chara.md#rqcharaid_of)
 rq.chara.edit(who, patch)
 ```
 
-`since 0.4.0` `changed 1.2.1` `changed 2.71.0`
+`since 0.4.0` `changed 1.2.1` `changed 2.71.0` `changed 2.72.0`
 
 Patches a character, again at the end of every recalculation, so it covers old saves too.
 
@@ -670,6 +672,8 @@ rq.chara.edit("mymod:alice", { init = { spd = 10 }, weakness_known = true })
 > Changed in 1.2.1: Edited characters are recalculated once after a save loads.
 
 > Changed in 2.71.0: 1024 patches (192 before).
+
+> Changed in 2.72.0: `face` and `portrait` take an `rq.ImageFile`.
 
 ### rq.chara.get
 
@@ -697,13 +701,14 @@ Returns everything known about a character.
 rq.chara.set(iic, fields)
 ```
 
-`since 0.4.0`
+`since 0.4.0` `changed 2.72.0`
 
 Writes character fields by the names `rq.chara.get` uses.
 
 `slots`, `name`, `short` and `face_name` work too, and `face` and `portrait` take an image path
-inside the mod's folder. A change to a derived stat (`hp_max`, `atk`, ...) lasts only until the
-next recalculation: use `init_*`, or `rq.chara.edit` to keep it.
+inside the mod's folder, or since 2.72.0 an `rq.ImageFile` for a file at twice the size. A change
+to a derived stat (`hp_max`, `atk`, ...) lasts only until the next recalculation: use `init_*`, or
+`rq.chara.edit` to keep it.
 
 Raises an error for a slot with no character or an unknown field.
 
@@ -715,6 +720,8 @@ rq.chara.set(iic, { hp = 1, weakness_known = true })
 | --- | --- | --- |
 | `iic` | `integer` | The character's roster slot. |
 | `fields` | `table` | Field names and new values. |
+
+> Changed in 2.72.0: `face` and `portrait` take an `rq.ImageFile`.
 
 ### rq.chara.skill_points
 

@@ -29,6 +29,9 @@ Faces are 196×232 and standing pictures 1024×768; the file keeps its proportio
 rq.chara.edit(52, { face = "faces/kaoru.png" })  -- 52 is Kaoru (rq.ids.chara)
 ```
 
+A file at twice the picture's size, with `scale = 2`, is drawn from its own pixels in HD mode on a
+larger window: see [Pictures at twice the size](./hd-pictures).
+
 `rq.image.info(no)` gives a number's size and whether a mod's picture is on it. Read the size of a
 game picture there before you draw one for it. To find a picture's number, look through them all
 in [Rance Browser](./file-browser) (`rance-browser.exe` in the game's `xsystem4` folder): it shows each

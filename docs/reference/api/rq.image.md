@@ -1,6 +1,6 @@
 # rq.image
 
-`since 0.6.0` `changed 2.25.0` `changed 2.63.0` `changed 2.64.0` `changed 2.71.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.63.0` `changed 2.64.0` `changed 2.71.0` `changed 2.72.0`
 
 Images from a mod's folder, shown by the game as CGs.
 
@@ -41,8 +41,24 @@ is 3 MB); past it, the one drawn longest ago is let go and read again from its f
 the next time it is drawn, the same picture. A screen already showing a picture keeps it.
 `rq.debug.stats` counts them. Moving pictures are read when they are added and always kept.
 
+**Pictures at twice their size** (2.72.0). With `scale = 2` (in `add`, `replace` and
+`flash_bitmap`'s options, and an `rq.ImageFile` for a `face`, `portrait` or `icon`) the file is a
+still picture at twice the size the picture has in the game: a face card's file is 392×464, a
+standing picture's 2048×1536. The game's picture is its half, made when it is read (each pixel the
+2 by 2 under it, its colour weighted by its alpha), so the game at 1024×768 shows it as before. In
+HD mode (Config's Other 2, "Drawn at the Window's Size" at Everything, on a window larger than
+1024×768) the picture is drawn from the file's own pixels wherever the game draws it, whole or a
+part: sprites, parts, scenes, character cards, `rq.sprite` and a Flash bitmap; a copy the game
+makes of it into another picture keeps them, and a picture the game draws on keeps them under what
+it draws. A file with an odd side gets a see-through row or column first. A picture at 2x keeps the
+file with its half, five times the half's memory, within the 128 MB above; in HD mode the 2x
+pictures on screen take at most 128 MB more of the GPU's (`rq.debug.stats`' `hd_pictures` and
+`hd_picture_mb`), and past it a new one is drawn at 1x and the log says so once. Moving pictures and
+`compose` take no scale.
+
 ```lua
 rq.chara.define({ id = "mymod:alice", name = "Alice", face = "faces/alice.png", class = 1 })
+rq.chara.define({ id = "mymod:bea", name = "Bea", face = { path = "faces/bea@2x.png", scale = 2 }, class = 4 })
 rq.chara.edit(52, { face = "faces/kaoru.gif" })  -- a new, moving face for Kaoru
 rq.image.replace(2000, "faces/rance.webp", { fit = "cover" })
 ```
@@ -74,7 +90,7 @@ rq.image.replace(2000, "faces/rance.webp", { fit = "cover" })
 rq.image.add(key, path, opts) -> integer
 ```
 
-`since 0.6.0` `changed 2.25.0` `changed 2.64.0` `changed 2.71.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.64.0` `changed 2.71.0` `changed 2.72.0`
 
 Registers a file from the mod's folder as a new CG number.
 
@@ -86,7 +102,8 @@ animated WebP is a moving picture (see `rq.image`); it is read when it is added,
 error here.
 
 Raises an error for a file not in the mod's folder, a path outside it, an unknown fit, a too long
-key, or all 90,000 numbers taken; for a moving picture also for a bad `fps` or `clock`, a file it
+key, a `scale` that is not 1 or 2, a `scale` of 2 for a GIF or an animated WebP, or all 90,000
+numbers taken; for a moving picture also for a bad `fps` or `clock`, a file it
 cannot read, a GIF over 1024 pixels a side or a WebP over 4096, and the limits in `rq.image`. A call
 that raises an error adds nothing, except that a moving picture that cannot be read takes away the
 image the key had.
@@ -99,6 +116,7 @@ says why.
 ```lua
 local ICON = rq.image.add("mymod:icon", "icons/star.png", { fit = "contain", w = 56, h = 56 })
 local SEA = rq.image.add("mymod:sea", "bg/sea.webp", { fps = 12 })  -- a moving background
+local CARD = rq.image.add("mymod:card", "cards/card@2x.png", { scale = 2 })  -- half the file's size, sharp in HD mode
 ```
 
 | Parameter | Type | Description |
@@ -117,13 +135,15 @@ local SEA = rq.image.add("mymod:sea", "bg/sea.webp", { fps = 12 })  -- a moving 
 
 > Changed in 2.71.0: No cap of 256; a key whose number is taken gets the next free one; kept within 128 MB.
 
+> Changed in 2.72.0: `opts.scale`.
+
 ### rq.image.replace
 
 ```lua
 rq.image.replace(cg, path, opts)
 ```
 
-`since 0.6.0` `changed 2.25.0` `changed 2.64.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.64.0` `changed 2.72.0`
 
 Shows a file wherever the game uses one of its CG numbers.
 
@@ -134,6 +154,7 @@ Raises an error as `rq.image.add` does, and reads the picture as `add` does.
 
 ```lua
 rq.image.replace(10011, "bg/castle_night.gif", { fit = "cover", clock = "real" })
+rq.image.replace(2000, "faces/rance@2x.png", { scale = 2 })  -- 392x464 for the 196x232 face
 ```
 
 | Parameter | Type | Description |
@@ -145,6 +166,8 @@ rq.image.replace(10011, "bg/castle_night.gif", { fit = "cover", clock = "real" }
 > Changed in 2.25.0: A GIF or an animated WebP is a moving picture.
 
 > Changed in 2.64.0: Every kind of PNG; a see-through colour; at most 16384 pixels a side.
+
+> Changed in 2.72.0: `opts.scale`.
 
 See also: [`rq.image.restore`](rq.image.md#rqimagerestore)
 
@@ -172,12 +195,12 @@ Undoes `rq.image.replace` or a `compose` on a game CG.
 rq.image.info(cg) -> rq.ImageInfo
 ```
 
-`since 0.6.0` `changed 2.25.0`
+`since 0.6.0` `changed 2.25.0` `changed 2.72.0`
 
 Returns what is on a CG number, and its size.
 
-Use it to read a game CG's size before drawing art for it. A moving picture also has `frames`, `ms`
-and `drawn`.
+Use it to read a game CG's size before drawing art for it (a file at twice the size is twice
+`w` by `h`). A moving picture also has `frames`, `ms` and `drawn`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -188,6 +211,8 @@ and `drawn`.
 | `info` | [`rq.ImageInfo`](../types/rq.ImageInfo.md) | What the number shows. |
 
 > Changed in 2.25.0: `frames`, `ms` and `drawn` for a moving picture.
+
+> Changed in 2.72.0: `scale`.
 
 ### rq.image.compose
 
@@ -304,7 +329,7 @@ Returns a GIF's size and length.
 rq.image.flash_bitmap(file, id, path, opts)
 ```
 
-`since 2.25.0` `changed 2.63.0` `changed 2.64.0`
+`since 2.25.0` `changed 2.63.0` `changed 2.64.0` `changed 2.72.0`
 
 Puts a picture from the mod's folder on one bitmap of a game Flash file.
 
@@ -318,9 +343,9 @@ on its own bitmaps. `rqmod-ctl flashdump` saves a file's bitmaps with their ids.
 bitmap is the file's own again.
 
 Raises an error for a file that is neither the game's nor added with `add_flash`, an id that is no
-bitmap in it, a GIF or an animated WebP, a fit of "none", a picture as `add` does, a picture that
-cannot be read (with the reason) or over 16384 pixels a side, or past 256 bitmaps or 32 million
-pixels in all.
+bitmap in it, a GIF or an animated WebP, a fit of "none", a `scale` that is not 1 or 2, a picture
+as `add` does, a picture that cannot be read (with the reason) or over 16384 pixels a side, or past
+256 bitmaps or 32 million pixels in all.
 
 ```lua
 -- A new look for Chiha in her cut-in: her picture and her white silhouette.
@@ -333,11 +358,13 @@ rq.image.flash_bitmap("カットイン・チハ", 19, "cutin/chiha_white.png")
 | `file` | `string` | The Flash file, as in `add_gif`. |
 | `id` | `integer` | The bitmap's id, from `flash_bitmaps`. |
 | `path` | `string\|nil` | A still picture inside the mod's folder, or nil for the game's bitmap. |
-| `opts` *(optional)* | [`rq.FlashBitmapOpts`](../types/rq.FlashBitmapOpts.md) | The fit. |
+| `opts` *(optional)* | [`rq.FlashBitmapOpts`](../types/rq.FlashBitmapOpts.md) | The fit and the scale. |
 
 > Changed in 2.63.0: A mod's own file from `add_flash`.
 
 > Changed in 2.64.0: Every kind of PNG; a picture that cannot be read is refused with its reason.
+
+> Changed in 2.72.0: `opts.scale`.
 
 ### rq.image.flash_bitmaps
 

@@ -12,7 +12,7 @@ An item template for `rq.item.define`.
 | `type` *(optional)* | `"weapon"\|"armor"\|"item"\|"special"\|"quest"\|"none"` | The slot: weapon (1), armor (11), item (17), special (21), quest (22), none (23, cannot be equipped). Default "item". |
 | `subtype` *(optional)* | `integer` | The detailed kind (`種類詳細`, `rq.ids.item_kind`); a familiar is 20. |
 | `rank` *(optional)* | `integer` | The kind rank (`種類ランク`). Default 10. |
-| `icon` *(optional)* | `integer\|string` | A game CG number or a file in the mod's folder (shown at 100×100, proportions kept). Default: a grey question mark (since 0.15.0). |
+| `icon` *(optional)* | `integer\|string\|` [`rq.ImageFile`](rq.ImageFile.md) | A game CG number or a file in the mod's folder (shown at 100×100, proportions kept), or an `rq.ImageFile` with `scale = 2` for a file at 200×200 (2.72.0). Default: a grey question mark (since 0.15.0). |
 | `price` *(optional)* | `integer` | The price. |
 | `level` *(optional)* | `integer` | The level needed to equip it (`装備ＬＶ`). |
 | `rarity` *(optional)* | `integer` | The rarity (`レアランク`). |

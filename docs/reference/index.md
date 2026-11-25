@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.71.0.
+Loader version 2.72.0.
 
 ## Namespaces
 
@@ -143,6 +143,7 @@ Loader version 2.71.0.
 | [`rq.HpEvent`](types/rq.HpEvent.md) | What `rq.battle.on_hp` gets. |
 | [`rq.HudCgOpts`](types/rq.HudCgOpts.md) | How `rq.hud.cg` draws a CG. |
 | [`rq.HudTextStyle`](types/rq.HudTextStyle.md) | How `rq.hud.text` draws text. |
+| [`rq.ImageFile`](types/rq.ImageFile.md) | A picture file at a scale, where a character's `face` and `portrait` or an item's `icon` take a path: `{ path = "faces/alice@2x.png", scale = 2 }` is a file at twice the picture's size (see `rq.image`). The same path and scale give the same CG number. |
 | [`rq.ImageInfo`](types/rq.ImageInfo.md) | What `rq.image.info` returns. |
 | [`rq.ImageLayer`](types/rq.ImageLayer.md) | One layer of `rq.image.compose`: a part of a CG, a fill, or text. |
 | [`rq.ImageOpts`](types/rq.ImageOpts.md) | Options for `rq.image.add` and `rq.image.replace`. |
