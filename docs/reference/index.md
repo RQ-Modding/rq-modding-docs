@@ -155,6 +155,8 @@ Loader version 2.73.0.
 | [`rq.LearnableRow`](types/rq.LearnableRow.md) | One row of the skill buy list, from `rq.chara.learnable`. |
 | [`rq.LearnCtx`](types/rq.LearnCtx.md) | What `rq.chara.on_learn` gets for one purchase. |
 | [`rq.LevelUpCtx`](types/rq.LevelUpCtx.md) | What `rq.chara.on_level_up` callbacks get. |
+| [`rq.LookDef`](types/rq.LookDef.md) | What `rq.dungeon.look` takes. |
+| [`rq.LookMotions`](types/rq.LookMotions.md) | The animations a mod's own look plays on a quest's map (`rq.dungeon.look`'s `motions`), each by its name in the file, at the game's 30 frames a second. |
 | [`rq.LootAdd`](types/rq.LootAdd.md) | An item for `rq.loot.add`. |
 | [`rq.LootItem`](types/rq.LootItem.md) | An item the player will find, from `rq.loot.list`. |
 | [`rq.MagicCtx`](types/rq.MagicCtx.md) | What `rq.combat.on_magic` gets for one spell. |

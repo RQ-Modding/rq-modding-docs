@@ -141,6 +141,21 @@ end)
 - **The look** is one of the game's props, by name: `rq.dungeon.looks()` lists them. `hidden` shows
   nothing, as the game's silent events. The look is only what is drawn: a step runs the object's
   function whatever its look, so a `spring` look does not heal and a `gold` look gives no gold.
+- **A look of your own.** Since 2.73.0, `rq.dungeon.look` makes a look from a 3D model in the mod's
+  folder, a glTF file made in Blender. Call it at the mod's top level and give its id as the object's
+  `look`. On the map it plays the file's animation named `idle` round and round; a step on it plays
+  the one named `touch` once, the party waiting for it, then the object's function runs. `like`
+  takes a game look's rules (whether the party may walk onto the cell, how near a step touches it),
+  and `scale` its size:
+
+  ```lua
+  rq.dungeon.look({ id = "mymod:crystal", file = "models/crystal.glb", like = "event", scale = 1.5 })
+  -- then, in on_area:
+  rq.dungeon.place("custom", g.player.x + 2, g.player.z, { id = "mymod:altar", look = "mymod:crystal" })
+  ```
+
+  Rance Browser's 3D tab opens the file and gives this line. A save keeps the look on its cell; if
+  the mod is not loaded when the save is played, the cell shows the `event` look.
 - **Once or kept.** As the game's events, the object is used once: it is gone before the function
   runs. With `keep = true` in `place` it comes back on its cell after every step, and
   `ctx:remove()` takes it away. `ctx.keep = true` in the function brings it back after this step
