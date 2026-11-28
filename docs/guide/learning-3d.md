@@ -139,6 +139,8 @@ inside its edges and finds paths across it.
   Browser's **Walk mesh** box draws it over the room.
 - **In Blender:** an object named `collision`, drawn like the others; hide it (its eye in the
   Outliner) to see the room.
+- **In a mod:** a room of the mod's own has one, the mesh whose object has the custom property
+  `rq_walk_mesh` ([A room of your own](new-quests.md#a-room-of-your-own)).
 
 ## glTF
 

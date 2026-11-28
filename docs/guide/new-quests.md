@@ -2,10 +2,11 @@
 
 Since loader 2.41.0 a mod can add quests to the quest list ([`rq.quests.define`](../reference/api/rq.quests.md)):
 a story, a quest of fights, a menu, a chain of quests. Since 2.42.0 a quest can also have a map,
-built from the game's own rooms ([A quest with a map](#a-quest-with-a-map)). The player takes one
-from the list as a game quest, with the autosave and the try counted, and the game's result screen
-ends it. Each example on this page is a whole `init.lua`; set `loader` to `2.41.0` in its
-`mod.json`, or `2.42.0` for a map.
+built from the game's own rooms ([A quest with a map](#a-quest-with-a-map)), and since 2.74.0 from
+rooms of the mod's own ([A room of your own](#a-room-of-your-own)). The player takes one from the
+list as a game quest, with the autosave and the try counted, and the game's result screen ends it.
+Each example on this page is a whole `init.lua`; set `loader` to `2.41.0` in its `mod.json`,
+`2.42.0` for a map, or `2.74.0` for a room of your own.
 
 ## A story quest
 
@@ -156,8 +157,9 @@ rq.quests.define({
 
 `map` gives the quest a dungeon of the game's rooms. The list shows the map mark, and the player
 walks it as a game quest's: the areas, the warps between them, random fights, the placed enemies,
-chests, traps and achievements, the map panel and the area map. Nothing on it is new 3D: each area
-is one of the game's stock rooms in one of its tilesets, or one of its fixed maps.
+chests, traps and achievements, the map panel and the area map. Each area is one of the game's stock
+rooms in one of its tilesets, one of its fixed maps, or a room of the mod's own from a 3D file
+([A room of your own](#a-room-of-your-own), 2.74.0).
 
 ```lua
 rq.quests.define({
@@ -300,6 +302,61 @@ it: Finish discards what is not identified. A red chest can
 also explode and lose it. Give an item that must not be lost with `rq.item.give` from the object
 that ends the quest.
 
+## A room of your own
+
+`rq.dungeon.room` (2.74.0) makes a room of the mod's own from a glTF file in its folder, and an area
+plays on it when its `room` is the room's id. The file holds the room as it is drawn and its **walk
+mesh**, the floor the party walks on: a mesh whose object has the custom property `rq_walk_mesh` set
+to 1, which is never drawn. A game room exported by [Rance Browser](file-browser.md) has both, so a
+room can start from one: exported from the 3D tab and given back to the game as the mod's room, with
+cells of the mod's choosing.
+
+The call gives the room's cells as `rq.dungeon.grid` counts them (`x` from the west, `z` from the
+south, 0 to 49): the cell the party starts on, the cell of each exit's warp, the spots that hold an
+area's counted objects and its objects at `"any"`, and the wide spots for those at `"wide"`. The
+game's own code then places the party, the warps and the objects on them, as in its rooms. Each cell
+must be on the walk mesh, and so must the cell beside each exit toward the room, where the party
+arrives through it: the call does not check them, and `rq.dungeon.grid` (or `rqmod-ctl grid`) shows
+the room's floor on the map.
+
+```lua
+-- The game's mapA_news01, exported by Rance Browser into the mod's rooms folder, with its cells.
+rq.dungeon.room({
+  id = "mymod:hall", file = "rooms/hall.glb",
+  start = { x = 26, z = 25, facing = "S" },
+  exits = { N = { 29, 36 }, S = { 23, 13 }, E = { 36, 24 }, W = { 13, 29 } },
+  spots = { { 24, 15 }, { 25, 17 }, { 28, 18 }, { 27, 20 }, { 30, 22 }, { 32, 23 } },
+  wide = { { 22, 25 } },
+})
+
+rq.quests.define({
+  id = "mymod:hall_quest",
+  name = "The Hall",
+  open = true,
+  map = {
+    tileset = rq.ids.map_kind.CAVE,
+    groups = { 47 },
+    areas = {
+      [1] = { exits = "E", room = "mymod:hall", enemies = 2 },
+      [2] = { exits = "W", objects = {
+        { kind = "custom", id = "mymod:hall_exit", keep = true, run = function() return "clear" end },
+      } },
+    },
+  },
+})
+```
+
+The tileset still gives the area its music, its fight background and its groups. The file is read
+and checked when `rq.dungeon.room` is called, with its problems in the error and in
+`logs\rqmod.log`, so call it at the mod's top level, before the quest that uses the room. An area on
+the room may have only the exits the room gives. `rq.dungeon.rooms()` lists the rooms the mods made.
+
+Blender changes such a file on its way through. Its exporter writes the walk mesh's custom property
+only with **Include**, **Custom Properties** on (without it RQ MOD finds no walk mesh), and it splits
+some of the walk mesh's points: the party cannot cross the floor where two triangles no longer share
+their points. So in 2.74.0 a room of your own is a game room as Rance Browser exports it; rooms
+changed or made in Blender are on the [Roadmap](../roadmap.md).
+
 ## A lever
 
 `setup(ctx)` runs at each entry to an area, after the game's own setup: for what the fields do not
@@ -388,8 +445,9 @@ What to know:
 
 - **The spots.** The counted objects take the spots first, then `objects` at `"any"`. `define`
   refuses an area with more than its room has (17 for a drawn room), or more objects at `"wide"`
-  than its wide spots. A cell `{ x, z }` that is not free floor in the room gives a free spot, with
-  a line in the log.
+  than its wide spots. An object at a cell `{ x, z }` is placed there when the cell is free floor
+  on the room's walk mesh (before 2.74.0 each went to a free spot); one that is not gives a free
+  spot, with a line in the log.
 - **The rooms are kept.** The rooms the game drew are kept in the save, so every try of the quest
   has the same ones, as in the game's quests. When a new version of the mod changes the map's shape
   (an area's tileset, room or exits), the rooms are drawn anew. The objects are placed anew on each

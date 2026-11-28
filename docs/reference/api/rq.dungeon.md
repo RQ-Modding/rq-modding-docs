@@ -22,6 +22,8 @@ On a map grid, `x` runs east and `z` north.
 | [`rq.dungeon.remove`](#rqdungeonremove) | Removes the object on a cell of the current map. |
 | [`rq.dungeon.looks`](#rqdungeonlooks) | Lists the looks a mod's object can have: the game's props, by name. |
 | [`rq.dungeon.look`](#rqdungeonlook) | Makes a look of the mod's own for its objects on a quest's map: a 3D model of the mod's file. |
+| [`rq.dungeon.room`](#rqdungeonroom) | Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, walked on as the game's rooms are. |
+| [`rq.dungeon.rooms`](#rqdungeonrooms) | Lists the rooms the mods made (`rq.dungeon.room`). |
 | [`rq.dungeon.figure`](#rqdungeonfigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the party. |
 | [`rq.dungeon.traps`](#rqdungeontraps) | Returns the trap kinds' weights in the current area. |
 | [`rq.dungeon.set_traps`](#rqdungeonset_traps) | Sets the trap kinds' weights in the current area. |
@@ -385,6 +387,83 @@ end)
 | Returns | Type | Description |
 | --- | --- | --- |
 | `number` | `integer` | The look's number in the game's object table, 10000 to 19999. |
+
+### rq.dungeon.room
+
+```lua
+rq.dungeon.room(def) -> integer
+```
+
+`since 2.74.0`
+
+Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, walked on as the
+game's rooms are.
+
+The file is read and checked when this is called, as `rq.monster.model`'s `file` is: its problems
+are worded for its maker, the error names the first ones and `logs\rqmod.log` lists every one. The
+room gets a row of the game's map table, its number made from the id, and an area of a quest's map
+(`rq.quests.define`) plays on it when its `room` is the id. The party walks on its walk mesh, the
+camera follows them as in the game's rooms, and the game's own code places the party, the exits'
+warps and the area's objects on the cells this call gives.
+
+The game reads its rooms' cells from no file in this release, so a room's cells (the floor, the
+walls, the start's place) are the walk mesh's alone, as in the game's own rooms: the cells this
+call gives must be on it. A cell is on the walk mesh when its middle is over one of its triangles;
+`rq.dungeon.grid` shows them on the map. The call does not check the cells against the walk mesh.
+
+Call it at the mod's top level, before a quest whose map uses it is defined (`rq.quests.define`
+checks an area's `room`). The mod that made an id may call again, which changes the room (its file
+and its cells) from the next area loaded on it.
+
+Raises an error for a `def` that is not a table, an id that is not a text of 1 to 64 bytes, has the
+number of another room or was made by another mod, an unknown field, a missing `start`, a `facing`
+that is not "N", "E", "S" or "W", a cell that is not a table of two whole numbers from 0 to 49,
+`exits` that is not a table of the sides N, S, E and W, more than 25 spots or 5 wide spots, two of
+the cells (the start, the exits, the spots and the wide spots) on one cell, and a `file` that is not
+a text, outside the mod's folder, missing or larger than 64 MB, that the game cannot draw (with the
+file's problems), with no walk mesh or more than one, or whose walk mesh has more than 65,534
+triangles or 8,192 points. A call that raises an error changes nothing.
+
+```lua
+-- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
+rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
+  start = { x = 26, z = 25, facing = "S" },
+  exits = { N = { 29, 36 }, S = { 23, 13 }, E = { 36, 24 }, W = { 13, 29 } },
+  spots = { { 24, 15 }, { 25, 17 }, { 28, 18 }, { 27, 20 }, { 30, 22 }, { 32, 23 } },
+  wide = { { 22, 25 } } })
+rq.quests.define({
+  id = "mymod:hall_quest", name = "The Hall", place = "Leazas", difficulty = 5, fame = 10, open = true,
+  map = { tileset = rq.ids.map_kind.CAVE, groups = { 47 },
+    areas = { [1] = { room = "mymod:hall", enemies = 2, objects = {
+      { kind = "chest", spot = { 26, 23 } },
+      { kind = "custom", id = "mymod:hall_end", look = "event-4", spot = "wide", run = function() return "clear" end },
+    } } } },
+})
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `def` | [`rq.RoomDef`](../types/rq.RoomDef.md) | The room's id, its file and its cells. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `number` | `integer` | The room's number in the game's map table, 30500 to 49999. |
+
+See also: [`rq.dungeon.rooms`](rq.dungeon.md#rqdungeonrooms), [`rq.quests.define`](rq.quests.md#rqquestsdefine)
+
+### rq.dungeon.rooms
+
+```lua
+rq.dungeon.rooms() -> rq.RoomInfo[]
+```
+
+`since 2.74.0`
+
+Lists the rooms the mods made (`rq.dungeon.room`).
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `rooms` | [`rq.RoomInfo`](../types/rq.RoomInfo.md) `[]` | Copies, sorted by id. |
 
 ### rq.dungeon.figure
 

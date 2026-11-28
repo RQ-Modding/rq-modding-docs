@@ -336,7 +336,7 @@ See also: [`rq.quests.get`](rq.quests.md#rqquestsget)
 rq.quests.define(def)
 ```
 
-`since 2.41.0` `changed 2.42.0`
+`since 2.41.0` `changed 2.42.0` `changed 2.74.0`
 
 Adds a quest of the mod's own: a story, fights, a menu, or a map of the game's rooms.
 
@@ -388,8 +388,8 @@ Call it at the mod's top level. Calling it again with the same id from the same 
 definition. Raises an error for an id another mod defined, an unknown field, a value of the wrong
 kind or too long, more than 3 conditions, `open` with `after`, or no `run` and no `map`. For a map:
 `fights`; an exit off the grid or with no way back; an area `start` does not reach; an area with no
-tileset or no groups; a room, fixed map or exit the tileset or the fixed map does not have; more
-objects than the room's spots; an object's field of the wrong kind.
+tileset or no groups; a room, fixed map or exit the tileset, the fixed map or the mod's room does
+not have; more objects than the room's spots; an object's field of the wrong kind.
 
 ```lua
 rq.item.define({ id = "mymod:lotion", name = "Dancer's Lotion", price = 200, info = "It smells of roses." })
@@ -437,6 +437,8 @@ rq.quests.define({
 | `def` | [`rq.QuestDef`](../types/rq.QuestDef.md) | The quest. |
 
 > Changed in 2.42.0: Takes `map`; `run` is then the prologue and may be left out.
+
+> Changed in 2.74.0: An area's `room` takes a mod's room (`rq.dungeon.room`); an object at a cell is placed on it (each went to a free spot).
 
 See also: [`rq.quests.no`](rq.quests.md#rqquestsno), [`rq.quests.edit`](rq.quests.md#rqquestsedit)
 

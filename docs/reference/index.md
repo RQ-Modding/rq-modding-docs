@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.73.0.
+Loader version 2.74.0.
 
 ## Namespaces
 
@@ -216,6 +216,10 @@ Loader version 2.73.0.
 | [`rq.RevealOpts`](types/rq.RevealOpts.md) | Options for `rq.battle.reveal_weakness`. |
 | [`rq.RewardAlly`](types/rq.RewardAlly.md) | One ally in `rq.battle.on_reward`'s `ctx.allies`. |
 | [`rq.RewardCtx`](types/rq.RewardCtx.md) | What `rq.battle.on_reward` callbacks get. Fields marked writable change what the game gives. |
+| [`rq.RoomCell`](types/rq.RoomCell.md) | A cell of a quest's map, as `rq.dungeon.grid` counts the 50 by 50 cells of a room: `{ x, z }` or `{ x = x, z = z }`. |
+| [`rq.RoomDef`](types/rq.RoomDef.md) | What `rq.dungeon.room` takes. |
+| [`rq.RoomInfo`](types/rq.RoomInfo.md) | A room a mod made, in `rq.dungeon.rooms()`. |
+| [`rq.RoomStart`](types/rq.RoomStart.md) | Where the party starts in a mod's room (`rq.RoomDef`'s `start`). |
 | [`rq.SaveCtx`](types/rq.SaveCtx.md) | What `rq.saves.on_save` and `on_load` callbacks get. |
 | [`rq.SaveFaces`](types/rq.SaveFaces.md) | What `rq.saves.faces` returns: the folders of the character creator's faces. |
 | [`rq.SaveMod`](types/rq.SaveMod.md) | A mod, as a profile records it. |

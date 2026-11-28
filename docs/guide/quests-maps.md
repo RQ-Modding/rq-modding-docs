@@ -231,9 +231,11 @@ rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, { id = "mymod:kenshin", file = "mod
 
 These are on the [Roadmap](../roadmap.md):
 
-- Rooms of a mod's own and warps off the 4 by 4 grid (phase P). New monsters and enemy groups for
+- Rooms changed or made in Blender, and warps off the 4 by 4 grid. New monsters and enemy groups for
   the game's areas came in 2.40.0 ([Monsters and enemy groups](monsters.md)), quests of a mod's own
-  in 2.41.0 and their maps of the game's rooms in 2.42.0 ([Quests of your own](new-quests.md)), and
-  3D models of a mod's own in 2.73.0: a monster's, an object's look and the party's figure.
+  in 2.41.0 and their maps of the game's rooms in 2.42.0 ([Quests of your own](new-quests.md)),
+  3D models of a mod's own in 2.73.0: a monster's, an object's look and the party's figure, and a
+  game room as Rance Browser exports it as a room of a mod's own in 2.74.0
+  ([A room of your own](new-quests.md#a-room-of-your-own)).
 - A trap with a mod's own text and effect: a custom object does it today.
 - Writing the run's EXP so far, its gold and fee.
