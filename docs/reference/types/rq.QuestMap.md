@@ -12,6 +12,15 @@ grid's edge), and stairs (`rq.QuestObject`'s kind `"stairs"`) and `rq.dungeon.go
 any area. The area map shows each area found; it draws a passage only between neighbours on the
 grid joined by plain exits, so a link, stairs and a move draw none.
 
+Since 2.74.0 a map may have floors (`floors` in place of `areas` and `start`): each floor 16 areas
+of its own on the grid, with its own area map, reached through links, stairs and `rq.dungeon.go`
+that name a `floor`. The quest starts on the first floor. The game holds one floor's areas; the
+others' (the rooms drawn and the area map, which stay across runs, and the areas visited with
+their objects, which stay for the run) are kept beside the save (`rq.savedata`'s, the loader's
+part) and swapped with the game's on a move to another floor, so a save, the suspend save and a
+load keep each floor as the party left it. A new run starts on the first floor with every floor's
+objects placed again, as the game places them on a run's areas.
+
 ## Fields
 
 | Name | Type | Description |
@@ -25,9 +34,10 @@ grid joined by plain exits, so a link, stairs and a move draw none.
 | `traps` *(optional)* | `{shroom?: integer, shock?: integer, alarm?: integer, pit?: integer}` | The weights, 0 to 10, of the kinds a trap draws (`rq.dungeon.set_traps`). Default all 0: every trap is a shock, as in the game. |
 | `groups` *(optional)* | `(integer\|string)[]` | The enemy groups of the random fights and the placed enemies, 1 to 5: the game's numbers or a mod's group ids (`rq.monster.group`). Needed here or in each area. |
 | `bonuses` *(optional)* | `{feats?: integer, enemies?: integer, level_ups?: integer}` | The quest bonuses' goals, 0 to 99 (0 or left out: no such bonus): the achievements found, the placed enemies beaten, the levels gained (`rq.QuestBonus`). |
-| `start` *(optional)* | `integer` | The area the party enters first, at the room's start. Default: the lowest area. |
+| `start` *(optional)* | `integer` | The area the party enters first, at the room's start. Default: the lowest area. Not with `floors` (each floor gives its own). |
 | `chatter` *(optional)* | `boolean` | false holds back the game's party lines after new areas (a member's remark, a special event). Default true: they come as in the game's quests, but never on the Building, Snow, Water Cave, Burning Forest, Tower and Waterside tilesets. |
-| `areas` | `table<integer,` [`rq.QuestArea`](rq.QuestArea.md) `>` | The areas by number, 1 to 16. Each exit leads to an area of the map that has the way back (a plain exit to the neighbour's plain exit, a link to a link back unless it arrives at the start), stairs to an area of the map, and every area can be reached from `start` through exits, links and stairs, or is one only `rq.dungeon.go` reaches (`go`). |
+| `areas` *(optional)* | `table<integer,` [`rq.QuestArea`](rq.QuestArea.md) `>` | The areas by number, 1 to 16. Each exit leads to an area of the map that has the way back (a plain exit to the neighbour's plain exit, a link to a link back unless it arrives at the start), stairs to an area of the map, and every area can be reached from `start` through exits, links and stairs, or is one only `rq.dungeon.go` reaches (`go`). Needed, or `floors`. |
+| `floors` *(optional)* | [`rq.QuestFloor`](rq.QuestFloor.md) `[]` | The map's floors, 1 to 16, in place of `areas` and `start`: the quest starts at the first floor's `start`. Every area of every floor can be reached from there, through exits, links and stairs (which may name another floor), or is one only `rq.dungeon.go` reaches. Since 2.74.0. |
 
 ## Used by
 

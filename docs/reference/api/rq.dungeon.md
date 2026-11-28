@@ -128,7 +128,7 @@ Outside a quest, `quest`, `area`, `row`, `col` and `kind` are 0 and `stratum` is
 
 > Changed in 2.24.0: Added `quest`, `area`, `row`, `col`, `kind` and `stratum`.
 
-> Changed in 2.74.0: Added `room`.
+> Changed in 2.74.0: Added `room` and `floor`.
 
 ### rq.dungeon.areas
 
@@ -136,13 +136,14 @@ Outside a quest, `quest`, `area`, `row`, `col` and `kind` are 0 and `stratum` is
 rq.dungeon.areas() -> rq.DungeonArea[]|nil, boolean?
 ```
 
-`since 2.24.0`
+`since 2.24.0` `changed 2.74.0`
 
 Returns the current quest's area map, as the game draws it at the top right of the map screen.
 
 Areas and routes stay found across runs of the quest. Some quests hide the area map (the Malgrid
 Dungeon Xth Stratum without its map item); the second value says so, and a mod that draws a map of
-its own can respect it.
+its own can respect it. On a mod's quest's map of floors (`rq.QuestMap.floors`) it is the area map
+of the floor the party is on, as the game draws it; each floor keeps its own.
 
 ```lua
 local list, shown = rq.dungeon.areas()
@@ -157,6 +158,8 @@ end
 | --- | --- | --- |
 | `areas` | [`rq.DungeonArea`](../types/rq.DungeonArea.md) `[]\|nil` | The 16 areas in order, or nil outside a quest. |
 | `shown` | `boolean?` | false when the game hides its area map on this quest. |
+
+> Changed in 2.74.0: On a map of floors, the floor the party is on.
 
 ### rq.dungeon.grid
 
@@ -507,7 +510,9 @@ Moves the party to an area of the quest's map, as an exit does.
 The game's own steps of a warp: its jingle, the area registered (set up as at any entry, its
 `setup` and `rq.dungeon.on_area` run), the party on its arrival, the map shown, then the party's
 lines after new areas. It is for a door, a lever, a trapdoor or a portal of the mod's own: the
-area may be anywhere on the map, also one no exit leads to (`rq.QuestArea.go`).
+area may be anywhere on the map, also one no exit leads to (`rq.QuestArea.go`), and on a map of
+floors (`rq.QuestMap.floors`) on another floor: `floor` names it, and with no area the party goes
+to that floor's start.
 
 Called from an object's function (`rq.dungeon.on_object`, a quest object's `run`), the party moves
 once the function returns and its object is put back, unless the function's result ends the
@@ -517,21 +522,24 @@ move waits at a time. Another area entered first (a warp, stairs) drops it, with
 log. A warp closed by `rq.quests.set_run`'s `no_warp` does not stop it.
 
 Raises an error outside the map of a quest `rq.quests.define` made, or when the party neither walks
-the map nor is in an object's function (a fight, a scene, a menu); for an area the map does not
-have, an arrival by an exit the area lacks, an arrival that is not one, an unknown field, or when
-a move waits already.
+the map nor is in an object's function (a fight, a scene, a menu); for an area or a floor the map
+does not have, an arrival by an exit the area lacks, an arrival that is not one, an unknown field,
+or when a move waits already.
 
 ```lua
 rq.dungeon.on_object("mymod:trapdoor", function(ctx)
   rq.ui.notice("The floor gives way!")
   rq.dungeon.go(12, { at = { x = 24, z = 30, face = "north" } })
 end)
+rq.dungeon.on_object("mymod:pit", function(ctx)
+  rq.dungeon.go(nil, { floor = 2 }) -- down to floor 2's start
+end)
 ```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `area` | `integer` | The area, 1 to 16, of the quest's map. |
-| `opts` *(optional)* | `{at?:` `rq.QuestArrival` `}` | `at`: where the party arrives. Default "start". |
+| `area` | `integer\|nil` | The area, 1 to 16, of the quest's map (of the floor, on a map of floors). nil with `floor`: that floor's start. |
+| `opts` *(optional)* | `{at?:` `rq.QuestArrival` `, floor?: integer}` | `at`: where the party arrives. Default "start". `floor`: on a map of floors, the floor of the area, 1 to 16. Default the floor the party is on. |
 
 ### rq.dungeon.figure
 
@@ -672,7 +680,7 @@ end)
 
 > Changed in 2.24.0: `ctx` has `area`, `row`, `col`, `name`, `kind`, `first` and `stratum`.
 
-> Changed in 2.74.0: `ctx` has `room`.
+> Changed in 2.74.0: `ctx` has `room` and `floor`.
 
 See also: [`rq.dungeon.on_area`](rq.dungeon.md#rqdungeonon_area)
 
@@ -693,6 +701,7 @@ the map is loaded, but not shown yet. It does not run when the game builds the m
 
 The game has no floor number. A quest's areas are cells of its 4 by 4 area map; names such as
 "Epiphany Cave 2F" are the areas' names, and each stratum of the Malgrid Dungeon is its own quest.
+A mod's quest's map may have floors of 16 areas each (`rq.QuestMap.floors`): `ctx.floor` says which.
 
 What `fn` returns is ignored. Handlers run in the order they were added; an error in one is written
 to the log with the mod's id, and the others still run.
@@ -715,7 +724,7 @@ end)
 | --- | --- | --- |
 | `remove` | `fun()` | Removes this callback. |
 
-> Changed in 2.74.0: `ctx` has `room`; `first` is also true for an area loaded anew because the room its save holds is made by no mod now.
+> Changed in 2.74.0: `ctx` has `room` and `floor`; `first` is also true for an area loaded anew because the room its save holds is made by no mod now.
 
 See also: [`rq.dungeon.on_map`](rq.dungeon.md#rqdungeonon_map)
 

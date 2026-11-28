@@ -11,7 +11,7 @@ An object of a mod's quest's area, in `rq.QuestArea.objects`.
 | `item` *(optional)* | `integer\|string` | A chest's item: a number, or a mod's item id (`rq.item.define`). Default: the map's `loot`. It may come out unidentified, as any chest's item (the game identifies a set item 1 time in 3, more with a member's skill), and then the appraisal at the end keeps it only when the player pays for it. |
 | `id` *(optional)* | `string` | A custom object's id, 1 to 64 bytes. |
 | `look` *(optional)* | `string` | A custom object's or stairs' look, one of `rq.dungeon.looks()` (a mod's own look made before the quest is defined, `rq.dungeon.look`). Default "event", for stairs "warp". |
-| `to` *(optional)* | [`rq.QuestStairsTo`](rq.QuestStairsTo.md) | Stairs' way: the area and where the party arrives there. Needed for stairs, only for them. Since 2.74.0. |
+| `to` *(optional)* | [`rq.QuestStairsTo`](rq.QuestStairsTo.md) | Stairs' way: the area (and its floor, on a map of floors) and where the party arrives there. Needed for stairs, only for them. Since 2.74.0. |
 | `keep` *(optional)* | `boolean` | A custom object stays on its cell after each step, as `rq.dungeon.place`'s `keep`. |
 | `run` *(optional)* | `fun(ctx:` [`rq.ObjectCtx`](rq.ObjectCtx.md) `): ("clear"\|"fail"\|"abandon"\|"escape"\|integer\|nil)` | A custom object's function, registered as `rq.dungeon.on_object` registers one: nil goes on, a result ends the quest. |
 

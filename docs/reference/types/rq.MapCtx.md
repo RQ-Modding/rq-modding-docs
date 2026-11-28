@@ -18,6 +18,7 @@ What `rq.dungeon.on_map` gets.
 | `first` | `boolean` | The party had not been in this area yet in this run of the quest. Since 2.24.0. |
 | `stratum` | `integer\|nil` | The Malgrid Dungeon's stratum: 1 to 10 on its quests, the Xth Stratum's own count on quest 147; nil on any other quest. Since 2.24.0. |
 | `room` | `string\|nil` | The id of the mod's room the area plays on (`rq.dungeon.room`); nil on the game's rooms and outside a quest. Since 2.74.0. |
+| `floor` | `integer\|nil` | The floor of a mod's quest's map the party is on (`rq.QuestMap.floors`), 1 on a map of one floor; nil on the game's quests and outside a quest. Since 2.74.0. |
 
 ## Used by
 

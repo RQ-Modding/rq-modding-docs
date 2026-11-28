@@ -206,6 +206,7 @@ Loader version 2.74.0.
 | [`rq.QuestEdit`](types/rq.QuestEdit.md) | A patch for `rq.quests.edit`: the fields to change; one left out keeps the game's. |
 | [`rq.QuestEndCtx`](types/rq.QuestEndCtx.md) | What an `rq.quests.on_end` callback gets. |
 | [`rq.QuestEvent`](types/rq.QuestEvent.md) | What `rq.quests.on_event` and `on_event_after` callbacks get. |
+| [`rq.QuestFloor`](types/rq.QuestFloor.md) | A floor of a mod's quest's map, in `rq.QuestMap.floors`: 16 areas of its own on the grid, as a map of areas has them. The settings from `tileset` to `groups` are the floor's, over the map's, and an area may give its own over them. Since 2.74.0. |
 | [`rq.QuestLink`](types/rq.QuestLink.md) | A link on an exit of a mod's quest's area (`rq.QuestArea.links`). Since 2.74.0. |
 | [`rq.QuestMap`](types/rq.QuestMap.md) | A mod's quest's map, in `rq.QuestDef.map`. |
 | [`rq.QuestMapShape`](types/rq.QuestMapShape.md) | The shape of a mod's quest's map, in `rq.QuestData.map`. |

@@ -566,6 +566,58 @@ count too.
 The area map shows each area the party found. It draws a passage only between neighbours joined by
 plain exits: a link, stairs and a move draw none.
 
+## Floors
+
+Since 2.74.0 a map may have up to 16 floors, each with 16 areas of its own on the grid: `floors` in
+the place of `areas` and `start`. Stairs, links and `rq.dungeon.go` name the floor they lead to.
+
+```lua
+rq.quests.define({
+  id = "mymod:crypt",
+  name = "The Crypt",
+  open = true,
+  map = {
+    tileset = rq.ids.map_kind.CAVE,
+    groups = { 47 },
+    floors = {
+      { name = "Crypt", start = 6, areas = {
+        -- down to the second floor's start
+        [6] = { exits = "E", objects = { { kind = "stairs", spot = "wide", to = { floor = 2 } } } },
+        -- the east exit leads to the second floor's area 16, arriving by its north exit
+        [7] = { exits = "WE", links = { E = { floor = 2, area = 16, at = "N" } } },
+      } },
+      { name = "Crypt B2", start = 10, groups = { 49 }, areas = {
+        [10] = { exits = "E", objects = {
+          { kind = "stairs", to = { floor = 1, area = 6, at = { x = 19, z = 25, face = "east" } } },
+        } },
+        [11] = { exits = "W", objects = {
+          { kind = "custom", id = "mymod:crypt_exit", look = "event-3", keep = true, run = function() return "clear" end },
+        } },
+        -- the link back, with the floor it came from
+        [16] = { exits = "N", links = { N = { floor = 1, area = 7, at = "E" } } },
+      } },
+    },
+  },
+})
+```
+
+Each floor gives its `areas` and its `start` (the lowest area by default), and may give `name`,
+`tileset`, `gold`, `loot`, `music`, `background` and `groups` over the map's, as an area gives them
+over its floor's. A run starts on the first floor's start. A link's or stairs' `floor` with no
+`area` leads to that floor's start; with none they stay on their own floor. `rq.dungeon.go(area,
+{ floor = 2 })` moves the party to an area of the second floor, and `rq.dungeon.go(nil, { floor = 2
+})` to its start. A link to another floor is named from both sides as on one floor, the link back
+giving the floor it came from. `define` checks each floor as a map of areas, its errors naming the
+floor (`.floors[2].areas[10].exits`), and that every area of every floor is reached from the first
+floor's start.
+
+The area map shows the floor the party is on, and the map panel the floor's `name` (an area's own
+`name` still wins). `floor` in `rq.dungeon.info()`, in `rq.dungeon.on_area`'s and
+`rq.dungeon.on_map`'s ctx and in `setup`'s says which. The game holds one floor: RQ MOD keeps the
+others beside the save and swaps them in as the party arrives, with the rooms drawn, the area map
+and the areas visited in the run, the objects on their cells as the party left them. A save, a
+suspend save and a Resume keep them. `rq.quests.get`'s map gives each floor in `floors`.
+
 ## The tilesets and the rooms
 
 The game's stock rooms come in 13 tilesets (`rq.ids.map_kind`):

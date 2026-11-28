@@ -15,7 +15,7 @@ An object on the current map, from `rq.dungeon.objects()`.
 | `id` *(optional)* | `string` | A `custom` object's id; nil when no loaded mod placed it or registered its id. |
 | `look` *(optional)* | `string` | A `custom` object's or stairs' look: a game look's name or a mod's look's id; "event" for a mod's look whose mod is not loaded, which is drawn so. |
 | `keep` *(optional)* | `boolean` | A `custom` object comes back after each step. |
-| `to` *(optional)* | [`rq.QuestStairsTo`](rq.QuestStairsTo.md) | Stairs' way, for kind `"stairs"` (a quest map's `rq.QuestObject`): the area and where the party arrives there. A copy. Since 2.74.0. |
+| `to` *(optional)* | [`rq.QuestStairsTo`](rq.QuestStairsTo.md) | Stairs' way, for kind `"stairs"` (a quest map's `rq.QuestObject`): the area (on a map of floors, `floor` too when the stairs lead to another floor) and where the party arrives there. A copy. Since 2.74.0. |
 
 ## Used by
 

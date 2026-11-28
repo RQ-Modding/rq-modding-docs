@@ -32,4 +32,4 @@ least. The stock rooms: 1 has 17 spots, 2 has 20 and 2 wide spots, 101 has 19, 1
 
 ## Used by
 
-[`rq.QuestMap`](rq.QuestMap.md)
+[`rq.QuestFloor`](rq.QuestFloor.md), [`rq.QuestMap`](rq.QuestMap.md)
