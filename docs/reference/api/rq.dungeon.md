@@ -115,7 +115,7 @@ there, as at the end of a quest with fights and no map (Incident at the Church).
 rq.dungeon.info() -> rq.DungeonInfo
 ```
 
-`since 0.2.0` `changed 2.24.0`
+`since 0.2.0` `changed 2.24.0` `changed 2.74.0`
 
 Returns a copy of the current room.
 
@@ -126,6 +126,8 @@ Outside a quest, `quest`, `area`, `row`, `col` and `kind` are 0 and `stratum` is
 | `info` | [`rq.DungeonInfo`](../types/rq.DungeonInfo.md) | The room, the cell and the party. |
 
 > Changed in 2.24.0: Added `quest`, `area`, `row`, `col`, `kind` and `stratum`.
+
+> Changed in 2.74.0: Added `room`.
 
 ### rq.dungeon.areas
 
@@ -421,6 +423,16 @@ Call it at the mod's top level, before a quest whose map uses it is defined (`rq
 checks an area's `room`). The mod that made an id may call again, which changes the room (its file
 and its cells) from the next area loaded on it.
 
+A save keeps the number of the room each area of a quest was drawn on, as the game keeps its own.
+When no mod makes that room any more (its mod removed, or its id renamed), the area is loaded anew
+as at its first entry, on the room the quest's map names now: its warps, counted objects and
+objects placed again, `first` true in its `setup` and in `rq.dungeon.on_area`, and a line in
+`logs\rqmod.log`. A suspend save on such a room resumes so, the party on the area's start. With no
+quest map for it any more (the room's mod gone, so the quest's `rq.quests.define` raised an error),
+the Resume puts the Cave's stock room 201 in its place, the party on its start and none of the
+area's objects (they lay on the gone room's floor), and the quest ends at the map's first hand-over
+(a fight, a touch, the menu), as on any map whose mod is gone.
+
 Raises an error for a `def` that is not a table, an id that is not a text of 1 to 64 bytes, has the
 number of another room or was made by another mod, an unknown field, a `facing` that is not "N",
 "E", "S" or "W", a cell that is not a table of two whole numbers from 0 to 49, `exits` that is not a
@@ -590,7 +602,7 @@ rq.dungeon.on_area(function() rq.dungeon.set_traps({ shroom = 0, pit = 0 }) end)
 rq.dungeon.on_map(fn) -> fun()
 ```
 
-`since 0.9.0` `changed 0.23.0` `changed 2.24.0`
+`since 0.9.0` `changed 0.23.0` `changed 2.24.0` `changed 2.74.0`
 
 Calls `fn` when the dungeon map screen is built.
 
@@ -620,6 +632,8 @@ end)
 
 > Changed in 2.24.0: `ctx` has `area`, `row`, `col`, `name`, `kind`, `first` and `stratum`.
 
+> Changed in 2.74.0: `ctx` has `room`.
+
 See also: [`rq.dungeon.on_area`](rq.dungeon.md#rqdungeonon_area)
 
 ### rq.dungeon.on_area
@@ -628,7 +642,7 @@ See also: [`rq.dungeon.on_area`](rq.dungeon.md#rqdungeonon_area)
 rq.dungeon.on_area(fn) -> fun()
 ```
 
-`since 2.24.0`
+`since 2.24.0` `changed 2.74.0`
 
 Calls `fn` each time the party enters an area of a quest.
 
@@ -660,6 +674,8 @@ end)
 | Returns | Type | Description |
 | --- | --- | --- |
 | `remove` | `fun()` | Removes this callback. |
+
+> Changed in 2.74.0: `ctx` has `room`; `first` is also true for an area loaded anew because the room its save holds is made by no mod now.
 
 See also: [`rq.dungeon.on_map`](rq.dungeon.md#rqdungeonon_map)
 

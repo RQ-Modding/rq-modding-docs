@@ -381,7 +381,9 @@ The notes say what loads but may not be meant: floor the start does not reach, a
 an empty named almost as a marker (`Start-North` marks nothing), a mesh named as one, a room that
 draws more than 50,000 triangles (the game's largest draws 28,268), the animations left out (a room
 does not move). `rq.dungeon.rooms()` lists the rooms the mods made, with each one's floor cells, and
-`rq.dungeon.grid` (or `rqmod-ctl grid`) shows the floor on the map.
+`rq.dungeon.grid` (or `rqmod-ctl grid`) shows the floor on the map. On the map, `room` in
+`rq.dungeon.info()`, in `rq.dungeon.on_area`'s ctx and in the area's `setup` is the id of the mod's
+room the area plays on (nil on the game's rooms).
 
 ### Check it in Rance Browser
 
@@ -587,3 +589,11 @@ mod comes back.
 A save made on a mod's map loads too. The first time the map hands over to the quest (a step on an
 object, a fight, the menu) the quest ends as with the escape device, the quest storage's items kept,
 with a line in the log.
+
+A save keeps the room each area was drawn on. An area whose room no mod makes now (its mod removed,
+or its id renamed) is loaded anew on the room the quest's map names now, as at its first entry: its
+warps, counted objects and objects placed again, and `first` true in its `setup` and in
+`rq.dungeon.on_area`. A suspend save on such a room resumes so, with the party on the area's start.
+Without the room's mod, the quest's call that names the room raises an error, so the quest is gone
+too: a suspend save on its map resumes on the Cave's stock room 201, with none of the area's objects
+(they lay on the gone room's floor), and the quest ends at the first hand-over, as above.
