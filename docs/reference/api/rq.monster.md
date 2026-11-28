@@ -39,7 +39,7 @@ local KING = rq.monster.define({ id = "mymod:king_roach", base = rq.ids.monster.
 | [`rq.monster.group`](#rqmonstergroup) | Defines an enemy group of the mod's own. |
 | [`rq.monster.no`](#rqmonsterno) | Returns the number of a mod's monster or group by its text id. |
 | [`rq.monster.models`](#rqmonstermodels) | Lists the game's model table, with the models mods made after it. |
-| [`rq.monster.model`](#rqmonstermodel) | Makes a model for a monster's `model` field: a game model at another size, place or look, or a 3D model of the mod's own file. |
+| [`rq.monster.model`](#rqmonstermodel) | Makes a model for a monster's `model` field: a game model at another size, place or look, a game model with animations of the mod's own, or a 3D model of the mod's own file. |
 
 ### rq.monster.get
 
@@ -283,7 +283,7 @@ for _, m in ipairs(rq.monster.models()) do rq.log(m.model, m.name, m.scale) end
 
 > Changed in 2.64.0: `textures` on a mod's model with textures of its own.
 
-> Changed in 2.73.0: `file` and `hit` on a mod's model; the party's figures of the mods' own, with `figure`.
+> Changed in 2.73.0: `file`, `animations` and `hit` on a mod's model; the party's figures of the mods' own, with `figure`.
 
 ### rq.monster.model
 
@@ -293,8 +293,8 @@ rq.monster.model(def) -> integer
 
 `since 2.40.0` `changed 2.64.0` `changed 2.73.0`
 
-Makes a model for a monster's `model` field: a game model at another size, place or look, or a
-3D model of the mod's own file.
+Makes a model for a monster's `model` field: a game model at another size, place or look, a game
+model with animations of the mod's own, or a 3D model of the mod's own file.
 
 It adds an entry after the game's model table, with the base's 3D file and motions (or the mod's
 file and its animations), and returns its number; the table is built again with it each time the
@@ -323,7 +323,19 @@ with another file changes the model at its next load. The file is read at the ca
 built when a fight first shows it: the game's Burner as a file (5,062 triangles, 41 bones, 7
 pictures, 855 KB) is read in about 3 ms and built in about 7.
 
-A mod's model, with textures, a file or neither, plays its base's attack effects and waits for its
+With `animations`, the model is the base's own, moved by the mod's animations: a glTF 2.0 file made
+from the base's model as Rance Browser exports it, read and checked against the base's skeleton
+when this is called. Each bone is the file's node of its name (as the game names it), else the
+node with its `rq_bone_id` (as the export writes it); a bone the file lacks keeps its place from
+its parent bone, and the file's meshes and pictures are left out, each a note in
+`logs\rqmod.log`. The file may rest its bones turned another way than the game's (Blender's bone
+directions); a joint at another place bends the base's mesh about the file's place (a note). Bones
+only move and turn: an animation that changes a bone's size is refused. The moments of a fight
+play the file's animations by their names (`motions`), the others the base's own motions; at least
+one moment must play the file's. Its size and place default to the base's, and `textures` may be
+given beside it. A call with another file changes the model at its next load.
+
+A mod's model, with textures, a file, animations or neither, plays its base's attack effects and waits for its
 hits as its base does: the game's tables of both know the game's model numbers only. The effect
 table is read for the base's number unless it has a row for the model's own number (a mod may add
 one); the hit timing is the base's unless `hit` gives one. A mod's `rq.ain.hook` on
@@ -338,7 +350,11 @@ with no model or no colour texture, or an entry `rq.image.texture` would refuse,
 call's id; for a `file` that is not a text, outside the mod's folder, missing or larger than
 64 MB, or that the game cannot draw (with the file's problems), `textures` beside it, `motions`
 without it or naming an animation the file lacks, a needed moment with no animation, and a `hit`
-that is not a whole number from 0 to 100. A call that raises an error changes nothing.
+that is not a whole number from 0 to 100; for `animations` that are not a text, beside `file`,
+outside the mod's folder, missing or larger than 64 MB, or that the base's model cannot play (no
+animation, no node that is one of its bones, a bone that changes its size, with the file's
+problems), and animations of which none plays a moment of a fight. A call that raises an error
+changes nothing.
 
 ```lua
 local ROACH_MODEL = 100122  -- rq.monster.get(rq.ids.monster.COCKROACH).model
@@ -355,11 +371,14 @@ local CYAN_FISH = rq.monster.model({ id = "mymod:cyan_fish", base = 100131,
 local SLIME = rq.monster.model({ id = "mymod:slime", base = ROACH_MODEL, file = "models/slime.glb",
   motions = { big_attack = "splash" }, hit = 50 })
 rq.monster.define({ id = "mymod:slime", base = rq.ids.monster.COCKROACH, name = "Slime", model = SLIME })
+-- The Cockroach with a dance of the mod's own as its attack; its idle and damage stay the game's.
+local DANCER = rq.monster.model({ id = "mymod:dancer", base = ROACH_MODEL,
+  animations = "models/roach-dance.glb", motions = { attack = "dance" } })
 ```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `def` | [`rq.ModelDef`](../types/rq.ModelDef.md) | The base model and its size and place, or the mod's own file. |
+| `def` | [`rq.ModelDef`](../types/rq.ModelDef.md) | The base model and its size and place, its animations of the mod's own, or the mod's own file. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
@@ -367,7 +386,7 @@ rq.monster.define({ id = "mymod:slime", base = rq.ids.monster.COCKROACH, name = 
 
 > Changed in 2.64.0: `textures`; the base's attack effects and hit timing.
 
-> Changed in 2.73.0: `file`, `motions` and `hit`.
+> Changed in 2.73.0: `file`, `animations`, `motions` and `hit`.
 
 ## Events
 

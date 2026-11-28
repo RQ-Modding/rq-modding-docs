@@ -2,7 +2,8 @@
 
 The animations a model of a mod's own file plays in a fight (`rq.monster.model`'s `motions`), each
 by its name in the file. Each plays from its first frame to its last at the game's 30 frames a
-second: the idle round and round, the others once.
+second: the idle round and round, the others once. With `animations`, none is needed: a moment
+with no animation plays the base's own motion.
 
 ## Fields
 

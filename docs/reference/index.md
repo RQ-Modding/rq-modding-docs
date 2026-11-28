@@ -167,7 +167,7 @@ Loader version 2.73.0.
 | [`rq.MarkDef`](types/rq.MarkDef.md) | How `rq.battle.set_mark` shows one of the game's marks. |
 | [`rq.ModelDef`](types/rq.ModelDef.md) | What `rq.monster.model` takes. |
 | [`rq.ModelInfo`](types/rq.ModelInfo.md) | A model in the game's model table, as `rq.monster.models` lists it. |
-| [`rq.ModelMotions`](types/rq.ModelMotions.md) | The animations a model of a mod's own file plays in a fight (`rq.monster.model`'s `motions`), each by its name in the file. Each plays from its first frame to its last at the game's 30 frames a second: the idle round and round, the others once. |
+| [`rq.ModelMotions`](types/rq.ModelMotions.md) | The animations a model of a mod's own file plays in a fight (`rq.monster.model`'s `motions`), each by its name in the file. Each plays from its first frame to its last at the game's 30 frames a second: the idle round and round, the others once. With `animations`, none is needed: a moment with no animation plays the base's own motion. |
 | [`rq.Monster`](types/rq.Monster.md) | A monster's data, as `rq.monster.get` returns it. The names are `rq.chara.get`'s. |
 | [`rq.MonsterCapture`](types/rq.MonsterCapture.md) | A mod's monster's capture (`rq.MonsterDef.capture`): what the game's capture skills (the two Capture skills, 166 and 451, and Capture Thread, 531) give when they catch it. |
 | [`rq.MonsterCreateCtx`](types/rq.MonsterCreateCtx.md) | What `rq.monster.on_create` callbacks get. Fields marked writable change the enemy in its slot. |
