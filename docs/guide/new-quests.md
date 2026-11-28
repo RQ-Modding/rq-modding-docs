@@ -195,7 +195,8 @@ The areas sit on the game's 4 by 4 grid: area 1 at the north-west, 4 at the nort
 south-east. An exit `E` leads to the next area (+1), `W` to the one before (−1), `S` to the one
 below (+4) and `N` to the one above (−4). Each passage needs both sides: area 1's `E` and area 2's
 `W`. `define` refuses a map whose exits lead off the grid or to an area with no way back, and an
-area the party cannot reach from the first one.
+area the party cannot reach from the first one. An exit may also lead elsewhere, and stairs and a
+lever may move the party to any area ([Links, stairs and doors](#links-stairs-and-doors), 2.74.0).
 
 The map's settings are the quest's; an area may give its own `tileset`, `name`, `gold`, `loot`,
 `music`, `background` and `groups`:
@@ -491,6 +492,79 @@ rq.quests.define({
 `ctx` holds the quest's `id` and number `quest`, the `area`, its `row` and `col`, and `first`, true
 on the area's first entry in the run. A local such as `pulled` lasts while the game runs; for a
 state that must survive a save on the map, keep it in [`rq.savedata`](save-data.md).
+
+## Links, stairs and doors
+
+Since 2.74.0 a map's areas need not be joined only by neighbours on the grid. Three ways move the
+party anywhere on the map:
+
+- **A link**, an exit that leads to another area than its neighbour, also an exit on the grid's
+  edge. The party walks into it as into any exit.
+- **Stairs**, an object of kind `"stairs"` with `to`, touched as an exit is.
+- **`rq.dungeon.go`**, from an object's function (a door, a lever, a trapdoor) or from a job while
+  the party walks the map.
+
+```lua
+rq.quests.define({
+  id = "mymod:tower",
+  name = "The Crooked Tower",
+  open = true,
+  map = {
+    tileset = rq.ids.map_kind.CAVE,
+    groups = { 47 },
+    start = 6,
+    areas = {
+      -- the east exit leads to area 11, the party arriving by its north exit
+      [6] = { exits = "EW", links = { E = { area = 11, at = "N" } }, objects = {
+        { kind = "stairs", spot = "wide", to = { area = 16 } },
+      } },
+      [5] = { exits = "E" },
+      -- the link back: area 11's north exit leads to area 6, arriving by its east exit
+      [11] = { exits = "N", links = { N = { area = 6, at = "E" } } },
+      [16] = { objects = {
+        { kind = "stairs", to = { area = 6, at = { x = 19, z = 25, face = "east" } } },
+        { kind = "custom", id = "mymod:trapdoor", look = "event", keep = true, run = function(ctx)
+          rq.scene.play(function(s) s.narrate("The floor gives way!") end)
+          rq.dungeon.go(12)
+        end },
+      } },
+      -- no exit, link or stairs lead here: only rq.dungeon.go
+      [12] = { go = true, objects = {
+        { kind = "custom", id = "mymod:tower_exit", look = "event-3", keep = true, run = function() return "clear" end },
+      } },
+    },
+  },
+})
+```
+
+A link names the exit, the area and where the party arrives: `at` is one of that area's exits (the
+party on the cell beside it, facing in, as through any exit) or `"start"`. Left out, it is the exit
+opposite the one taken (`E` arrives by `W`), as the game's warps arrive. A link that arrives by an
+exit is named from both sides, the link back on that exit, as a plain exit has its neighbour's;
+one that arrives on the start needs none. `define` names the area and the exit of a link with no
+link back, an exit on the grid's edge with no link, a plain exit whose neighbour's way back is a
+link, and an arrival by an exit the area lacks.
+
+Stairs' `to` is `{ area, at }`. `at` may also be a cell `{ x, z, face }`, as `rq.dungeon.grid`
+counts cells (`face` "north", "east", "south" or "west", south by default), and is `"start"` by
+default. Their `look` is `"warp"` by default, or any look `rq.dungeon.looks()` lists, a mod's own
+too. Stairs stay on their cell. `rq.dungeon.objects()` lists them as kind `"stairs"` with their `to`.
+
+`rq.dungeon.go(area, { at = ... })` takes the same `at`. From an object's function the party moves
+once the function returns and its object is put back, unless the function's result ends the quest.
+From a job while the party walks the map (`rq.after`, `rq.spawn`), the map hands over at its next
+frame with no input, as for a touch, and the party moves then. Each way plays the game's warp: its
+jingle, the area's load, its `setup` and `rq.dungeon.on_area`, the party on its arrival, then the
+map and the party's lines after new areas. One move waits at a time. Another area entered first (a
+warp, stairs) drops it, with a line in `rqmod.log`. A cell that is not free floor in the room leaves
+the party on the start, with a line too.
+
+`define` still checks that every area can be reached from `start`, now through exits, links and
+stairs. An area that only `rq.dungeon.go` reaches takes `go = true`, and the areas reached from it
+count too.
+
+The area map shows each area the party found. It draws a passage only between neighbours joined by
+plain exits: a link, stairs and a move draw none.
 
 ## The tilesets and the rooms
 

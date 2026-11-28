@@ -206,12 +206,14 @@ Loader version 2.74.0.
 | [`rq.QuestEdit`](types/rq.QuestEdit.md) | A patch for `rq.quests.edit`: the fields to change; one left out keeps the game's. |
 | [`rq.QuestEndCtx`](types/rq.QuestEndCtx.md) | What an `rq.quests.on_end` callback gets. |
 | [`rq.QuestEvent`](types/rq.QuestEvent.md) | What `rq.quests.on_event` and `on_event_after` callbacks get. |
+| [`rq.QuestLink`](types/rq.QuestLink.md) | A link on an exit of a mod's quest's area (`rq.QuestArea.links`). Since 2.74.0. |
 | [`rq.QuestMap`](types/rq.QuestMap.md) | A mod's quest's map, in `rq.QuestDef.map`. |
 | [`rq.QuestMapShape`](types/rq.QuestMapShape.md) | The shape of a mod's quest's map, in `rq.QuestData.map`. |
 | [`rq.QuestObject`](types/rq.QuestObject.md) | An object of a mod's quest's area, in `rq.QuestArea.objects`. |
 | [`rq.QuestRun`](types/rq.QuestRun.md) | The quest being played, from `rq.quests.run`. |
 | [`rq.QuestRunCtx`](types/rq.QuestRunCtx.md) | What a quest's `run` gets (`rq.QuestDef.run`). |
 | [`rq.QuestRunEdit`](types/rq.QuestRunEdit.md) | What `rq.quests.set_run` writes; a field left out stays. |
+| [`rq.QuestStairsTo`](types/rq.QuestStairsTo.md) | Where stairs lead (`rq.QuestObject.to`, `rq.MapObject.to`). Since 2.74.0. |
 | [`rq.RecruitOpts`](types/rq.RecruitOpts.md) | Options for `rq.chara.recruit`. |
 | [`rq.RevealOpts`](types/rq.RevealOpts.md) | Options for `rq.battle.reveal_weakness`. |
 | [`rq.RewardAlly`](types/rq.RewardAlly.md) | One ally in `rq.battle.on_reward`'s `ctx.allies`. |
@@ -298,6 +300,7 @@ Loader version 2.74.0.
 
 | Alias | Type |
 | --- | --- |
+| `rq.QuestArrival` | `"start"\|"N"\|"S"\|"E"\|"W"\|{x: integer, z: integer, face?: "north"\|"east"\|"south"\|"west"}` |
 | `rq.ImageFit` | `"stretch"\|"contain"\|"cover"\|"none"` |
 | `rq.GameButtonState` | `"button"\|"row"\|"aside"\|"hidden"` |
 | `rq.StatusPageMode` | `"party"\|"party-edit"\|"party-store"\|"battle-result"` |

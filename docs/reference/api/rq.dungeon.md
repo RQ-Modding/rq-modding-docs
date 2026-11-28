@@ -24,6 +24,7 @@ On a map grid, `x` runs east and `z` north.
 | [`rq.dungeon.look`](#rqdungeonlook) | Makes a look of the mod's own for its objects on a quest's map: a 3D model of the mod's file. |
 | [`rq.dungeon.room`](#rqdungeonroom) | Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, walked on as the game's rooms are. |
 | [`rq.dungeon.rooms`](#rqdungeonrooms) | Lists the rooms the mods made (`rq.dungeon.room`). |
+| [`rq.dungeon.go`](#rqdungeongo) | Moves the party to an area of the quest's map, as an exit does. |
 | [`rq.dungeon.figure`](#rqdungeonfigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the party. |
 | [`rq.dungeon.traps`](#rqdungeontraps) | Returns the trap kinds' weights in the current area. |
 | [`rq.dungeon.set_traps`](#rqdungeonset_traps) | Sets the trap kinds' weights in the current area. |
@@ -492,6 +493,45 @@ Lists the rooms the mods made (`rq.dungeon.room`).
 | Returns | Type | Description |
 | --- | --- | --- |
 | `rooms` | [`rq.RoomInfo`](../types/rq.RoomInfo.md) `[]` | Copies, sorted by id. |
+
+### rq.dungeon.go
+
+```lua
+rq.dungeon.go(area, opts)
+```
+
+`since 2.74.0`
+
+Moves the party to an area of the quest's map, as an exit does.
+
+The game's own steps of a warp: its jingle, the area registered (set up as at any entry, its
+`setup` and `rq.dungeon.on_area` run), the party on its arrival, the map shown, then the party's
+lines after new areas. It is for a door, a lever, a trapdoor or a portal of the mod's own: the
+area may be anywhere on the map, also one no exit leads to (`rq.QuestArea.go`).
+
+Called from an object's function (`rq.dungeon.on_object`, a quest object's `run`), the party moves
+once the function returns and its object is put back, unless the function's result ends the
+quest. Called while the party walks the map (from a job: `rq.after`, `rq.spawn`), the map hands
+over at its next frame with no input, as for a touch or a fight, and the party moves then. One
+move waits at a time. Another area entered first (a warp, stairs) drops it, with a line in the
+log. A warp closed by `rq.quests.set_run`'s `no_warp` does not stop it.
+
+Raises an error outside the map of a quest `rq.quests.define` made, or when the party neither walks
+the map nor is in an object's function (a fight, a scene, a menu); for an area the map does not
+have, an arrival by an exit the area lacks, an arrival that is not one, an unknown field, or when
+a move waits already.
+
+```lua
+rq.dungeon.on_object("mymod:trapdoor", function(ctx)
+  rq.ui.notice("The floor gives way!")
+  rq.dungeon.go(12, { at = { x = 24, z = 30, face = "north" } })
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `area` | `integer` | The area, 1 to 16, of the quest's map. |
+| `opts` *(optional)* | `{at?:` `rq.QuestArrival` `}` | `at`: where the party arrives. Default "start". |
 
 ### rq.dungeon.figure
 

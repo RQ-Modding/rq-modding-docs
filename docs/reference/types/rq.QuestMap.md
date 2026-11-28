@@ -7,6 +7,10 @@ at the south-west, 16 at the south-east. An exit to the north leads to the area 
 south 4 above, east 1 above, west 1 below. Each area is a room of the tileset: drawn by the game from
 the area's exits (`room` left out), one of the tileset's stock rooms by number, or one of the game's
 fixed maps. The settings from `tileset` to `groups` are the map's, and an area may give its own.
+Since 2.74.0 an exit may lead to any area of the map instead (`rq.QuestArea.links`, also off the
+grid's edge), and stairs (`rq.QuestObject`'s kind `"stairs"`) and `rq.dungeon.go` move the party to
+any area. The area map shows each area found; it draws a passage only between neighbours on the
+grid joined by plain exits, so a link, stairs and a move draw none.
 
 ## Fields
 
@@ -23,7 +27,7 @@ fixed maps. The settings from `tileset` to `groups` are the map's, and an area m
 | `bonuses` *(optional)* | `{feats?: integer, enemies?: integer, level_ups?: integer}` | The quest bonuses' goals, 0 to 99 (0 or left out: no such bonus): the achievements found, the placed enemies beaten, the levels gained (`rq.QuestBonus`). |
 | `start` *(optional)* | `integer` | The area the party enters first, at the room's start. Default: the lowest area. |
 | `chatter` *(optional)* | `boolean` | false holds back the game's party lines after new areas (a member's remark, a special event). Default true: they come as in the game's quests, but never on the Building, Snow, Water Cave, Burning Forest, Tower and Waterside tilesets. |
-| `areas` | `table<integer,` [`rq.QuestArea`](rq.QuestArea.md) `>` | The areas by number, 1 to 16. Each exit leads to an area of the map that has the way back, and every area can be reached from `start`. |
+| `areas` | `table<integer,` [`rq.QuestArea`](rq.QuestArea.md) `>` | The areas by number, 1 to 16. Each exit leads to an area of the map that has the way back (a plain exit to the neighbour's plain exit, a link to a link back unless it arrives at the start), stairs to an area of the map, and every area can be reached from `start` through exits, links and stairs, or is one only `rq.dungeon.go` reaches (`go`). |
 
 ## Used by
 
