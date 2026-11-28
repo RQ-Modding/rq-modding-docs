@@ -99,6 +99,19 @@ monster it is based on beside it, and the Lua lines for a monster, an object's l
 party's figure. It reads the file again when Blender writes it again. [A model of your
 own](./mod-models) goes from the template's starter file to the game.
 
+**A room of a mod's own.** A file in a folder named `rooms`, or one with a walk mesh (a mesh named
+`walk` or `collision`), opens as a room's file, as RQ MOD reads it for `rq.dungeon.room`; **Read it
+as a room** on the right reads a file the other way. The tab draws the room with its floor cells
+(**Cells**: green where the start reaches them, orange where it does not), its markers on their
+cells (**Markers**: the start's arrow, the exits' letters with a dot on the cell the party arrives
+on, the spots' numbers, the wide spots' rings), its walk mesh and Rance on the start for the size
+(**Rance**). **From above** looks straight down, north at the top, and **Map camera** looks as the
+game's camera on a quest's map does. The mouse names the cell under it, its height and what stands
+on it. On the right are RQ MOD's errors and notes for the room, its walk mesh, its floor cells and
+each marker's cell, and the `rq.dungeon.room` line with an area of a quest's map on the room. A
+game room in the list gives the line of an area on it: a stock room's `tileset` and `room`, or a
+fixed map's `fixed`. [A room of your own](./new-quests#a-room-of-your-own) makes one.
+
 **Its textures**, in the 3D models tab, lists the model's pictures with their kind, size, frames
 and alpha. By each one, **Save as PNG...** and **Save the UV map...** save the picture and where the
 model's triangles lie on it, **Try a PNG...** and **Colours...** show the model with your picture or
@@ -141,6 +154,8 @@ rance-browser.exe --export gokiburi.glb --select gokiburi
 rance-browser.exe --export models --kind chara
 rance-browser.exe --check-model models\my-model.glb [--out report.json]
 rance-browser.exe --shot 3d shot.png --model models\my-model.glb [--motion attack] [--frame 10]
+rance-browser.exe --check-model rooms\my-room.glb --room [--out report.json]
+rance-browser.exe --shot 3d shot.png --model rooms\my-room.glb --room [--map-camera]
 rance-browser.exe my_effect.aff
 rance-browser.exe --help
 ```
@@ -158,9 +173,11 @@ and `--fight` puts a monster on a fight background, with `--fight-camera` for th
 `--export` writes one model as a `.glb`, or with a folder, every model of a kind (`--kind chara`,
 `map`, `bg` or `etc`) or `--all`, with a report `export.json`. `--check-model` reads a model of a
 mod's own as RQ MOD does and prints its errors, notes and moments (with `--animations-for`, an
-animations file for a game model); it ends with 3 when RQ MOD would refuse the file. `--shot 3d`
-with `--model` draws such a file, `--motion` taking one of its animations or a moment (`idle`,
-`attack`, `big_attack`, `damage`). A `.swf` or `.aff` path alone opens that file in the Flash
+animations file for a game model; with `--room`, a room's file, with its walk mesh, floor cells,
+markers and Lua line); it ends with 3 when RQ MOD would refuse the file. `--shot 3d` with `--model`
+draws such a file, `--motion` taking one of its animations or a moment (`idle`, `attack`,
+`big_attack`, `damage`), and a room's file with `--room` from above or `--map-camera` by the map's
+camera. A `.swf` or `.aff` path alone opens that file in the Flash
 tab, a `.glb` or `.gltf` path that model in the 3D tab.
 
 ## Other games

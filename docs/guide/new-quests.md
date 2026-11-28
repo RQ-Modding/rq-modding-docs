@@ -383,11 +383,36 @@ draws more than 50,000 triangles (the game's largest draws 28,268), the animatio
 does not move). `rq.dungeon.rooms()` lists the rooms the mods made, with each one's floor cells, and
 `rq.dungeon.grid` (or `rqmod-ctl grid`) shows the floor on the map.
 
+### Check it in Rance Browser
+
+[Rance Browser](file-browser.md)'s 3D models tab shows a room before the game does: **Open a model
+file** (or drop the `.glb` on the window) and it reads the file as RQ MOD does, a file in a folder
+named `rooms` or with a walk mesh as a room. It draws the floor cells (green where the start
+reaches them, orange where it does not) and the markers on their cells: the start's arrow, the
+exits' letters with a dot on the cell the party arrives on, the spots' numbers and the wide spots'
+rings, with Rance on the start for the size. **From above** looks down with north at the top, and
+**Map camera** looks as the game's camera does on the party at the start. The mouse names the cell
+under it. On the right are the errors and notes `rq.dungeon.room` would give, the walk mesh's
+points welded, each marker's cell and the call's line. Each export from Blender is read again.
+
+From a script, `--check-model` with `--room` prints the same and ends with 3 when RQ MOD would
+refuse the room:
+
+```
+rance-browser.exe --check-model rooms\crypt.glb --room
+rance-browser.exe --shot 3d crypt.png --model rooms\crypt.glb --room
+rance-browser.exe --shot 3d crypt-map.png --model rooms\crypt.glb --map-camera
+```
+
 ### From a game room
 
 A game room exported by Rance Browser from its 3D tab has its walk mesh (`collision`) and no
 markers, as the game gives its rooms' cells in its code. Give them in the call, or open the file in
-Blender and add the empties. The call's `start`, `exits` (each side alone, `false` for none on that
+Blender and add the empties. Opened in the 3D tab, the export shows its floor cells, and its line
+has a start on the floor cell nearest the middle of the floor; the mouse names each cell to give.
+In the list, a game room has the line of an area played on the game's own room, as a quest's map
+takes it: a stock room's `tileset` and `room` (`mapA_news01` is the Cave's room 201), or a fixed
+map's `fixed`. The call's `start`, `exits` (each side alone, `false` for none on that
 side), `spots` and `wide` take the place of the file's markers:
 
 ```lua
