@@ -447,7 +447,8 @@ What to know:
   refuses an area with more than its room has (17 for a drawn room), or more objects at `"wide"`
   than its wide spots. An object at a cell `{ x, z }` is placed there when the cell is free floor
   on the room's walk mesh (before 2.74.0 each went to a free spot); one that is not gives a free
-  spot, with a line in the log.
+  spot, with a line in the log. A step on a cell around a kept object (`keep = true`) touches it
+  again and sets the party back, so a kept object at a cell of a passage two cells wide closes it.
 - **The rooms are kept.** The rooms the game drew are kept in the save, so every try of the quest
   has the same ones, as in the game's quests. When a new version of the mod changes the map's shape
   (an area's tileset, room or exits), the rooms are drawn anew. The objects are placed anew on each
