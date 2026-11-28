@@ -16,6 +16,7 @@ A room a mod made, in `rq.dungeon.rooms()`.
 | `wide` | [`rq.RoomCell`](rq.RoomCell.md) `[]` | The wide spots. |
 | `triangles` | `integer` | The triangles drawn (the walk mesh apart). |
 | `walk` | `integer` | The walk mesh's triangles. |
+| `floor` | `integer` | The cells whose middle is over the walk mesh. |
 
 ## Used by
 

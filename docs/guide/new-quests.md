@@ -305,19 +305,90 @@ that ends the quest.
 ## A room of your own
 
 `rq.dungeon.room` (2.74.0) makes a room of the mod's own from a glTF file in its folder, and an area
-plays on it when its `room` is the room's id. The file holds the room as it is drawn and its **walk
-mesh**, the floor the party walks on: a mesh whose object has the custom property `rq_walk_mesh` set
-to 1, which is never drawn. A game room exported by [Rance Browser](file-browser.md) has both, so a
-room can start from one: exported from the 3D tab and given back to the game as the mod's room, with
-cells of the mod's choosing.
+plays on it when its `room` is the room's id. The file holds the room as it is drawn, its **walk
+mesh** (the floor the party walks on, never drawn) and its **markers**: the cells the party starts
+on, the exits' warps and the area's objects. Make it in Blender, or start from a game room exported
+by [Rance Browser](file-browser.md) ([From a game room](#from-a-game-room)).
 
-The call gives the room's cells as `rq.dungeon.grid` counts them (`x` from the west, `z` from the
-south, 0 to 49): the cell the party starts on, the cell of each exit's warp, the spots that hold an
-area's counted objects and its objects at `"any"`, and the wide spots for those at `"wide"`. The
-game's own code then places the party, the warps and the objects on them, as in its rooms. Each cell
-must be on the walk mesh, and so must the cell beside each exit toward the room, where the party
-arrives through it: the call does not check them, and `rq.dungeon.grid` (or `rqmod-ctl grid`) shows
-the room's floor on the map.
+### In Blender
+
+A room is 50 by 50 cells of 4 m, as `rq.dungeon.grid` counts them (`x` from the west, `z` from the
+south, 0 to 49). In Blender it lies from 0 to 200 m on X (west to east) and on Y (south to north),
+cell `{ x, z }` from X = 4x to 4x + 4 and Y = 4z to 4z + 4, and its floor lies above 0 m.
+
+- **The walk mesh** is the object named `walk` (or `collision`, the game's name for it), its faces
+  turned up. The game finds the party's height on it, keeps them inside its edges and finds paths
+  across it, and a cell is floor when its middle is over one of its triangles
+  ([Walk mesh](learning-3d.md#walk-mesh)). Stairs and ramps are a slope of the walk mesh under the
+  steps as they are drawn.
+- **The room as it is drawn** is every other mesh, with its materials and pictures as for
+  [a model of your own](mod-models.md). It has no outline, as the game's rooms.
+- **The markers** are empties (**Add**, **Empty**, **Plain Axes**), each on the cell under it, by
+  their names:
+
+| Empty | What it marks |
+| --- | --- |
+| `start` | The cell the party starts on in the quest's first area, facing south; `start.N`, `start.E`, `start.S` or `start.W` for the way it faces. |
+| `exit.N`, `exit.S`, `exit.E`, `exit.W` | The cell of each exit's warp. The party coming in through an exit starts on the cell beside its warp toward the room's middle, which must be floor too. |
+| `spot.001`, `spot.002`... | Up to 25 cells for an area's counted objects (its enemies, chests, traps and achievements) and its objects at `"any"`, in the order of their names. |
+| `wide.001`... | Up to 5 cells in an open part of the room, for the objects at `"wide"` (a boss, a treasure). |
+
+Export it with **File**, **Export**, **glTF 2.0**, as glTF Binary (`.glb`) into the mod's folder:
+the exporter's settings as they are do, and Blender's **.001** after a name is fine. Blender splits
+the walk mesh's points at its sharp edges and seams, and the party crosses from one triangle to the
+next only where they share points, so RQ MOD welds the points closer than a millimetre into one.
+
+```lua
+-- rooms/crypt.glb, made in Blender: its walk mesh named walk; its empties start, exit.E,
+-- spot.001 to spot.006 and wide.001.
+rq.dungeon.room({ id = "mymod:crypt", file = "rooms/crypt.glb" })
+
+rq.quests.define({
+  id = "mymod:crypt_quest",
+  name = "The Crypt",
+  open = true,
+  map = {
+    tileset = rq.ids.map_kind.CAVE,
+    groups = { 47 },
+    areas = {
+      [1] = { exits = "E", room = "mymod:crypt", enemies = 2, objects = {
+        { kind = "custom", id = "mymod:crypt_altar", spot = "wide", keep = true, run = function() return "clear" end },
+      } },
+      [2] = { exits = "W" },
+    },
+  },
+})
+```
+
+The tileset still gives the area its music, its fight background and its groups, and an area on the
+room may have only the exits the room gives.
+
+The file is read and checked when `rq.dungeon.room` is called, with its problems in the error and
+every one in `logs\rqmod.log` with the notes, so call it at the mod's top level, before the quest
+that uses the room. It is refused when the game could not walk on it:
+
+- a walk triangle facing down (in Blender, **Mesh**, **Normals**, **Flip**) or standing steeper than
+  85 degrees (a wall is not floor);
+- a walk point outside the room's square, or at or under 0 m: the game takes a height of 0 or less
+  as no floor, so raise the room;
+- two walk triangles over each other (one floor at each point);
+- no start, two starts or two exits on one side, a marker outside the room's square, two markers on
+  one cell, more than 25 spots or 5 wide spots;
+- a marker off the floor, or one the party cannot reach from the start across the walk mesh's edges;
+  an exit whose arrival cell is not floor or not reached.
+
+The notes say what loads but may not be meant: floor the start does not reach, a room with no exit,
+an empty named almost as a marker (`Start-North` marks nothing), a mesh named as one, a room that
+draws more than 50,000 triangles (the game's largest draws 28,268), the animations left out (a room
+does not move). `rq.dungeon.rooms()` lists the rooms the mods made, with each one's floor cells, and
+`rq.dungeon.grid` (or `rqmod-ctl grid`) shows the floor on the map.
+
+### From a game room
+
+A game room exported by Rance Browser from its 3D tab has its walk mesh (`collision`) and no
+markers, as the game gives its rooms' cells in its code. Give them in the call, or open the file in
+Blender and add the empties. The call's `start`, `exits` (each side alone, `false` for none on that
+side), `spots` and `wide` take the place of the file's markers:
 
 ```lua
 -- The game's mapA_news01, exported by Rance Browser into the mod's rooms folder, with its cells.
@@ -346,16 +417,9 @@ rq.quests.define({
 })
 ```
 
-The tileset still gives the area its music, its fight background and its groups. The file is read
-and checked when `rq.dungeon.room` is called, with its problems in the error and in
-`logs\rqmod.log`, so call it at the mod's top level, before the quest that uses the room. An area on
-the room may have only the exits the room gives. `rq.dungeon.rooms()` lists the rooms the mods made.
-
-Blender changes such a file on its way through. Its exporter writes the walk mesh's custom property
-only with **Include**, **Custom Properties** on (without it RQ MOD finds no walk mesh), and it splits
-some of the walk mesh's points: the party cannot cross the floor where two triangles no longer share
-their points. So in 2.74.0 a room of your own is a game room as Rance Browser exports it; rooms
-changed or made in Blender are on the [Roadmap](../roadmap.md).
+Of the game's 275 rooms, 265 can be given back as they are; the other 10 have walk triangles facing
+down or walk points at or under 0 m, which the error names. A game room belongs to AliceSoft, as a game
+model does: try a quest on one and measure your room against it, and ship a room of your own.
 
 ## A lever
 

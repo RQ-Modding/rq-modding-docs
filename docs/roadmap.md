@@ -21,7 +21,7 @@ first, so that a simple change never needs the game's code (`rq.ain`).
 | Area | What |
 | --- | --- |
 | Screens | Since 2.20.1 `rq.ui` lists the footer on every screen that shows it, Rance Castle as the screen `castle` with its rooms, and the town tabs on Quests; since 2.31.0 the Party screen's 2nd Army box (its characters, their STATUS buttons and the places a dragged character is dropped on). When a mod asks: names for Trivia, CG mode, Music mode and the castle's bonus rooms, the castle's rooms as data in `rq.ui.get`, and the item card of `rq.scene.item` as a screen (today the screen under it is listed). |
-| New content | In three steps, each built from the game's own pieces so none waits for new 3D. New monsters wearing a game monster's model, with enemy groups of a mod's own for random fights (in a mod's quests and the game's), their capture and their drops, came in 2.40.0 ([Monsters and enemy groups](guide/monsters.md)). Quests of a mod's own with no map (story, menu, arena) in the quest list, with their script in Lua, came in 2.41.0 ([Quests of your own](guide/new-quests.md)), and their dungeons, built from the game's tilesets and stock rooms on its 4 by 4 grid, in 2.42.0 ([A quest with a map](guide/new-quests.md#a-quest-with-a-map)). New 3D models of a mod's own came in 2.73.0 ([A model of your own](guide/mod-models.md)), and a game room as Rance Browser exports it, given back as a room of a mod's own with its cells, in 2.74.0 ([A room of your own](guide/new-quests.md#a-room-of-your-own)). Later, in the ongoing 3D project (see [Tools](#tools)): rooms changed or made in Blender, with their cells marked in the file, and warps off the grid. |
+| New content | In three steps, each built from the game's own pieces so none waits for new 3D. New monsters wearing a game monster's model, with enemy groups of a mod's own for random fights (in a mod's quests and the game's), their capture and their drops, came in 2.40.0 ([Monsters and enemy groups](guide/monsters.md)). Quests of a mod's own with no map (story, menu, arena) in the quest list, with their script in Lua, came in 2.41.0 ([Quests of your own](guide/new-quests.md)), and their dungeons, built from the game's tilesets and stock rooms on its 4 by 4 grid, in 2.42.0 ([A quest with a map](guide/new-quests.md#a-quest-with-a-map)). New 3D models of a mod's own came in 2.73.0 ([A model of your own](guide/mod-models.md)), and rooms of a mod's own, made in Blender or from a game room as Rance Browser exports it, with their cells marked in the file, in 2.74.0 ([A room of your own](guide/new-quests.md#a-room-of-your-own)). Later, in the ongoing 3D project (see [Tools](#tools)): warps off the grid, stairs, and quest maps of more than one floor. |
 
 ### Later
 
@@ -90,6 +90,7 @@ When a mod asks for it, or at low priority.
   models from its glTF files, as a monster in a fight, a look for its objects on a quest's map and
   the party's figure, and a game monster moved by the mod's own animations, each opened and checked
   in Rance Browser 1.5.0 first, with a starter file in the mod template
-  ([A model of your own](guide/mod-models.md)). The fourth began with 2.74.0: a game room as Rance
-  Browser exports it, given back as a room of a mod's own for a quest's map, with its cells in Lua
+  ([A model of your own](guide/mod-models.md)). The fourth began with 2.74.0: rooms of a mod's own for
+  a quest's map, made in Blender or from a game room as Rance Browser exports it, with their cells
+  marked in the file and checked by the game's rules
   ([A room of your own](guide/new-quests.md#a-room-of-your-own)).
