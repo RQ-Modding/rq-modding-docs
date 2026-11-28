@@ -110,7 +110,7 @@ game's camera on a quest's map does. The mouse names the cell under it, its heig
 on it. On the right are RQ MOD's errors and notes for the room, its walk mesh, its floor cells and
 each marker's cell, and the `rq.dungeon.room` line with an area of a quest's map on the room. A
 game room in the list gives the line of an area on it: a stock room's `tileset` and `room`, or a
-fixed map's `fixed`. [A room of your own](./new-quests#a-room-of-your-own) makes one.
+fixed map's `fixed`. [A room of your own](./mod-rooms) makes one.
 
 **Its textures**, in the 3D models tab, lists the model's pictures with their kind, size, frames
 and alpha. By each one, **Save as PNG...** and **Save the UV map...** save the picture and where the

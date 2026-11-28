@@ -65,6 +65,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'Game models in Blender', link: '/guide/game-models' },
       { text: 'A monster in new colours', link: '/guide/model-textures' },
       { text: 'A model of your own', link: '/guide/mod-models' },
+      { text: 'A room of your own', link: '/guide/mod-rooms' },
       { text: 'Replacing music', link: '/guide/music' },
       { text: 'Battle states', link: '/guide/states' },
       { text: 'Combat rules', link: '/guide/combat' },

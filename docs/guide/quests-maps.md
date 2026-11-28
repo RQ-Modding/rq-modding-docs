@@ -4,7 +4,8 @@ Loader 2.39.0 lets a mod read and change a quest as the quest list shows it, and
 counters and rules of the quest being played. On a quest's map, a mod can list, remove and place
 objects, put its own objects with Lua behind them, and change the traps. A mod's object looks like
 one of the game's own props: a chest, a spring, a marker and so on. Since 2.41.0 a mod can also add
-quests of its own with no map: [Quests of your own](new-quests.md).
+quests of its own, with no map or, since 2.42.0, with one: [Quests of your own](new-quests.md). Since
+2.74.0 their areas can play on rooms of the mod's own: [A room of your own](mod-rooms.md).
 
 ## A quest's data
 

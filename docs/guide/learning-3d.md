@@ -140,7 +140,20 @@ inside its edges and finds paths across it.
 - **In Blender:** an object named `collision`, drawn like the others; hide it (its eye in the
   Outliner) to see the room.
 - **In a mod:** a room of the mod's own has one, the object named `walk` or `collision`
-  ([A room of your own](new-quests.md#a-room-of-your-own)).
+  ([A room of your own](./mod-rooms)).
+
+## Baked light
+
+**Baked light** is light and shade worked out once and kept in a room's colours, so the darker
+corners and the glow of a lamp cost nothing as the game draws.
+
+- **In the game:** a room keeps it in its points' colours and in a light map, a second picture of
+  light and shade laid over the first. Rance Browser's **Light map** box turns the light map off
+  and on. The map's own lights fall on the room as well.
+- **In Blender:** a colour attribute (the Object Data tab's **Color Attributes**), painted in
+  Vertex Paint mode or baked by Cycles. A material uses it through a **Color Attribute** node.
+- **In a mod:** the room starter keeps its light in the colour attribute `Light`, which each
+  material multiplies by its colour ([A room of your own](./mod-rooms#3-your-room-in-its-place)).
 
 ## glTF
 

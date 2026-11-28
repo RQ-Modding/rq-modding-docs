@@ -184,5 +184,5 @@ which Blender shows under **Custom Properties** at the bottom of a tab:
 
 A room has no bones and no animations. Its walk mesh is the object `collision`: hide it (its eye in
 the Outliner) to see the room. A game room as Rance Browser exports it can be a mod's room since
-2.74.0, and a room changed or made in Blender too ([A room of your own](new-quests.md#a-room-of-your-own)). Rooms are large: **Home** over the
+2.74.0, and a room changed or made in Blender too ([A room of your own](./mod-rooms)). Rooms are large: **Home** over the
 3D view (**View**, **Frame All**) brings the whole room into view.
