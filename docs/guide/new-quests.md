@@ -218,7 +218,7 @@ goes in `objects`. `objects` is a list for anything more: one of the game's obje
 [`rq.dungeon.place`](quests-maps.md#objects-on-a-map) names them) with a `spot` (`"any"`, `"wide"`
 or a cell `{ x, z }`) and a chest's `item`, or an object of the mod's own (`kind = "custom"`) with an
 `id`, a `look`, `keep` and `run(ctx)`. They are placed on the area's first entry in each run. A
-`look` of the mod's own ([`rq.dungeon.look`](quests-maps.md#an-object-of-your-own), 2.73.0) is made
+`look` of the mod's own ([`rq.dungeon.look`](quests-maps.md#objects-on-a-map), 2.73.0) is made
 before the quest is defined, as `define` checks each object's look.
 
 A custom object's `run` is called when the party steps on it, as an

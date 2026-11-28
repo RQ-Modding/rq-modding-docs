@@ -155,7 +155,8 @@ end)
   ```
 
   Rance Browser's 3D tab opens the file and gives this line. A save keeps the look on its cell; if
-  the mod is not loaded when the save is played, the cell shows the `event` look.
+  the mod is not loaded when the save is played, the cell shows the `event` look. [A model of your
+  own](mod-models.md) makes the file, from the template's starter in Blender.
 - **Once or kept.** As the game's events, the object is used once: it is gone before the function
   runs. With `keep = true` in `place` it comes back on its cell after every step, and
   `ctx:remove()` takes it away. `ctx.keep = true` in the function brings it back after this step
@@ -223,7 +224,8 @@ rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, { id = "mymod:kenshin", file = "mod
 - **Saves.** A suspend save keeps the game's own mark, so it resumes with the mod's figure, or with
   Rance's when the mod is not loaded.
 - One mod sets everyone's figure, and one mod each character's. Rance Browser's 3D tab opens the
-  file, says what it plays as the figure and gives the line.
+  file, says what it plays as the figure and gives the line; [A model of your own](mod-models.md)
+  makes the file.
 
 ## Not yet
 

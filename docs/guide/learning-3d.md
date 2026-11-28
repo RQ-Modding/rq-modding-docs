@@ -3,7 +3,8 @@
 Rance Quest's monsters, the party's small figures on the map, the dungeon rooms and the fight
 backgrounds are 3D models. This page explains the words for what a model is made of, each with a
 picture of one of the game's models: where Rance Browser shows it, and where it is in Blender.
-[Game models in Blender](./game-models) then opens one there, step by step.
+[Game models in Blender](./game-models) then opens one there, step by step, and [A model of your
+own](./mod-models) makes one for a mod.
 
 The pictures show Rance's figure (`shujinkou` in the game's files), a bear (`kuma`) and a dungeon
 room, as Rance Browser and Blender 5.2 draw them.
@@ -63,6 +64,9 @@ forearm, the forearm from an upper arm), so turning one carries the ones below i
   (`Bip01 Spine`, `Bip01 R Hand`), with its cape's own (`manto_...`). Rance Browser's **Bones** box
   draws them.
 - **In Blender:** select the armature and choose **Pose Mode** to turn its bones.
+- **In a mod:** a model of the mod's own has an armature of its own, of up to 308 bones, and
+  `rq.monster.model`'s `animations` moves a game model's own bones with the mod's animations
+  ([A model of your own](./mod-models)).
 
 ## Weights
 
@@ -75,6 +79,22 @@ is called skinning.
 - **In the game:** in the POL. The game moves a point by at most 4 bones.
 - **In Blender:** each bone's weights are a **vertex group** of the mesh (the Object Data tab, the
   green triangle). Select the mesh, choose **Weight Paint** mode and click a group to see it.
+- **In a mod:** a point of a mod's model follows at most 4 bones, as Blender exports by default.
+  Selecting the mesh, then the armature, then **Ctrl+P**, **With Automatic Weights** binds the mesh
+  to the armature and paints first weights to start from.
+
+## Rest pose
+
+The **rest pose**, or bind pose, is where the bones stand when the weights are given: the mesh as
+it was modelled. An animation moves each bone away from its rest, and the points follow by their
+weights.
+
+- **In the game:** in the POL, each bone's place at rest. The game's bones only move and turn;
+  none grows or shrinks.
+- **In Blender:** the armature's **Object Data** tab (the running figure) switches between **Pose
+  Position** and **Rest Position**; **Edit Mode** on the armature moves the bones' rest.
+- **In a mod:** keep the armature's scale the same on its three axes (**Ctrl+A**, **Scale**,
+  applies it), and give no animation a bone's size: RQ MOD refuses a file that sizes a bone.
 
 ## Animation and keyframes
 
@@ -91,6 +111,9 @@ The game keeps one for every frame, at 30 frames a second.
 - **In Blender:** each animation is an **action**, named after its MOT (`aruki`, `taiki`). The
   **Animation** workspace's Dope Sheet, set to **Action Editor**, picks the action and shows its
   keyframes.
+- **In a mod:** RQ MOD finds a model's actions by the same names: `taiki`, `kougeki`,
+  `daikougeki` and `damage` for a monster, `taiki` and `aruki` for the party's figure
+  ([A model of your own](./mod-models)).
 
 ## Texture animation
 
@@ -126,3 +149,6 @@ exports a model, and Blender, Godot, three.js and many other programs open it.
 What a game model has that glTF has no word for (the outline, the light map, the texture
 animations, the frames the game plays) goes into the file's extras, which Blender keeps as custom
 properties named `rq_...`.
+
+A mod's own model is a glTF file too, exported from Blender into the mod's folder, which RQ MOD
+reads as it is ([A model of your own](./mod-models)).

@@ -11,6 +11,12 @@ Exported game models are for your own use, to learn from and to work beside. The
 AliceSoft: a mod ships its own work, never the game's files. To give a game model new colours or
 pictures of your own from a mod, see [A monster in new colours](./model-textures).
 
+A game model in Blender is a reference: its size, its bones and its moves to compare yours with, not
+a base for a mod's model. A model of the mod's own starts from the template's starter file instead
+([A model of your own](./mod-models)). The one file a mod makes on an exported game model is an
+animations file for that monster, which ships its bones and new animations only, never the game's
+meshes or pictures ([Animations for a game monster](./mod-models#animations-for-a-game-monster)).
+
 ## 1. Find the model
 
 Open Rance Browser (`rance-browser.exe` in the game's `xsystem4` folder) and its **3D models** tab.

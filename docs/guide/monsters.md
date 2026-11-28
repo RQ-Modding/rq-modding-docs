@@ -9,7 +9,9 @@ own for random fights (`rq.monster.group`, `rq.encounters.set_groups`) and for a
 
 New monsters are built from the game's own pieces: each one wears a game monster's 3D model, at its
 size or another (`rq.monster.model`), and since 2.64.0 in pictures of its own
-([A monster in new colours](./model-textures)). New models are not part of this.
+([A monster in new colours](./model-textures)). Since 2.73.0 a monster may also wear a 3D model of
+the mod's own, made in Blender, or move a game model with animations of the mod's own
+([A model of your own](./mod-models)).
 
 ## The game's monsters
 
@@ -184,6 +186,11 @@ Since loader 2.64.0 a model of a mod's own may have pictures of its own (`textur
 can look different from the game's while the game's keep their look: see
 [One monster only](./model-textures#one-monster-only). A mod's model, with pictures or not, plays
 its base's attack effects and waits for its hits as its base does.
+
+Since loader 2.73.0 `file` draws a 3D model of the mod's own in the base's place, a glTF file made
+in Blender, and `animations` moves the base's own model with the mod's animations; `motions` and
+`hit` say what each moment of a fight plays and where an attack lands. [A model of your
+own](./mod-models) goes from the template's starter file to the game.
 
 ## When a mod is gone
 

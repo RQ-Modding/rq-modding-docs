@@ -7,7 +7,8 @@ look at or draw over.
 
 It came with loader 2.43.0 as RQ Browser (`rq-browser.exe`). Since 2.55.1 it is Rance Browser, a
 program with [a repository of its own](https://github.com/RQ-Modding/rance-browser) that RQ MOD's
-package carries; its version (1.0.0 in loader 2.55.1, 1.2.0 in 2.63.0, 1.3.0 in 2.64.0) shows in its title bar.
+package carries; its version (1.0.0 in loader 2.55.1, 1.2.0 in 2.63.0, 1.3.0 in 2.64.0, 1.4.0 in 2.65.3, 1.5.0 in
+2.73.0) shows in its title bar.
 
 ![The CGs tab: Rance's face, CG 2000, with its details and the Lua line that replaces it](/browser/cgs.png)
 
@@ -91,6 +92,13 @@ and other 3D programs. [Game models in Blender](./game-models) goes through the 
 step by step, and [Learning 3D](./learning-3d) explains the words. Exported models are for your
 own use, as below.
 
+**A model of a mod's own.** Since 1.5.0, **Open a model file (.glb, .gltf)...** at the top of the
+3D models tab's list, or a file dropped on the window, draws a model a mod ships as RQ MOD reads and
+draws it: what RQ MOD refuses or leaves out, the animation each moment of a fight plays, the game
+monster it is based on beside it, and the Lua lines for a monster, an object's look and the
+party's figure. It reads the file again when Blender writes it again. [A model of your
+own](./mod-models) goes from the template's starter file to the game.
+
 **Its textures**, in the 3D models tab, lists the model's pictures with their kind, size, frames
 and alpha. By each one, **Save as PNG...** and **Save the UV map...** save the picture and where the
 model's triangles lie on it, **Try a PNG...** and **Colours...** show the model with your picture or
@@ -131,6 +139,8 @@ rance-browser.exe --shot 3d shot.png --select gokiburi [--motion gokiburi_kougek
 rance-browser.exe --shot 3d shot.png --select gokiburi --fight bgA_00_douk --fight-camera
 rance-browser.exe --export gokiburi.glb --select gokiburi
 rance-browser.exe --export models --kind chara
+rance-browser.exe --check-model models\my-model.glb [--out report.json]
+rance-browser.exe --shot 3d shot.png --model models\my-model.glb [--motion attack] [--frame 10]
 rance-browser.exe my_effect.aff
 rance-browser.exe --help
 ```
@@ -146,8 +156,12 @@ the picture's size and `--scale` the layout's (1 unless given). In the 3D tab, `
 MOT of the model's folder (or `none`), `--bones` and `--walk` draw the skeleton and the walk mesh,
 and `--fight` puts a monster on a fight background, with `--fight-camera` for the game's camera.
 `--export` writes one model as a `.glb`, or with a folder, every model of a kind (`--kind chara`,
-`map`, `bg` or `etc`) or `--all`, with a report `export.json`. A `.swf` or `.aff` path alone opens
-that file in the Flash tab.
+`map`, `bg` or `etc`) or `--all`, with a report `export.json`. `--check-model` reads a model of a
+mod's own as RQ MOD does and prints its errors, notes and moments (with `--animations-for`, an
+animations file for a game model); it ends with 3 when RQ MOD would refuse the file. `--shot 3d`
+with `--model` draws such a file, `--motion` taking one of its animations or a moment (`idle`,
+`attack`, `big_attack`, `damage`). A `.swf` or `.aff` path alone opens that file in the Flash
+tab, a `.glb` or `.gltf` path that model in the 3D tab.
 
 ## Other games
 
