@@ -12,7 +12,7 @@ A prop of a skin, in `rq.SkinInfo`'s `props`.
 | `faces` | `integer` | The faces a tile prop covers: 1, or 2 (its cell's and the next one, east on a north or south face, north on an east or west face). 1 for a mesh, 0 for a standing one. |
 | `light` | `boolean` | Whether it lights the floor round it, in the room's light map (the Castle's torch). |
 | `scattered` | `boolean` | Whether the skin scatters it over a layout's floor or top, unless the layout's `scatter` is false (the natural skins' rocks, weeds, grass and trees; the Snow's trees in the rock behind its walls; the forests' trees on the top). |
-| `top` | `boolean` | Whether a standing prop stands on the top: a layout places it in a solid cell of the room's square, where it stands on the top (the forests' trees, the Field's fences, cows, house and silo); false for one on the floor and for a mesh or a tile. |
+| `top` | `boolean` | Whether a standing prop stands on the top: a layout places it in a solid cell of the room's square, where it stands on the top (the forests' trees, the Field's fences, cows, house and silo); false for one on the floor and for a mesh or a tile. In the forests a standing prop whose `top` is false stands on the top too when a layout places it in a solid cell of the square. |
 
 ## Used by
 

@@ -54,9 +54,9 @@
     },
     "props": {
       "type": "array",
-      "maxItems": 256,
+      "maxItems": 1024,
       "items": { "$ref": "#/$defs/prop" },
-      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture); or standing in its cell's middle, with no face or shift: the natural skins' rock, the Water Cave's waterweed and grass, the Snow's tree, the forests' grass, flower and stump; or standing on the top in a solid cell of the room's square (the game's 30 by 30 cells in the middle of the grid, 10 to 39, or 3 cells past a floor that leaves it), with no face or shift: the forests' tree, the Field's tree-2, fence, cow, house and silo, the Burning Forest's burnt-tree."
+      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture); or standing in its cell, at its middle or its offset from it, with no face or shift: the natural skins' rock, the Water Cave's waterweed and grass, the Snow's tree, the forests' grass, flower and stump; or standing on the top in a solid cell of the room's square (the game's 30 by 30 cells in the middle of the grid, 10 to 39, or 3 cells past a floor that leaves it), with no face or shift: the forests' tree, the Field's tree-2, fence, cow, house and silo, the Burning Forest's burnt-tree, and in the forests any standing prop placed in such a cell. Up to 1024."
     },
     "scatter": {
       "type": "boolean",
@@ -251,7 +251,7 @@
       ]
     },
     "prop": {
-      "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }, or a standing one: { \"kind\": \"rock\", \"at\": [x, z] }.",
+      "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }, or a standing one: { \"kind\": \"rock\", \"at\": [x, z] } or { \"kind\": \"rock\", \"at\": [x, z], \"offset\": [1.5, -0.5], \"size\": 1.2, \"turn\": 90 }.",
       "type": "object",
       "required": ["kind", "at"],
       "if": {
@@ -263,11 +263,45 @@
         }
       },
       "then": { "not": { "anyOf": [{ "required": ["face"] }, { "required": ["shift"] }] } },
-      "else": { "required": ["face"] },
+      "else": {
+        "required": ["face"],
+        "not": { "anyOf": [{ "required": ["offset"] }, { "required": ["size"] }, { "required": ["turn"] }] }
+      },
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "description": "One of the skin's props, by its name in rq.dungeon.skins()." },
-        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in; a standing prop (a natural skin's rock, waterweed, grass or tree, a forest's flower or stump) in its middle, turned by its place; one that stands on the top (a forest's tree, the Field's fence, cow, house or silo) in a solid cell of the room's square." },
+        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in; a standing prop (a natural skin's rock, waterweed, grass or tree, a forest's flower or stump) in its middle or its offset from it; one that stands on the top (a forest's tree, the Field's fence, cow, house or silo) in a solid cell of the room's square, and in a forest any standing prop in such a cell, on the top." },
+        "offset": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": -6, "maximum": 6 },
+            { "type": "number", "minimum": -6, "maximum": 6 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A standing prop's place from its cell's middle, [east, north] in metres, each from -6 to 6 (a rock or a tree may stand in the rock behind a wall). On the top, the point it gives in a solid cell of the room's square too. Default [0, 0]."
+        },
+        "size": {
+          "description": "A standing prop's size against the game's copy: one number from 0.1 to 4, or [across, up], each so (the game makes its trees wider or narrower without making them taller). Default 1.",
+          "anyOf": [
+            { "type": "number", "minimum": 0.1, "maximum": 4 },
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "number", "minimum": 0.1, "maximum": 4 },
+                { "type": "number", "minimum": 0.1, "maximum": 4 }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "turn": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "A standing prop's turn in degrees, clockwise seen from above from the game's copy as it stands. Default: turned by its place, so a layout always gives the same room."
+        },
         "face": {
           "$ref": "#/$defs/facing",
           "description": "The side of its cell whose wall it stands against: \"N\", \"E\", \"S\" or \"W\". A prop wider than its face (a door, 8 m) goes on over the faces beside it, each a wall or a solid cell; a tile prop of two faces (double-door) takes its cell's face and the next one, east on a north or south face, north on an east or west face."
