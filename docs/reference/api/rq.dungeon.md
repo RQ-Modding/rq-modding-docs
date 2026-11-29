@@ -468,7 +468,7 @@ the grid; `levels` that are not rows as the cells are, a row of another length, 
 `#` on a solid cell, a floor cell's level that is no height from 0 to 9 and no arrow, a ramp that
 does not run from a flat floor to a higher one ahead of it or rises more than 2 m a cell, stairs on
 no ramp, on part of one or on one that is not two cells by two, a level other than 0 in a natural
-skin (the Cave's); a `scatter` that is not true or false; a prop with no `kind` or `at`, a wall's
+skin (the Cave's, the Water Cave's, the Snow's); a `scatter` that is not true or false; a prop with no `kind` or `at`, a wall's
 prop with no `face`, a standing one with a `face` or a `shift`, a prop with a key a prop does not
 have, a kind the skin does not have, a `shift` outside -2 to 2
 or on a tile prop, more than 256 props, a prop on a solid cell, a ramp or stairs, against a side of
@@ -504,6 +504,9 @@ rq.dungeon.room({ id = "mymod:landing", layout = "rooms/landing.json" })
 --   "props": [{ "kind": "rock", "at": [26, 26] }], "start": [24, 26, "S"],
 --   "exits": { "N": [25, 28], "S": [25, 24] } }
 rq.dungeon.room({ id = "mymod:grotto", layout = "rooms/grotto.json" })
+-- The same cells under the Water Cave's water among its weeds: rooms/pool.json holds the same keys
+-- with "skin": "water-cave" and a weed of its own, { "kind": "waterweed", "at": [26, 26] }.
+rq.dungeon.room({ id = "mymod:pool", layout = "rooms/pool.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
 rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
   start = { x = 26, z = 25, facing = "S" },
@@ -574,6 +577,12 @@ its floor tiles and props by name.
 - `"cave"`, the Cave (`CAVE`), a natural skin with rough walls (`rough`): `ground` (the default,
   grey squares with patches of earth), `grey` (the grey squares alone), `grey-1`, `grey-2`, `earth`
   and `stones`; the standing prop `rock`, which it scatters over the floor.
+- `"water-cave"`, the Water Cave (`WATER_CAVE`), natural, under the game's water (`water`): `sand`
+  (the default, sand with patches of darker sand), `smooth-sand`, `dark-sand`, `earth` and
+  `cobbles`; the standing props `rock`, `waterweed` and `grass`, which it scatters.
+- `"snow"`, the Snow (`SNOW`), natural, with the game's sky round it (`sky`): `snow` (the default,
+  snow with patches of drifts), `smooth-snow` and `drift`; the standing props `rock` and `tree`,
+  which it scatters, its trees in the rock behind the walls.
 
 A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
 its face, so a torch stands out from its wall as the game's do; the game's own copies stand where
