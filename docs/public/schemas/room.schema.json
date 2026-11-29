@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rq-modding.github.io/rq-modding-docs/schemas/room.schema.json",
+  "title": "RQ MOD room layout",
+  "description": "A room of a Rance Quest Magnum mod as a layout of cells, which RQ MOD builds in one of its skins, the game's own tilesets, as the game builds its stock rooms. rq.dungeon.room reads it: rq.dungeon.room({ id = \"mymod:crypt\", layout = \"rooms/crypt.json\" }).",
+  "type": "object",
+  "required": ["skin", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "skin": {
+      "enum": ["castle"],
+      "description": "The skin the room is built in: \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE). Its pictures are the game's own, read from the player's copy of the game."
+    },
+    "at": {
+      "$ref": "#/$defs/cell",
+      "description": "The cell of the first row's first character, [x, z]: x from 0 (west) to 49 (east), z from 0 (south) to 49 (north). Default: the rows in the middle of the grid."
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50,
+        "pattern": "^[!-~]+$"
+      },
+      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile, the Castle's stone), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
+    },
+    "tiles": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[!\"$-~]$" },
+      "additionalProperties": { "enum": ["stone", "slabs", "bricks", "inlay", "carpet"] },
+      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay and carpet. The carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+    },
+    "start": {
+      "$ref": "#/$defs/start",
+      "description": "The cell the party starts on when it enters the area other than through an exit, and the way it faces (\"S\" by default). rq.dungeon.room's start takes its place."
+    },
+    "exits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "N": { "$ref": "#/$defs/cell" },
+        "S": { "$ref": "#/$defs/cell" },
+        "E": { "$ref": "#/$defs/cell" },
+        "W": { "$ref": "#/$defs/cell" }
+      },
+      "description": "The cell of each exit's warp, a side each. The party coming in through an exit starts on the cell beside it toward the room (south of the N warp, north of the S, west of the E, east of the W), which must be floor too. rq.dungeon.room's exits take their place, side by side."
+    },
+    "spots": {
+      "type": "array",
+      "maxItems": 25,
+      "items": { "$ref": "#/$defs/cell" },
+      "description": "Up to 25 cells for an area's counted objects (its enemies, chests, traps and achievements) and its objects of spot \"any\"."
+    },
+    "wide": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/cell" },
+      "description": "Up to 5 cells in an open part of the room, for the objects of spot \"wide\" (a boss, a treasure)."
+    }
+  },
+  "$defs": {
+    "coordinate": { "type": "integer", "minimum": 0, "maximum": 49 },
+    "facing": { "enum": ["N", "E", "S", "W"] },
+    "cell": {
+      "description": "A cell of the grid: [x, z] or { \"x\": x, \"z\": z }.",
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/coordinate" }, { "$ref": "#/$defs/coordinate" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        {
+          "type": "object",
+          "required": ["x", "z"],
+          "additionalProperties": false,
+          "properties": { "x": { "$ref": "#/$defs/coordinate" }, "z": { "$ref": "#/$defs/coordinate" } }
+        }
+      ]
+    },
+    "start": {
+      "description": "A cell and the way the party faces: [x, z], [x, z, \"N\"] or { \"x\": x, \"z\": z, \"facing\": \"N\" }.",
+      "anyOf": [
+        {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/coordinate" }, { "$ref": "#/$defs/coordinate" }, { "$ref": "#/$defs/facing" }],
+          "minItems": 2,
+          "maxItems": 3
+        },
+        {
+          "type": "object",
+          "required": ["x", "z"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "$ref": "#/$defs/coordinate" },
+            "z": { "$ref": "#/$defs/coordinate" },
+            "facing": { "$ref": "#/$defs/facing" }
+          }
+        }
+      ]
+    }
+  }
+}

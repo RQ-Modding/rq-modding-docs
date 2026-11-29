@@ -22,7 +22,7 @@ On a map grid, `x` runs east and `z` north.
 | [`rq.dungeon.remove`](#rqdungeonremove) | Removes the object on a cell of the current map. |
 | [`rq.dungeon.looks`](#rqdungeonlooks) | Lists the looks a mod's object can have: the game's props, by name. |
 | [`rq.dungeon.look`](#rqdungeonlook) | Makes a look of the mod's own for its objects on a quest's map: a 3D model of the mod's file. |
-| [`rq.dungeon.room`](#rqdungeonroom) | Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, walked on as the game's rooms are. |
+| [`rq.dungeon.room`](#rqdungeonroom) | Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, or a layout of cells built in one of RQ MOD's skins, walked on as the game's rooms are. |
 | [`rq.dungeon.rooms`](#rqdungeonrooms) | Lists the rooms the mods made (`rq.dungeon.room`). |
 | [`rq.dungeon.go`](#rqdungeongo) | Moves the party to an area of the quest's map, as an exit does. |
 | [`rq.dungeon.figure`](#rqdungeonfigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the party. |
@@ -400,10 +400,10 @@ end)
 rq.dungeon.room(def) -> integer
 ```
 
-`since 2.74.0`
+`since 2.74.0` `changed 2.75.0`
 
-Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, walked on as the
-game's rooms are.
+Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, or a layout of
+cells built in one of RQ MOD's skins, walked on as the game's rooms are.
 
 The file is read and checked when this is called, as `rq.monster.model`'s `file` is: its problems
 are worded for its maker, the error names the first ones and `logs\rqmod.log` lists every one with
@@ -423,9 +423,16 @@ triangles of no area are left out. The call checks the walk mesh and the markers
 rules: each marker and each exit's arrival cell on the floor and reached from the start across the
 walk mesh's edges, one marker a cell.
 
+A `layout` is read and its room built when this is called, in a few milliseconds, its problems given
+as a file's are with their row, column and cell in the layout's terms, and its markers (its own or
+the call's) checked against its cells: each on a floor cell and reached from the start over floor
+cells side by side, and the cell an exit's arrival takes too. The room is built again from the kept
+result at each area load, its skin's picture read from the game's archive then, so it costs what a
+game room of its size costs.
+
 Call it at the mod's top level, before a quest whose map uses it is defined (`rq.quests.define`
 checks an area's `room`). The mod that made an id may call again, which changes the room (its file
-and its cells) from the next area loaded on it.
+or its layout, and its cells) from the next area loaded on it.
 
 A save keeps the number of the room each area of a quest was drawn on, as the game keeps its own.
 When no mod makes that room any more (its mod removed, or its id renamed), the area is loaded anew
@@ -450,13 +457,26 @@ square; no start; a marker (the start, an exit, a spot or a wide spot) off the f
 party cannot reach from the start; an exit whose arrival cell is not floor or not reached; and two
 markers on one cell. The log's notes: the walk mesh's triangles of no area, a room with no exit,
 floor the start does not reach, more than 50,000 triangles drawn (the game's largest room draws
-28,268), an empty named almost as a marker, a mesh named as one. A call that raises an error changes
-nothing.
+28,268), an empty named almost as a marker, a mesh named as one. It raises an error too for both
+`file` and `layout`, or neither, and a `layout` that is not a text, outside the mod's folder, missing
+or larger than 1 MB, or that RQ MOD cannot build (with the layout's problems): not JSON (with the line
+and column where it breaks), a key a layout does not have or one given twice, no skin or one RQ MOD
+does not have, a tile the skin does not have, no cells, rows of different lengths or more than 50, a
+character that is no cell, cells past the grid at `at`, no floor cell, a marker that is not a cell of
+the grid; and its markers against its cells: no start, a marker on a solid cell or that the start
+does not reach, an exit whose arrival cell is solid or not reached, two markers on one cell, more
+than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not reach. A call that
+raises an error changes nothing.
 
 ```lua
 -- A room made in Blender: its walk mesh named walk, its empties start.N, exit.N, exit.S, spot.001
 -- to spot.010 and wide.001.
 rq.dungeon.room({ id = "mymod:crypt", file = "rooms/crypt.glb" })
+-- A room from a layout of cells in the Castle's skin: rooms/gallery.json holds
+-- { "skin": "castle", "cells": ["###..###", "#......#", "#.cccc.#", "#......#", "###..###"],
+--   "at": [21, 27], "tiles": { "c": "carpet" }, "start": [24, 25, "S"],
+--   "exits": { "N": [24, 27], "S": [24, 23] }, "spots": [[22, 26], [27, 24]], "wide": [[26, 25]] }
+rq.dungeon.room({ id = "mymod:gallery", layout = "rooms/gallery.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
 rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
   start = { x = 26, z = 25, facing = "S" },
@@ -475,11 +495,13 @@ rq.quests.define({
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `def` | [`rq.RoomDef`](../types/rq.RoomDef.md) | The room's id, its file and its cells. |
+| `def` | [`rq.RoomDef`](../types/rq.RoomDef.md) | The room's id, its file or its layout, and its cells. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `number` | `integer` | The room's number in the game's map table, 30500 to 49999. |
+
+> Changed in 2.75.0: `layout`: a room built from a layout of cells in one of RQ MOD's skins.
 
 See also: [`rq.dungeon.rooms`](rq.dungeon.md#rqdungeonrooms), [`rq.quests.define`](rq.quests.md#rqquestsdefine)
 
@@ -489,13 +511,15 @@ See also: [`rq.dungeon.rooms`](rq.dungeon.md#rqdungeonrooms), [`rq.quests.define
 rq.dungeon.rooms() -> rq.RoomInfo[]
 ```
 
-`since 2.74.0`
+`since 2.74.0` `changed 2.75.0`
 
 Lists the rooms the mods made (`rq.dungeon.room`).
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `rooms` | [`rq.RoomInfo`](../types/rq.RoomInfo.md) `[]` | Copies, sorted by id. |
+
+> Changed in 2.75.0: A room built from a layout has `layout` and `skin`, and no `file`.
 
 ### rq.dungeon.go
 

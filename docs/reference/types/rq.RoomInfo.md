@@ -9,7 +9,9 @@ A room a mod made, in `rq.dungeon.rooms()`.
 | `id` | `string` | The room's id. |
 | `mod` | `string` | The id of the mod that made it. |
 | `no` | `integer` | Its number in the game's map table. |
-| `file` | `string` | The file, as the mod gave it. |
+| `file` *(optional)* | `string` | The file, as the mod gave it; nil for a room built from a layout. |
+| `layout` *(optional)* | `string` | The layout, as the mod gave it; nil for a room of a file. Since 2.75.0. |
+| `skin` *(optional)* | `string` | The layout's skin, such as "castle"; nil for a room of a file. Since 2.75.0. |
 | `start` | [`rq.RoomStart`](rq.RoomStart.md) | The start, with its `facing`. |
 | `exits` | `table<"N"\|"S"\|"E"\|"W",` [`rq.RoomCell`](rq.RoomCell.md) `>` | The exits' cells, by side. |
 | `spots` | [`rq.RoomCell`](rq.RoomCell.md) `[]` | The spots. |
