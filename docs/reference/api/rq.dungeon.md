@@ -464,13 +464,19 @@ or larger than 1 MB, or that RQ MOD cannot build (with the layout's problems): n
 and column where it breaks), a key a layout does not have or one given twice, no skin or one RQ MOD
 does not have, a tile the skin does not have, no cells, rows of different lengths or more than 50, a
 character that is no cell, cells past the grid at `at`, no floor cell, a marker that is not a cell of
-the grid; a prop with no `kind`, `at` or `face` or with a key a prop does not have, a kind the skin
-does not have, a `shift` outside -2 to 2 or on a tile prop, more than 256 props, a prop on a solid
-cell, against a side of its cell with no wall, over open floor beside its wall, or on a face another
-prop's tile takes; and its markers against its cells: no start, a marker on a solid cell or that the
-start does not reach, an exit whose arrival cell is solid or not reached, two markers on one cell,
-more than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not reach, mesh
-props left out when the player's copy of the game lacks their stock room's model or mesh. A call
+the grid; `levels` that are not rows as the cells are, a row of another length, a level that is not
+`#` on a solid cell, a floor cell's level that is no height from 0 to 9 and no arrow, a ramp that
+does not run from a flat floor to a higher one ahead of it or rises more than 2 m a cell, stairs on
+no ramp, on part of one or on one that is not two cells by two; a prop with no `kind`, `at` or
+`face` or with a key a prop does not have, a kind the skin does not have, a `shift` outside -2 to 2
+or on a tile prop, more than 256 props, a prop on a solid cell, a ramp or stairs, against a side of
+its cell with no wall, over open floor beside its wall, over a side whose floor is not as high as its
+cell's, or on a face another prop's tile takes; and its markers against its cells: no start, a
+marker on a solid cell, a ramp or stairs or that the start does not reach (a ledge between floors of
+two heights stops the party), an exit whose arrival cell is solid, a ramp or not reached, two markers
+on one cell, more than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not
+reach, mesh props left out when the player's copy of the game lacks their stock room's model or mesh,
+and stairs left out (their walk mesh kept) when it lacks the stairs' room. A call
 that raises an error changes nothing.
 
 ```lua
@@ -483,6 +489,12 @@ rq.dungeon.room({ id = "mymod:crypt", file = "rooms/crypt.glb" })
 --   "props": [{ "kind": "torch", "at": [22, 25], "face": "W" }, { "kind": "torch", "at": [27, 25], "face": "E" }],
 --   "exits": { "N": [24, 27], "S": [24, 23] }, "spots": [[22, 26], [27, 24]], "wide": [[26, 25]] }
 rq.dungeon.room({ id = "mymod:gallery", layout = "rooms/gallery.json" })
+-- Two floors, the upper one 4 m up the Castle's stairs: rooms/landing.json holds
+-- { "skin": "castle", "at": [22, 30], "tiles": { "s": "stairs" },
+--   "cells":  ["######", "#....#", "#....#", "#.ss.#", "#.ss.#", "#....#", "##..##"],
+--   "levels": ["######", "#4444#", "#4444#", "#0^^0#", "#0^^0#", "#0000#", "##00##"],
+--   "start": [25, 25, "N"], "exits": { "S": [24, 24] }, "spots": [[23, 29]] }
+rq.dungeon.room({ id = "mymod:landing", layout = "rooms/landing.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
 rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
   start = { x = 26, z = 25, facing = "S" },
@@ -540,8 +552,9 @@ tilesets, whose stock rooms are their cells with walls, each measured on the gam
 its floor tiles and props by name.
 
 - `"castle"`, the Castle (`rq.ids.map_kind.CASTLE`): the floor tiles `stone` (the default),
-  `slabs`, `bricks`, `inlay` and `carpet`; the props `torch` (with its flame and glow, lighting the
-  floor round it), `window` and `door` (8.1 m wide, for the end of a corridor two cells wide).
+  `slabs`, `bricks`, `inlay`, `carpet` and `stairs` (the stairs of the Castle's rooms of several
+  storeys, on a ramp of two cells by two); the props `torch` (with its flame and glow, lighting the floor round it),
+  `window` and `door` (8.1 m wide, for the end of a corridor two cells wide).
 - `"malgrid"`, `"malgrid-x"` and `"malgrid-x-deep"`, Malgrid's three tilesets (`MALGRID`,
   `MALGRID_X`, `MALGRID_X_DEEP`), one look in three colours: `plates` (the default, a chessboard),
   `plate`, `dark-plate` and `flagstone`; `pillar` and `door` (8 m wide).

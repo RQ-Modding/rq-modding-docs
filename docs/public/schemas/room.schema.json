@@ -32,10 +32,22 @@
       "type": "object",
       "propertyNames": { "pattern": "^[!\"$-~]$" },
       "additionalProperties": {
-        "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
+        "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "stairs", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
                  "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped"]
       },
-      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay and carpet; Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped. The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped. The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50,
+        "pattern": "^[#0-9^>v<]+$"
+      },
+      "description": "The floor's heights, rows as the cells are, one character a cell: '#' on each solid cell, and on each floor cell its height in metres, 0 to 9, or a ramp's arrow, the way it rises ('^' north, '>' east, 'v' south, '<' west). The cells of one arrow in a line are one ramp, from a flat floor behind it to a higher flat floor ahead of it, 2 m a cell at most. Floor cells of two heights side by side with no ramp between them are a ledge, which the party does not cross. The Castle's stairs tile lies on a ramp of two cells by two that rises 4 m or less. The props and the markers stand on flat floor. Default: every floor cell at 0 m."
     },
     "props": {
       "type": "array",
@@ -76,7 +88,7 @@
       "if": { "required": ["skin"], "properties": { "skin": { "const": "castle" } } },
       "then": {
         "properties": {
-          "tiles": { "additionalProperties": { "enum": ["stone", "slabs", "bricks", "inlay", "carpet"] } },
+          "tiles": { "additionalProperties": { "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "stairs"] } },
           "props": { "items": { "properties": { "kind": { "enum": ["torch", "window", "door"] } } } }
         }
       }
