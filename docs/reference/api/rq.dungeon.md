@@ -507,6 +507,9 @@ rq.dungeon.room({ id = "mymod:grotto", layout = "rooms/grotto.json" })
 -- The same cells under the Water Cave's water among its weeds: rooms/pool.json holds the same keys
 -- with "skin": "water-cave" and a weed of its own, { "kind": "waterweed", "at": [26, 26] }.
 rq.dungeon.room({ id = "mymod:pool", layout = "rooms/pool.json" })
+-- The same cells as a glade in the Forest, a tree of its own on the top west of it: rooms/glade.json
+-- holds the same keys with "skin": "forest" and { "kind": "tree", "at": [20, 26] } in its props.
+rq.dungeon.room({ id = "mymod:glade", layout = "rooms/glade.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
 rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
   start = { x = 26, z = 25, facing = "S" },
@@ -583,6 +586,17 @@ its floor tiles and props by name.
 - `"snow"`, the Snow (`SNOW`), natural, with the game's sky round it (`sky`): `snow` (the default,
   snow with patches of drifts), `smooth-snow` and `drift`; the standing props `rock` and `tree`,
   which it scatters, its trees in the rock behind the walls.
+- `"forest"`, the Forest (`FOREST`), natural, its walls 2 m high, with the game's sky round it:
+  `grass` (the default, grass with clearings of earth two cells by two), `lawn` (grass alone),
+  `clearing` (a patch of earth with a border of grass round the cells of its character),
+  `grassy-earth` and `earth`; the standing props `rock`, `grass` and `flower` on the floor and
+  `stump`, and `tree` on the top (`top`), all of which it scatters, its trees thickest a cell or
+  two from the floor.
+- `"field"`, the Field (`FIELD`), as the Forest with `gravel`: the props `rock`, `grass`,
+  `flower` and `stump`, and on the top `tree`, `tree-2`, `fence` (along the walls' tops), `cow`,
+  which it scatters, and `house` and `silo`, which a layout places.
+- `"burning-forest"`, the Burning Forest (`BURNING_FOREST`), as the Forest under the game's fire:
+  its props and `burnt-tree` on the top, which it scatters.
 
 A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
 its face, so a torch stands out from its wall as the game's do; the game's own copies stand where

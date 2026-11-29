@@ -11,7 +11,8 @@ A prop of a skin, in `rq.SkinInfo`'s `props`.
 | `width` | `number` | Its width along the wall, in metres: a mesh's own (the Castle's door 8.1, for a corridor two cells wide), 4 a face for a tile; a standing one's across, at its largest (the rock 2.1, the Snow's tree 7.8). |
 | `faces` | `integer` | The faces a tile prop covers: 1, or 2 (its cell's and the next one, east on a north or south face, north on an east or west face). 1 for a mesh, 0 for a standing one. |
 | `light` | `boolean` | Whether it lights the floor round it, in the room's light map (the Castle's torch). |
-| `scattered` | `boolean` | Whether the skin scatters it over a layout's floor, unless the layout's `scatter` is false (the natural skins' rocks, weeds, grass and trees; the Snow's trees in the rock behind its walls). |
+| `scattered` | `boolean` | Whether the skin scatters it over a layout's floor or top, unless the layout's `scatter` is false (the natural skins' rocks, weeds, grass and trees; the Snow's trees in the rock behind its walls; the forests' trees on the top). |
+| `top` | `boolean` | Whether a standing prop stands on the top: a layout places it in a solid cell of the room's square, where it stands on the top (the forests' trees, the Field's fences, cows, house and silo); false for one on the floor and for a mesh or a tile. |
 
 ## Used by
 
