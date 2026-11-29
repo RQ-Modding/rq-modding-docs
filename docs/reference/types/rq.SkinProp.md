@@ -1,0 +1,17 @@
+# rq.SkinProp
+
+A prop of a skin, in `rq.SkinInfo`'s `props`.
+
+## Fields
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Its name, a layout prop's `kind`, such as "torch". |
+| `type` | `"mesh"\|"tile"` | `"mesh"`: one of the game's meshes (a torch with its flame and glow, a door), copied from the skin's stock room and standing against its wall, which the prop's `shift` moves it along; `"tile"`: a tile of the skin's wall picture in the place of the plain wall's (the Building's doors, shutters and graffiti), on its cell's face, or on it and the next one. |
+| `width` | `number` | Its width along the wall, in metres: a mesh's own (the Castle's door 8.1, for a corridor two cells wide), 4 a face for a tile. |
+| `faces` | `integer` | The faces a tile prop covers: 1, or 2 (its cell's and the next one, east on a north or south face, north on an east or west face). 1 for a mesh. |
+| `light` | `boolean` | Whether it lights the floor round it, in the room's light map (the Castle's torch). |
+
+## Used by
+
+[`rq.SkinInfo`](rq.SkinInfo.md)

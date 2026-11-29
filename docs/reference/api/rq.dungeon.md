@@ -24,6 +24,7 @@ On a map grid, `x` runs east and `z` north.
 | [`rq.dungeon.look`](#rqdungeonlook) | Makes a look of the mod's own for its objects on a quest's map: a 3D model of the mod's file. |
 | [`rq.dungeon.room`](#rqdungeonroom) | Makes a room of the mod's own for its quests' maps: a 3D model of the mod's file, or a layout of cells built in one of RQ MOD's skins, walked on as the game's rooms are. |
 | [`rq.dungeon.rooms`](#rqdungeonrooms) | Lists the rooms the mods made (`rq.dungeon.room`). |
+| [`rq.dungeon.skins`](#rqdungeonskins) | Lists the skins a layout of cells is built in (`rq.RoomDef`'s `layout`): the game's built tilesets, whose stock rooms are their cells with walls, each measured on the game's own rooms, with its floor tiles and props by name. |
 | [`rq.dungeon.go`](#rqdungeongo) | Moves the party to an area of the quest's map, as an exit does. |
 | [`rq.dungeon.figure`](#rqdungeonfigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the party. |
 | [`rq.dungeon.traps`](#rqdungeontraps) | Returns the trap kinds' weights in the current area. |
@@ -423,12 +424,12 @@ triangles of no area are left out. The call checks the walk mesh and the markers
 rules: each marker and each exit's arrival cell on the floor and reached from the start across the
 walk mesh's edges, one marker a cell.
 
-A `layout` is read and its room built when this is called, in a few milliseconds, its problems given
-as a file's are with their row, column and cell in the layout's terms, and its markers (its own or
-the call's) checked against its cells: each on a floor cell and reached from the start over floor
-cells side by side, and the cell an exit's arrival takes too. The room is built again from the kept
-result at each area load, its skin's picture read from the game's archive then, so it costs what a
-game room of its size costs.
+A `layout` is read and its room built when this is called, in a few milliseconds (its props'
+meshes copied from the game's archive then), its problems given as a file's are with their row,
+column and cell in the layout's terms, and its markers (its own or the call's) checked against its
+cells: each on a floor cell and reached from the start over floor cells side by side, and the cell
+an exit's arrival takes too. The room is built again from the kept result at each area load, its
+skin's pictures read from the game's archive then, so it costs what a game room of its size costs.
 
 Call it at the mod's top level, before a quest whose map uses it is defined (`rq.quests.define`
 checks an area's `room`). The mod that made an id may call again, which changes the room (its file
@@ -463,18 +464,23 @@ or larger than 1 MB, or that RQ MOD cannot build (with the layout's problems): n
 and column where it breaks), a key a layout does not have or one given twice, no skin or one RQ MOD
 does not have, a tile the skin does not have, no cells, rows of different lengths or more than 50, a
 character that is no cell, cells past the grid at `at`, no floor cell, a marker that is not a cell of
-the grid; and its markers against its cells: no start, a marker on a solid cell or that the start
-does not reach, an exit whose arrival cell is solid or not reached, two markers on one cell, more
-than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not reach. A call that
-raises an error changes nothing.
+the grid; a prop with no `kind`, `at` or `face` or with a key a prop does not have, a kind the skin
+does not have, a `shift` outside -2 to 2 or on a tile prop, more than 256 props, a prop on a solid
+cell, against a side of its cell with no wall, over open floor beside its wall, or on a face another
+prop's tile takes; and its markers against its cells: no start, a marker on a solid cell or that the
+start does not reach, an exit whose arrival cell is solid or not reached, two markers on one cell,
+more than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not reach, mesh
+props left out when the player's copy of the game lacks their stock room's model or mesh. A call
+that raises an error changes nothing.
 
 ```lua
 -- A room made in Blender: its walk mesh named walk, its empties start.N, exit.N, exit.S, spot.001
 -- to spot.010 and wide.001.
 rq.dungeon.room({ id = "mymod:crypt", file = "rooms/crypt.glb" })
--- A room from a layout of cells in the Castle's skin: rooms/gallery.json holds
--- { "skin": "castle", "cells": ["###..###", "#......#", "#.cccc.#", "#......#", "###..###"],
+-- A room from a layout of cells in the Castle's skin, a torch on each side wall: rooms/gallery.json
+-- holds { "skin": "castle", "cells": ["###..###", "#......#", "#.cccc.#", "#......#", "###..###"],
 --   "at": [21, 27], "tiles": { "c": "carpet" }, "start": [24, 25, "S"],
+--   "props": [{ "kind": "torch", "at": [22, 25], "face": "W" }, { "kind": "torch", "at": [27, 25], "face": "E" }],
 --   "exits": { "N": [24, 27], "S": [24, 23] }, "spots": [[22, 26], [27, 24]], "wide": [[26, 25]] }
 rq.dungeon.room({ id = "mymod:gallery", layout = "rooms/gallery.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
@@ -520,6 +526,47 @@ Lists the rooms the mods made (`rq.dungeon.room`).
 | `rooms` | [`rq.RoomInfo`](../types/rq.RoomInfo.md) `[]` | Copies, sorted by id. |
 
 > Changed in 2.75.0: A room built from a layout has `layout` and `skin`, and no `file`.
+
+### rq.dungeon.skins
+
+```lua
+rq.dungeon.skins() -> rq.SkinInfo[]
+```
+
+`since 2.75.0`
+
+Lists the skins a layout of cells is built in (`rq.RoomDef`'s `layout`): the game's built
+tilesets, whose stock rooms are their cells with walls, each measured on the game's own rooms, with
+its floor tiles and props by name.
+
+- `"castle"`, the Castle (`rq.ids.map_kind.CASTLE`): the floor tiles `stone` (the default),
+  `slabs`, `bricks`, `inlay` and `carpet`; the props `torch` (with its flame and glow, lighting the
+  floor round it), `window` and `door` (8.1 m wide, for the end of a corridor two cells wide).
+- `"malgrid"`, `"malgrid-x"` and `"malgrid-x-deep"`, Malgrid's three tilesets (`MALGRID`,
+  `MALGRID_X`, `MALGRID_X_DEEP`), one look in three colours: `plates` (the default, a chessboard),
+  `plate`, `dark-plate` and `flagstone`; `pillar` and `door` (8 m wide).
+- `"building"`, the Building (`BUILDING`): `tiles` (the default, nine tiles mixed), `star`,
+  `tiles-1` to `tiles-7`, `cracked` and `chipped`; the meshes `plant` (a potted plant) and `poster`,
+  and its wall's tiles `door`, `double-door` (two faces), `shutter`, `half-shutter` and
+  `graffiti-1` to `graffiti-3`.
+
+A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
+its face, so a torch stands out from its wall as the game's do; the game's own copies stand where
+they were put by hand, up to about 12 cm from that place.
+
+```lua
+for _, s in ipairs(rq.dungeon.skins()) do
+  local props = {}
+  for _, p in ipairs(s.props) do props[#props + 1] = p.name end
+  rq.log(s.name, "tileset", s.tileset, s.installed and "installed" or "missing", table.concat(props, ", "))
+end
+```
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `skins` | [`rq.SkinInfo`](../types/rq.SkinInfo.md) `[]` | In RQ MOD's order, the Castle first; a new table each call. |
+
+See also: [`rq.dungeon.room`](rq.dungeon.md#rqdungeonroom)
 
 ### rq.dungeon.go
 

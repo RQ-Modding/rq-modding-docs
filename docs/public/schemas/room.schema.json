@@ -9,8 +9,8 @@
   "properties": {
     "$schema": { "type": "string" },
     "skin": {
-      "enum": ["castle"],
-      "description": "The skin the room is built in: \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE). Its pictures are the game's own, read from the player's copy of the game."
+      "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building"],
+      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's. Its pictures and props are the game's own, read from the player's copy of the game."
     },
     "at": {
       "$ref": "#/$defs/cell",
@@ -26,13 +26,22 @@
         "maxLength": 50,
         "pattern": "^[!-~]+$"
       },
-      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile, the Castle's stone), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
+      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile: the Castle's stone, Malgrid's plates, the Building's tiles), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
     },
     "tiles": {
       "type": "object",
       "propertyNames": { "pattern": "^[!\"$-~]$" },
-      "additionalProperties": { "enum": ["stone", "slabs", "bricks", "inlay", "carpet"] },
-      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay and carpet. The carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+      "additionalProperties": {
+        "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
+                 "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped"]
+      },
+      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay and carpet; Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped. The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+    },
+    "props": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/prop" },
+      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture)."
     },
     "start": {
       "$ref": "#/$defs/start",
@@ -62,6 +71,54 @@
       "description": "Up to 5 cells in an open part of the room, for the objects of spot \"wide\" (a boss, a treasure)."
     }
   },
+  "allOf": [
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "const": "castle" } } },
+      "then": {
+        "properties": {
+          "tiles": { "additionalProperties": { "enum": ["stone", "slabs", "bricks", "inlay", "carpet"] } },
+          "props": { "items": { "properties": { "kind": { "enum": ["torch", "window", "door"] } } } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "enum": ["malgrid", "malgrid-x", "malgrid-x-deep"] } } },
+      "then": {
+        "properties": {
+          "tiles": { "additionalProperties": { "enum": ["plates", "plate", "dark-plate", "flagstone"] } },
+          "props": { "items": { "properties": { "kind": { "enum": ["pillar", "door"] } } } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "const": "building" } } },
+      "then": {
+        "properties": {
+          "tiles": {
+            "additionalProperties": {
+              "enum": ["tiles", "star", "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped"]
+            }
+          },
+          "props": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "enum": ["plant", "poster", "door", "double-door", "shutter", "half-shutter", "graffiti-1", "graffiti-2", "graffiti-3"]
+                }
+              },
+              "if": {
+                "required": ["kind"],
+                "properties": {
+                  "kind": { "enum": ["door", "double-door", "shutter", "half-shutter", "graffiti-1", "graffiti-2", "graffiti-3"] }
+                }
+              },
+              "then": { "not": { "required": ["shift"] } }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "coordinate": { "type": "integer", "minimum": 0, "maximum": 49 },
     "facing": { "enum": ["N", "E", "S", "W"] },
@@ -102,6 +159,26 @@
           }
         }
       ]
+    },
+    "prop": {
+      "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }.",
+      "type": "object",
+      "required": ["kind", "at", "face"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "description": "One of the skin's props, by its name in rq.dungeon.skins()." },
+        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in." },
+        "face": {
+          "$ref": "#/$defs/facing",
+          "description": "The side of its cell whose wall it stands against: \"N\", \"E\", \"S\" or \"W\". A prop wider than its face (a door, 8 m) goes on over the faces beside it, each a wall or a solid cell; a tile prop of two faces (double-door) takes its cell's face and the next one, east on a north or south face, north on an east or west face."
+        },
+        "shift": {
+          "type": "number",
+          "minimum": -2,
+          "maximum": 2,
+          "description": "For a mesh prop, its place along the wall in metres from the middle of its cell's face: east on a north or south face, north on an east or west face. Default 0. A tile prop takes the whole face and has none."
+        }
+      }
     }
   }
 }

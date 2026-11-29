@@ -247,6 +247,9 @@ Loader version 2.75.0.
 | [`rq.SkillSpec`](types/rq.SkillSpec.md) | A new skill for `rq.skill.define`. |
 | [`rq.SkillStep`](types/rq.SkillStep.md) | A step for `rq.chara.learnable`'s `after`: a skill set to a level. |
 | [`rq.SkillUseCtx`](types/rq.SkillUseCtx.md) | What a skill's `on_use` gets (`rq.skill.define`): the skill's user and one target, and what the skill does to them. |
+| [`rq.SkinFloor`](types/rq.SkinFloor.md) | A floor tile of a skin, in `rq.SkinInfo`'s `floors`. |
+| [`rq.SkinInfo`](types/rq.SkinInfo.md) | A skin RQ MOD builds a layout of cells in (`rq.RoomDef`'s `layout`), in `rq.dungeon.skins()`. |
+| [`rq.SkinProp`](types/rq.SkinProp.md) | A prop of a skin, in `rq.SkinInfo`'s `props`. |
 | [`rq.SoundOpts`](types/rq.SoundOpts.md) | How `rq.sound.play` and `play_flash` play a sound. |
 | [`rq.SpawnHandle`](types/rq.SpawnHandle.md) | What `rq.spawn` returns, to follow or stop the job. |
 | [`rq.Sprite`](types/rq.Sprite.md) | A mod sprite among the game's own, made by `rq.sprite.new`. |
