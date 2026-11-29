@@ -9,8 +9,8 @@
   "properties": {
     "$schema": { "type": "string" },
     "skin": {
-      "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building"],
-      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's. Its pictures and props are the game's own, read from the player's copy of the game."
+      "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave"],
+      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's; \"cave\", the Cave's, a natural skin: its walls rough, its floor all at 0 m, its rocks scattered over the floor. Its pictures and props are the game's own, read from the player's copy of the game."
     },
     "at": {
       "$ref": "#/$defs/cell",
@@ -26,16 +26,17 @@
         "maxLength": 50,
         "pattern": "^[!-~]+$"
       },
-      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile: the Castle's stone, Malgrid's plates, the Building's tiles), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
+      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile: the Castle's stone, Malgrid's plates, the Building's tiles, the Cave's ground), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
     },
     "tiles": {
       "type": "object",
       "propertyNames": { "pattern": "^[!\"$-~]$" },
       "additionalProperties": {
         "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "stairs", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
-                 "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped"]
+                 "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped", "ground", "grey",
+                 "grey-1", "grey-2", "earth", "stones"]
       },
-      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped. The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped; the Cave's: ground (grey squares with patches of earth two cells by two), grey (the grey squares alone), grey-1, grey-2, earth and stones (pictures two cells by two). The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
     },
     "levels": {
       "type": "array",
@@ -47,13 +48,17 @@
         "maxLength": 50,
         "pattern": "^[#0-9^>v<]+$"
       },
-      "description": "The floor's heights, rows as the cells are, one character a cell: '#' on each solid cell, and on each floor cell its height in metres, 0 to 9, or a ramp's arrow, the way it rises ('^' north, '>' east, 'v' south, '<' west). The cells of one arrow in a line are one ramp, from a flat floor behind it to a higher flat floor ahead of it, 2 m a cell at most. Floor cells of two heights side by side with no ramp between them are a ledge, which the party does not cross. The Castle's stairs tile lies on a ramp of two cells by two that rises 4 m or less. The props and the markers stand on flat floor. Default: every floor cell at 0 m."
+      "description": "The floor's heights, rows as the cells are, one character a cell: '#' on each solid cell, and on each floor cell its height in metres, 0 to 9, or a ramp's arrow, the way it rises ('^' north, '>' east, 'v' south, '<' west). The cells of one arrow in a line are one ramp, from a flat floor behind it to a higher flat floor ahead of it, 2 m a cell at most. Floor cells of two heights side by side with no ramp between them are a ledge, which the party does not cross. The Castle's stairs tile lies on a ramp of two cells by two that rises 4 m or less. The props and the markers stand on flat floor. A natural skin's floor (the Cave's) is all at 0 m. Default: every floor cell at 0 m."
     },
     "props": {
       "type": "array",
       "maxItems": 256,
       "items": { "$ref": "#/$defs/prop" },
-      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture)."
+      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture); or standing in its cell's middle, with no face or shift: the Cave's rock."
+    },
+    "scatter": {
+      "type": "boolean",
+      "description": "Whether the skin's props it scatters over the floor are there (the Cave's rocks, about one floor cell in five or six, none on a marker's cell, beside an exit or in a prop's cell). Default true."
     },
     "start": {
       "$ref": "#/$defs/start",
@@ -129,6 +134,16 @@
           }
         }
       }
+    },
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "const": "cave" } } },
+      "then": {
+        "properties": {
+          "tiles": { "additionalProperties": { "enum": ["ground", "grey", "grey-1", "grey-2", "earth", "stones"] } },
+          "levels": { "items": { "pattern": "^[#0]+$" } },
+          "props": { "items": { "properties": { "kind": { "enum": ["rock"] } } } }
+        }
+      }
     }
   ],
   "$defs": {
@@ -173,13 +188,16 @@
       ]
     },
     "prop": {
-      "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }.",
+      "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }, or a standing one: { \"kind\": \"rock\", \"at\": [x, z] }.",
       "type": "object",
-      "required": ["kind", "at", "face"],
+      "required": ["kind", "at"],
+      "if": { "required": ["kind"], "properties": { "kind": { "const": "rock" } } },
+      "then": { "not": { "anyOf": [{ "required": ["face"] }, { "required": ["shift"] }] } },
+      "else": { "required": ["face"] },
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "description": "One of the skin's props, by its name in rq.dungeon.skins()." },
-        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in." },
+        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in; a standing prop (the Cave's rock) in its middle, turned by its place." },
         "face": {
           "$ref": "#/$defs/facing",
           "description": "The side of its cell whose wall it stands against: \"N\", \"E\", \"S\" or \"W\". A prop wider than its face (a door, 8 m) goes on over the faces beside it, each a wall or a solid cell; a tile prop of two faces (double-door) takes its cell's face and the next one, east on a north or south face, north on an east or west face."

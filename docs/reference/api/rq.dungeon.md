@@ -467,8 +467,10 @@ character that is no cell, cells past the grid at `at`, no floor cell, a marker 
 the grid; `levels` that are not rows as the cells are, a row of another length, a level that is not
 `#` on a solid cell, a floor cell's level that is no height from 0 to 9 and no arrow, a ramp that
 does not run from a flat floor to a higher one ahead of it or rises more than 2 m a cell, stairs on
-no ramp, on part of one or on one that is not two cells by two; a prop with no `kind`, `at` or
-`face` or with a key a prop does not have, a kind the skin does not have, a `shift` outside -2 to 2
+no ramp, on part of one or on one that is not two cells by two, a level other than 0 in a natural
+skin (the Cave's); a `scatter` that is not true or false; a prop with no `kind` or `at`, a wall's
+prop with no `face`, a standing one with a `face` or a `shift`, a prop with a key a prop does not
+have, a kind the skin does not have, a `shift` outside -2 to 2
 or on a tile prop, more than 256 props, a prop on a solid cell, a ramp or stairs, against a side of
 its cell with no wall, over open floor beside its wall, over a side whose floor is not as high as its
 cell's, or on a face another prop's tile takes; and its markers against its cells: no start, a
@@ -476,7 +478,8 @@ marker on a solid cell, a ramp or stairs or that the start does not reach (a led
 two heights stops the party), an exit whose arrival cell is solid, a ramp or not reached, two markers
 on one cell, more than 25 spots or 5 wide spots. A layout's notes: no exit, floor the start does not
 reach, mesh props left out when the player's copy of the game lacks their stock room's model or mesh,
-and stairs left out (their walk mesh kept) when it lacks the stairs' room. A call
+stairs left out (their walk mesh kept) when it lacks the stairs' room, and a `scatter` of true in a
+skin that scatters nothing. A call
 that raises an error changes nothing.
 
 ```lua
@@ -495,6 +498,12 @@ rq.dungeon.room({ id = "mymod:gallery", layout = "rooms/gallery.json" })
 --   "levels": ["######", "#4444#", "#4444#", "#0^^0#", "#0^^0#", "#0000#", "##00##"],
 --   "start": [25, 25, "N"], "exits": { "S": [24, 24] }, "spots": [[23, 29]] }
 rq.dungeon.room({ id = "mymod:landing", layout = "rooms/landing.json" })
+-- A cave of the same kind of cells, its walls rough, its rocks scattered, and one rock of its own:
+-- rooms/grotto.json holds { "skin": "cave", "at": [22, 28],
+--   "cells": ["###..###", "#......#", "#......#", "##....##", "###..###"],
+--   "props": [{ "kind": "rock", "at": [26, 26] }], "start": [24, 26, "S"],
+--   "exits": { "N": [25, 28], "S": [25, 24] } }
+rq.dungeon.room({ id = "mymod:grotto", layout = "rooms/grotto.json" })
 -- The game's room mapA_news01, exported by Rance Browser into the mod's folder, with its cells.
 rq.dungeon.room({ id = "mymod:hall", file = "rooms/hall.glb",
   start = { x = 26, z = 25, facing = "S" },
@@ -562,6 +571,9 @@ its floor tiles and props by name.
   `tiles-1` to `tiles-7`, `cracked` and `chipped`; the meshes `plant` (a potted plant) and `poster`,
   and its wall's tiles `door`, `double-door` (two faces), `shutter`, `half-shutter` and
   `graffiti-1` to `graffiti-3`.
+- `"cave"`, the Cave (`CAVE`), a natural skin with rough walls (`rough`): `ground` (the default,
+  grey squares with patches of earth), `grey` (the grey squares alone), `grey-1`, `grey-2`, `earth`
+  and `stones`; the standing prop `rock`, which it scatters over the floor.
 
 A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
 its face, so a torch stands out from its wall as the game's do; the game's own copies stand where

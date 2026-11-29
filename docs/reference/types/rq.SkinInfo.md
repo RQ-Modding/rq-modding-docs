@@ -12,6 +12,7 @@ A skin RQ MOD builds a layout of cells in (`rq.RoomDef`'s `layout`), in `rq.dung
 | `picture` | `string` | Its tiles' picture in that folder, such as "mapE_base.png": the texture `rq.image.texture` recolours for every room of the skin. |
 | `model` | `string` | That stock room's model in the folder (its `.POL`), whose meshes its mesh props copy. |
 | `installed` | `boolean` | Whether the player's copy of the game has the picture and, for a skin with mesh props, the model. A layout in a skin not installed is built all the same, its props left out (a note in the log) and its picture missing. |
+| `rough` | `boolean` | Whether it is a natural skin: its walls rough, its floor all at 0 m (the Cave's). |
 | `floors` | [`rq.SkinFloor`](rq.SkinFloor.md) `[]` | Its floor tiles, the first the layout's `.`. |
 | `props` | [`rq.SkinProp`](rq.SkinProp.md) `[]` | Its props. |
 
