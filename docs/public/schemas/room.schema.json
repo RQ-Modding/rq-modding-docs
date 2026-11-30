@@ -9,9 +9,14 @@
   "properties": {
     "$schema": { "type": "string" },
     "skin": {
-      "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave", "water-cave", "snow", "forest", "field",
-               "burning-forest", "waterside", "mountain"],
-      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's; \"cave\", the Cave's, a natural skin: its walls rough, its floor all at 0 m, its rocks scattered over the floor; \"water-cave\", the Water Cave's, natural, its rocks, water weeds and grass scattered, under the game's water; \"snow\", the Snow's, natural, its rocks scattered and its trees in the rock behind its walls, with the game's sky round it; \"forest\", \"field\" and \"burning-forest\", the Forest's, the Field's and the Burning Forest's, natural, their walls 2 m high, their trees on the top, rocks, grass and flowers on the floor, the game's sky round them (the Field's fences and cows on the top, the Burning Forest's burnt trees and the game's fire over it); \"waterside\", the Waterside's, natural, a stream's bed under the game's water between banks 3 m high, the bed going on past each exit to the room's edge (not walked), rocks, grass, lotus leaves and fireflies on the floor, piles in the banks, grass, daffodils and trees on the top, the game's sky under it; \"mountain\", the Mountain's, natural, a plateau in the sky: the solid cells whose region reaches the room's square's edge drop away in cliffs with a mist under them, those the floor closes in rise as rock, rocks, grass and stumps on the floor, fences and trees on the cliffs' rims. Its pictures and props are the game's own, read from the player's copy of the game."
+      "anyOf": [
+        {
+          "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave", "water-cave", "snow", "forest",
+                   "field", "burning-forest", "waterside", "mountain"]
+        },
+        { "type": "string", "pattern": "^[^/\\\\:]([^:]*[^/\\\\])?\\.json$" }
+      ],
+      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's; \"cave\", the Cave's, a natural skin: its walls rough, its floor all at 0 m, its rocks scattered over the floor; \"water-cave\", the Water Cave's, natural, its rocks, water weeds and grass scattered, under the game's water; \"snow\", the Snow's, natural, its rocks scattered and its trees in the rock behind its walls, with the game's sky round it; \"forest\", \"field\" and \"burning-forest\", the Forest's, the Field's and the Burning Forest's, natural, their walls 2 m high, their trees on the top, rocks, grass and flowers on the floor, the game's sky round them (the Field's fences and cows on the top, the Burning Forest's burnt trees and the game's fire over it); \"waterside\", the Waterside's, natural, a stream's bed under the game's water between banks 3 m high, the bed going on past each exit to the room's edge (not walked), rocks, grass, lotus leaves and fireflies on the floor, piles in the banks, grass, daffodils and trees on the top, the game's sky under it; \"mountain\", the Mountain's, natural, a plateau in the sky: the solid cells whose region reaches the room's square's edge drop away in cliffs with a mist under them, those the floor closes in rise as rock, rocks, grass and stumps on the floor, fences and trees on the cliffs' rims. Its pictures and props are the game's own, read from the player's copy of the game. Or a skin of the mod's own: a skin file's path from the mod's folder, \"skins/crypt.json\" (skin.schema.json), which takes one of those as its base and gives its own picture, floor tiles, walls, light and props."
     },
     "at": {
       "$ref": "#/$defs/cell",
@@ -32,12 +37,7 @@
     "tiles": {
       "type": "object",
       "propertyNames": { "pattern": "^[!\"$-~]$" },
-      "additionalProperties": {
-        "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "stairs", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
-                 "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped", "ground", "grey",
-                 "grey-1", "grey-2", "earth", "stones", "sand", "smooth-sand", "dark-sand", "cobbles", "snow",
-                 "smooth-snow", "drift", "grass", "lawn", "clearing", "grassy-earth", "gravel", "bed", "trodden"]
-      },
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
       "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped; the Cave's: ground (grey squares with patches of earth two cells by two), grey (the grey squares alone), grey-1, grey-2, earth and stones (pictures two cells by two); the Water Cave's: sand (with patches of darker sand), smooth-sand, dark-sand, earth and cobbles; the Snow's: snow (with patches of drifts), smooth-snow and drift; the Forest's, the Field's and the Burning Forest's: grass (with clearings of earth two cells by two), lawn (grass alone), clearing (a patch of earth with a border of grass round the cells of its character), grassy-earth and earth, the Field's also gravel; the Waterside's: bed (the stream's bed under the water), earth, grassy-earth, lawn and clearing; the Mountain's: grass (with patches of earth two cells by two), lawn, clearing, earth and trodden (earth trodden into the grass, six pictures mixed). The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
     },
     "levels": {
@@ -257,9 +257,38 @@
         "properties": { "skin": { "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building"] } }
       },
       "then": { "not": { "anyOf": [{ "required": ["rough"] }, { "required": ["corners"] }] } }
+    },
+    {
+      "if": {
+        "required": ["skin"],
+        "properties": {
+          "skin": {
+            "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave", "water-cave", "snow", "forest",
+                     "field", "burning-forest", "waterside", "mountain"]
+          }
+        }
+      },
+      "then": { "properties": { "props": { "items": { "$ref": "#/$defs/standing" } } } }
     }
   ],
   "$defs": {
+    "standing": {
+      "description": "In RQ MOD's skins, a standing prop has no face or shift, and a prop against a wall needs its face and has no offset, size or turn.",
+      "if": {
+        "required": ["kind"],
+        "properties": {
+          "kind": {
+            "enum": ["rock", "waterweed", "grass", "tree", "flower", "stump", "tree-2", "fence", "cow", "house", "silo", "burnt-tree",
+                     "lotus", "pile", "daffodils", "firefly", "firefly-2"]
+          }
+        }
+      },
+      "then": { "not": { "anyOf": [{ "required": ["face"] }, { "required": ["shift"] }] } },
+      "else": {
+        "required": ["face"],
+        "not": { "anyOf": [{ "required": ["offset"] }, { "required": ["size"] }, { "required": ["turn"] }] }
+      }
+    },
     "coordinate": { "type": "integer", "minimum": 0, "maximum": 49 },
     "facing": { "enum": ["N", "E", "S", "W"] },
     "cell": {
@@ -340,20 +369,6 @@
       "description": "A prop: { \"kind\": \"torch\", \"at\": [x, z], \"face\": \"N\", \"shift\": 1.5 }, or a standing one: { \"kind\": \"rock\", \"at\": [x, z] } or { \"kind\": \"rock\", \"at\": [x, z], \"offset\": [1.5, -0.5], \"size\": 1.2, \"turn\": 90 }.",
       "type": "object",
       "required": ["kind", "at"],
-      "if": {
-        "required": ["kind"],
-        "properties": {
-          "kind": {
-            "enum": ["rock", "waterweed", "grass", "tree", "flower", "stump", "tree-2", "fence", "cow", "house", "silo", "burnt-tree",
-                     "lotus", "pile", "daffodils", "firefly", "firefly-2"]
-          }
-        }
-      },
-      "then": { "not": { "anyOf": [{ "required": ["face"] }, { "required": ["shift"] }] } },
-      "else": {
-        "required": ["face"],
-        "not": { "anyOf": [{ "required": ["offset"] }, { "required": ["size"] }, { "required": ["turn"] }] }
-      },
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "description": "One of the skin's props, by its name in rq.dungeon.skins()." },

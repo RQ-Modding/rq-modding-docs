@@ -561,7 +561,7 @@ Lists the rooms the mods made (`rq.dungeon.room`).
 | --- | --- | --- |
 | `rooms` | [`rq.RoomInfo`](../types/rq.RoomInfo.md) `[]` | Copies, sorted by id. |
 
-> Changed in 2.75.0: A room built from a layout has `layout` and `skin`, and no `file`.
+> Changed in 2.75.0: A room built from a layout has `layout`, `skin` and `base`, and no `file`.
 
 ### rq.dungeon.skins
 
@@ -622,6 +622,9 @@ its floor tiles and props by name.
 A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
 its face, so a torch stands out from its wall as the game's do; the game's own copies stand where
 they were put by hand, up to about 12 cm from that place.
+
+A skin of a mod's own (a skin file a layout names by its path, `rq.RoomDef`'s `layout`) is not
+listed: it takes one of these as its base, which `rq.dungeon.rooms()` gives as `base`.
 
 ```lua
 for _, s in ipairs(rq.dungeon.skins()) do

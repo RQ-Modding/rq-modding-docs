@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rq-modding.github.io/rq-modding-docs/schemas/skin.schema.json",
+  "title": "RQ MOD skin of a mod's own",
+  "description": "A skin of a Rance Quest Magnum mod's own for its rooms built from layouts of cells: one of RQ MOD's skins as its base, with a picture of squares, floor tiles, walls, light and props of the mod's own in its place. A layout names it by its path from the mod's folder: \"skin\": \"skins/crypt.json\" (room.schema.json). At most 64 KB.",
+  "type": "object",
+  "required": ["base"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "base": {
+      "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave", "water-cave", "snow", "forest", "field",
+               "burning-forest", "waterside", "mountain"],
+      "description": "The RQ MOD skin whose rules it takes, one of rq.dungeon.skins(): its walls (straight, or a natural skin's rough walls), its heights and stairs, its light map, the props it scatters (by their names: a prop of the file's of that name takes the base's place), its water, sky, cliffs and stream, and its tileset. What the file does not give is the base's."
+    },
+    "picture": {
+      "type": "string",
+      "pattern": "^[^/\\\\:]([^:]*[^/\\\\])?\\.[pP][nN][gG]$",
+      "description": "A PNG beside the skin file, its path from the skin file's folder (\"crypt.png\"), cut into grid's squares, each of one size and at least 16 pixels across; up to 4096 pixels a side. Without it the base's picture from the player's copy of the game. With it, every square of the base the file keeps (its floor tiles without floors, its walls without walls, its top, skirt and tile props) must lie in its grid."
+    },
+    "grid": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1, "maximum": 64 },
+        { "type": "integer", "minimum": 1, "maximum": 64 }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "The picture's squares, [columns, rows] (the base's by default: the Castle's 4 by 4). Only with picture."
+    },
+    "floors": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": { "pattern": "^[a-z0-9-]{1,32}$" },
+      "additionalProperties": { "$ref": "#/$defs/tile" },
+      "description": "The floor tiles by name, the first the default (a layout's '.'), the others as a layout's tiles name them. Without it the base's, on the file's picture."
+    },
+    "walls": {
+      "description": "The walls' square, or each place's: left, the left end of a straight wall seen from the floor; middle, between them; right, its right end; one, a wall of one cell (the middle's for each not given); low, a rough wall's lower tier, for a natural base (the Mountain's rock).",
+      "anyOf": [
+        { "$ref": "#/$defs/square" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "left": { "$ref": "#/$defs/square" },
+            "middle": { "$ref": "#/$defs/square" },
+            "right": { "$ref": "#/$defs/square" },
+            "one": { "$ref": "#/$defs/square" },
+            "low": { "$ref": "#/$defs/square" }
+          }
+        }
+      ]
+    },
+    "top": { "$ref": "#/$defs/square", "description": "The top over the solid cells." },
+    "top_near": { "$ref": "#/$defs/square", "description": "A natural base's top on the solid cells beside the floor (the Water Cave's stones)." },
+    "top_patch": { "$ref": "#/$defs/square", "description": "A forest base's patches on the top: the first of a nine-patch of 3 by 3 squares." },
+    "skirt": { "$ref": "#/$defs/square", "description": "The skirt round the room's square." },
+    "drop": { "$ref": "#/$defs/square", "description": "A dropping base's cliffs (the Mountain's)." },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wall": { "$ref": "#/$defs/colour", "description": "The floor's light map at a wall's foot." },
+        "open": { "$ref": "#/$defs/colour", "description": "The floor's light map 4 m from every wall." },
+        "foot": { "$ref": "#/$defs/colour", "description": "A natural base's floor at its walls' feet themselves." },
+        "wall_foot": { "$ref": "#/$defs/colour", "description": "The walls' light at their feet." },
+        "wall_top": { "$ref": "#/$defs/colour", "description": "The walls' light at their tops." },
+        "rim": { "$ref": "#/$defs/colour", "description": "The top's light where it touches the floor." },
+        "top": { "$ref": "#/$defs/colour", "description": "A top lit by the light map (the forests'): its light." },
+        "shadow": { "$ref": "#/$defs/colour", "description": "The colour the dark spots go toward on a top lit by the light map." },
+        "skirt": { "$ref": "#/$defs/colour", "description": "The skirt's light (black by default but in the Snow's)." },
+        "middle": { "$ref": "#/$defs/colour", "description": "A rough wall's light at its middle." },
+        "drop": { "$ref": "#/$defs/colour", "description": "A dropping base's cliffs' light." }
+      },
+      "description": "The light's colours by name; the base's for each not given."
+    },
+    "props": {
+      "type": "object",
+      "maxProperties": 16,
+      "propertyNames": { "pattern": "^[a-z0-9-]{1,32}$" },
+      "additionalProperties": {
+        "anyOf": [{ "const": false }, { "$ref": "#/$defs/prop" }]
+      },
+      "description": "The base's props stay, copied from the base's stock room in the player's copy of the game, unless the file names one: false takes it away, a prop of the file's takes its place (a scattered rock of a natural base becomes the file's). Other names add props. At most 16, the base's among them."
+    }
+  },
+  "$defs": {
+    "square": {
+      "type": "array",
+      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "A square of the picture, [column, row] from 0 at its top left."
+    },
+    "colour": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      ],
+      "description": "A colour, [r, g, b] from 0 to 255 or \"#rrggbb\"."
+    },
+    "tile": {
+      "description": "A floor tile: a square, [column, row], or how it lies: { \"pattern\": \"one\", \"at\" } one square on each cell; \"patches\", a nine-patch from at (3 by 3 squares) with its border round the cells of its character side by side; \"checker\", at and second by turns as a chessboard's; \"mix\", squares, [[column, row, weight], ...], one a cell; \"large\", a picture of 2 by 2 squares from at over each 2 by 2 cells; \"mix-large\", squares mixed a cell at a time with the large picture from at over share of each 1000 blocks of 2 by 2 cells (330 by default; corners: a 3 by 3 nine-patch from at for its edges); \"stairs\", the base's stairs, the game's piece (only a base with stairs, the Castle).",
+      "anyOf": [
+        { "$ref": "#/$defs/square" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pattern": { "enum": ["one", "patches", "checker", "mix", "large", "mix-large", "stairs"] },
+            "at": { "$ref": "#/$defs/square" },
+            "second": { "$ref": "#/$defs/square" },
+            "squares": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  { "type": "integer", "minimum": 0 },
+                  { "type": "integer", "minimum": 0 },
+                  { "type": "integer", "minimum": 1, "maximum": 1000 }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "share": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "corners": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "prop": {
+      "type": "object",
+      "required": ["model", "mesh", "stands"],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[^/\\\\:]([^:]*[^/\\\\])?\\.([gG][lL][bB]|[gG][lL][tT][fF])$",
+          "description": "A glTF file beside the skin file (.glb, or .gltf with its files beside it), its path from the skin file's folder, read by RQ MOD's model reader. One file may hold several props' meshes; a skin reads at most 8."
+        },
+        "mesh": {
+          "type": "string",
+          "description": "The node's name in the model (Blender's object's), every mesh of it (one for each material) the prop's. Its meshes are drawn as the file gives them, unlit: their light baked into the points' colours, as a room of a mod's own is."
+        },
+        "stands": {
+          "enum": ["wall", "floor", "top"],
+          "description": "\"wall\": against a wall, its back on the plane z = 0 and coming out toward +z (in Blender's front view: its back on y = 0, facing you), its height as made, placed by a layout's face and shift; \"floor\": standing in a floor cell, its foot at the origin; \"top\": standing on the top of a solid cell (a tree beyond the walls)."
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 12,
+          "description": "Its width in metres: along the wall, the faces it covers (a wall's prop), or across (a standing one's); its box's by default."
+        },
+        "light": {
+          "type": "boolean",
+          "description": "A wall's prop that lights a pool of floor round it in the room's light map, as the Castle's torch does."
+        },
+        "shade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "A standing prop's dark spot on the floor's light under it, its reach in metres (0 by default: none)."
+        }
+      }
+    }
+  }
+}
