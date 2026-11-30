@@ -342,6 +342,31 @@ checked at the call, and refused, with the reason, when the game could not walk 
 `room` in `rq.dungeon.info()`, in `rq.dungeon.on_area`'s ctx and in the area's `setup` is the id of
 the mod's room the area plays on (nil on the game's rooms).
 
+### Trying a room in the game
+
+`rqmod-ctl playroom MOD FILE [X,Z[,F]]` plays a room of a mod in the running game, without a quest
+of the mod's (since 2.75.0). FILE is a room's glTF file or a layout (`.json`) in the mod's folder.
+From the hub, with a save loaded, RQ MOD builds the room as the mod's `rq.dungeon.room` builds it
+and plays it on a quest of its own: never on the quest list, one area on the room, each of its
+exits leading back into the room beside that exit, no random fight. The party stands on the start,
+or on cell X,Z facing F (`N`, `E`, `S` or `W`). On that quest's map the same command builds the room
+again from the file as it is now and walks the party into it anew, so a change is tried where the
+party stands; a room RQ MOD refuses is refused with its reason, and the play goes on.
+`rqmod-ctl playroom stop` ends it as the escape device does, back to the hub, and Give Up on the
+map ends it too. `rqmod-ctl playroom status` says `idle`, `starting MOD FILE`, `playing MOD FILE
+QUEST` or `stopping MOD FILE QUEST`.
+
+```powershell
+.\xsystem4\rqmod-ctl.exe playroom mymod rooms/crypt.glb
+.\xsystem4\rqmod-ctl.exe playroom mymod rooms/hall.json 22,29,N
+.\xsystem4\rqmod-ctl.exe playroom stop
+```
+
+The play leaves nothing in the save. The game writes no save while it plays: the quest's autosaves
+at its start and its end and the suspend save are skipped. At its end the quest's number is freed,
+so the money, the items, the EXP and the quests are as they were. RQ Map Editor's **Play** button
+sends it for the room it has open.
+
 ## A lever
 
 `setup(ctx)` runs at each entry to an area, after the game's own setup: for what the fields do not

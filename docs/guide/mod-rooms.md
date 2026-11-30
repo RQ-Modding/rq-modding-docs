@@ -215,6 +215,11 @@ rq.quests.define({
   at each entry into one of its areas, inside the game's load: the starter in under a millisecond,
   and a room with pictures in about 10 ms, nearly all of it its pictures.
 
+To walk the room before any quest uses it, `rqmod-ctl playroom mymod rooms/my-room.glb` plays it in
+the running game from the hub, on a quest of RQ MOD's own that leaves nothing in the save, and the
+same command on its map builds it again from the file as it is now
+([Trying a room in the game](./new-quests#trying-a-room-in-the-game)).
+
 The call's `start`, `exits` (each side alone, `false` for none on that side), `spots` and `wide`
 take the place of the file's markers. Links off the grid, stairs to another area, moves of the
 mod's own and quests of several floors work on a room of the mod's own as on the game's rooms
