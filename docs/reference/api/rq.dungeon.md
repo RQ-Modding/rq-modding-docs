@@ -597,6 +597,18 @@ its floor tiles and props by name.
   which it scatters, and `house` and `silo`, which a layout places.
 - `"burning-forest"`, the Burning Forest (`BURNING_FOREST`), as the Forest under the game's fire:
   its props and `burnt-tree` on the top, which it scatters.
+- `"waterside"`, the Waterside (`WATERSIDE`), natural, a stream between banks 3 m high under the
+  game's water and with its sky (`water`, `sky`), the stream's bed going on past the exits
+  (`stream`): `bed` (the default, the stream's bed), `earth`, `grassy-earth`, `lawn` and
+  `clearing`; the standing props `rock`, `grass`, `lotus` (a lotus leaf on the water), `firefly`
+  and `firefly-2` on the floor, `pile` (a wooden pile in the banks), and `daffodils`, `tree` and
+  `tree-2` on the top (`top`), all of which it scatters.
+- `"mountain"`, the Mountain (`MOUNTAIN`), natural, a plateau in the sky (`sky`): its solid cells
+  drop away in cliffs where their region reaches the room's square's edge (`drop`) and rise as rock
+  where the floor closes them in; `grass` (the default, grass with patches of earth two cells by
+  two), `lawn` (grass alone), `clearing`, `earth` and `trodden` (earth trodden into the grass, six
+  pictures mixed); the standing props `rock`, `grass`, `stump`, `fence` and `tree`, which it
+  scatters, its fences and trees on the cliffs' rims.
 
 A mesh prop is copied as the game's designer placed one of its copies in the stock room, turned to
 its face, so a torch stands out from its wall as the game's do; the game's own copies stand where

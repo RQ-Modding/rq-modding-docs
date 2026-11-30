@@ -10,8 +10,8 @@
     "$schema": { "type": "string" },
     "skin": {
       "enum": ["castle", "malgrid", "malgrid-x", "malgrid-x-deep", "building", "cave", "water-cave", "snow", "forest", "field",
-               "burning-forest"],
-      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's; \"cave\", the Cave's, a natural skin: its walls rough, its floor all at 0 m, its rocks scattered over the floor; \"water-cave\", the Water Cave's, natural, its rocks, water weeds and grass scattered, under the game's water; \"snow\", the Snow's, natural, its rocks scattered and its trees in the rock behind its walls, with the game's sky round it; \"forest\", \"field\" and \"burning-forest\", the Forest's, the Field's and the Burning Forest's, natural, their walls 2 m high, their trees on the top, rocks, grass and flowers on the floor, the game's sky round them (the Field's fences and cows on the top, the Burning Forest's burnt trees and the game's fire over it). Its pictures and props are the game's own, read from the player's copy of the game."
+               "burning-forest", "waterside", "mountain"],
+      "description": "The skin the room is built in, one of rq.dungeon.skins(): \"castle\", the Castle's tileset (rq.ids.map_kind.CASTLE); \"malgrid\", \"malgrid-x\" and \"malgrid-x-deep\", Malgrid's three (one look in three colours); \"building\", the Building's; \"cave\", the Cave's, a natural skin: its walls rough, its floor all at 0 m, its rocks scattered over the floor; \"water-cave\", the Water Cave's, natural, its rocks, water weeds and grass scattered, under the game's water; \"snow\", the Snow's, natural, its rocks scattered and its trees in the rock behind its walls, with the game's sky round it; \"forest\", \"field\" and \"burning-forest\", the Forest's, the Field's and the Burning Forest's, natural, their walls 2 m high, their trees on the top, rocks, grass and flowers on the floor, the game's sky round them (the Field's fences and cows on the top, the Burning Forest's burnt trees and the game's fire over it); \"waterside\", the Waterside's, natural, a stream's bed under the game's water between banks 3 m high, the bed going on past each exit to the room's edge (not walked), rocks, grass, lotus leaves and fireflies on the floor, piles in the banks, grass, daffodils and trees on the top, the game's sky under it; \"mountain\", the Mountain's, natural, a plateau in the sky: the solid cells whose region reaches the room's square's edge drop away in cliffs with a mist under them, those the floor closes in rise as rock, rocks, grass and stumps on the floor, fences and trees on the cliffs' rims. Its pictures and props are the game's own, read from the player's copy of the game."
     },
     "at": {
       "$ref": "#/$defs/cell",
@@ -27,7 +27,7 @@
         "maxLength": 50,
         "pattern": "^[!-~]+$"
       },
-      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile: the Castle's stone, Malgrid's plates, the Building's tiles, the Cave's ground, the Water Cave's sand, the Snow's snow, the forests' grass), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
+      "description": "The rows from north to south, one character a cell: '#' solid, '.' floor (the skin's first tile: the Castle's stone, Malgrid's plates, the Building's tiles, the Cave's ground, the Water Cave's sand, the Snow's snow, the forests' grass, the Waterside's bed, the Mountain's grass), or a character tiles gives a floor tile. Every row has the same length; the grid's other cells are solid."
     },
     "tiles": {
       "type": "object",
@@ -36,9 +36,9 @@
         "enum": ["stone", "slabs", "bricks", "inlay", "carpet", "stairs", "plates", "plate", "dark-plate", "flagstone", "tiles", "star",
                  "tiles-1", "tiles-2", "tiles-3", "tiles-4", "tiles-5", "tiles-6", "tiles-7", "cracked", "chipped", "ground", "grey",
                  "grey-1", "grey-2", "earth", "stones", "sand", "smooth-sand", "dark-sand", "cobbles", "snow",
-                 "smooth-snow", "drift", "grass", "lawn", "clearing", "grassy-earth", "gravel"]
+                 "smooth-snow", "drift", "grass", "lawn", "clearing", "grassy-earth", "gravel", "bed", "trodden"]
       },
-      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped; the Cave's: ground (grey squares with patches of earth two cells by two), grey (the grey squares alone), grey-1, grey-2, earth and stones (pictures two cells by two); the Water Cave's: sand (with patches of darker sand), smooth-sand, dark-sand, earth and cobbles; the Snow's: snow (with patches of drifts), smooth-snow and drift; the Forest's, the Field's and the Burning Forest's: grass (with clearings of earth two cells by two), lawn (grass alone), clearing (a patch of earth with a border of grass round the cells of its character), grassy-earth and earth, the Field's also gravel. The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
+      "description": "A character of the cells for each floor tile other than '.': { \"c\": \"carpet\" }. The Castle's tiles: stone, slabs, bricks, inlay, carpet and stairs (the game's stairs, on a ramp of two cells by two in levels); Malgrid's: plates (a chessboard), plate, dark-plate and flagstone; the Building's: tiles (nine mixed), star, tiles-1 to tiles-7, cracked and chipped; the Cave's: ground (grey squares with patches of earth two cells by two), grey (the grey squares alone), grey-1, grey-2, earth and stones (pictures two cells by two); the Water Cave's: sand (with patches of darker sand), smooth-sand, dark-sand, earth and cobbles; the Snow's: snow (with patches of drifts), smooth-snow and drift; the Forest's, the Field's and the Burning Forest's: grass (with clearings of earth two cells by two), lawn (grass alone), clearing (a patch of earth with a border of grass round the cells of its character), grassy-earth and earth, the Field's also gravel; the Waterside's: bed (the stream's bed under the water), earth, grassy-earth, lawn and clearing; the Mountain's: grass (with patches of earth two cells by two), lawn, clearing, earth and trodden (earth trodden into the grass, six pictures mixed). The Castle's carpet is drawn in patches with a border, its cells of one character side by side one patch: two patches that touch take two characters, { \"c\": \"carpet\", \"r\": \"carpet\" }."
     },
     "levels": {
       "type": "array",
@@ -56,11 +56,11 @@
       "type": "array",
       "maxItems": 1024,
       "items": { "$ref": "#/$defs/prop" },
-      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture); or standing in its cell, at its middle or its offset from it, with no face or shift: the natural skins' rock, the Water Cave's waterweed and grass, the Snow's tree, the forests' grass, flower and stump; or standing on the top in a solid cell of the room's square (the game's 30 by 30 cells in the middle of the grid, 10 to 39, or 3 cells past a floor that leaves it), with no face or shift: the forests' tree, the Field's tree-2, fence, cow, house and silo, the Burning Forest's burnt-tree, and in the forests any standing prop placed in such a cell. Up to 1024."
+      "description": "The skin's props, each in a floor cell against the wall on one of its sides: the Castle's torch, window and door; Malgrid's pillar and door; the Building's plant and poster (meshes) and its wall's door, double-door, shutter, half-shutter and graffiti-1 to graffiti-3 (tiles of the wall's picture); or standing in its cell, at its middle or its offset from it, with no face or shift: the natural skins' rock, the Water Cave's waterweed and grass, the Snow's tree, the forests' grass, flower and stump, the Waterside's grass, lotus, pile, firefly and firefly-2, the Mountain's grass, stump, fence and tree; or standing on the top in a solid cell of the room's square (the game's 30 by 30 cells in the middle of the grid, 10 to 39, or 3 cells past a floor that leaves it), with no face or shift: the forests' tree, the Field's tree-2, fence, cow, house and silo, the Burning Forest's burnt-tree, the Waterside's daffodils, tree and tree-2 (never on its stream past an exit), and in the forests and the Waterside any standing prop placed in such a cell. Up to 1024."
     },
     "scatter": {
       "type": "boolean",
-      "description": "Whether the skin's props it scatters over the floor are there (the natural skins' rocks, about one floor cell in five or six, the Water Cave's weeds and grass, the Snow's trees behind its walls, the forests' trees on the top, the Field's fences and cows; none on a marker's cell, the layout's or the call's, beside an exit or in a prop's cell). Default true."
+      "description": "Whether the skin's props it scatters over the floor are there (the natural skins' rocks, about one floor cell in five or six, the Water Cave's weeds and grass, the Snow's trees behind its walls, the forests' trees on the top, the Field's fences and cows, the Waterside's lotus leaves, piles, daffodils, fireflies and trees, the Mountain's fences and trees on the cliffs' rims; none on a marker's cell, the layout's or the call's, beside an exit or in a prop's cell). Default true."
     },
     "start": {
       "$ref": "#/$defs/start",
@@ -207,6 +207,32 @@
           }
         }
       }
+    },
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "const": "waterside" } } },
+      "then": {
+        "properties": {
+          "tiles": { "additionalProperties": { "enum": ["bed", "earth", "grassy-earth", "lawn", "clearing"] } },
+          "levels": { "items": { "pattern": "^[#0]+$" } },
+          "props": {
+            "items": {
+              "properties": {
+                "kind": { "enum": ["rock", "grass", "lotus", "pile", "daffodils", "firefly", "firefly-2", "tree", "tree-2"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "required": ["skin"], "properties": { "skin": { "const": "mountain" } } },
+      "then": {
+        "properties": {
+          "tiles": { "additionalProperties": { "enum": ["grass", "lawn", "clearing", "earth", "trodden"] } },
+          "levels": { "items": { "pattern": "^[#0]+$" } },
+          "props": { "items": { "properties": { "kind": { "enum": ["rock", "grass", "stump", "fence", "tree"] } } } }
+        }
+      }
     }
   ],
   "$defs": {
@@ -258,7 +284,8 @@
         "required": ["kind"],
         "properties": {
           "kind": {
-            "enum": ["rock", "waterweed", "grass", "tree", "flower", "stump", "tree-2", "fence", "cow", "house", "silo", "burnt-tree"]
+            "enum": ["rock", "waterweed", "grass", "tree", "flower", "stump", "tree-2", "fence", "cow", "house", "silo", "burnt-tree",
+                     "lotus", "pile", "daffodils", "firefly", "firefly-2"]
           }
         }
       },
@@ -270,7 +297,7 @@
       "additionalProperties": false,
       "properties": {
         "kind": { "type": "string", "description": "One of the skin's props, by its name in rq.dungeon.skins()." },
-        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in; a standing prop (a natural skin's rock, waterweed, grass or tree, a forest's flower or stump) in its middle or its offset from it; one that stands on the top (a forest's tree, the Field's fence, cow, house or silo) in a solid cell of the room's square, and in a forest any standing prop in such a cell, on the top." },
+        "at": { "$ref": "#/$defs/cell", "description": "The floor cell it stands in; a standing prop (a natural skin's rock, waterweed, grass or tree, a forest's flower or stump, the Waterside's lotus, pile or firefly, the Mountain's fence) in its middle or its offset from it; one that stands on the top (a forest's tree, the Field's fence, cow, house or silo, the Waterside's daffodils or tree) in a solid cell of the room's square, and in a forest or the Waterside any standing prop in such a cell, on the top; the Mountain's in a floor cell (on a cliff's rim by its offset)." },
         "offset": {
           "type": "array",
           "prefixItems": [
