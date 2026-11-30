@@ -143,8 +143,8 @@ The walk mesh is found by its name, so the exporter's other settings change noth
 
 ## 7. Check it in Rance Browser
 
-In Rance Browser's **3D models** tab, **Open a model file (.glb, .gltf)...** (or a drop of the file
-on the window) reads the file as RQ MOD does. A file in a folder named `rooms`, or one with a walk
+In Rance Browser's **3D models** tab, **Open a model or room file (.glb, .gltf, .json)...** (or a
+drop of the file on the window) reads the file as RQ MOD does. A file in a folder named `rooms`, or one with a walk
 mesh, opens as a room. The view draws:
 
 - the floor cells (**Cells**), green where the start reaches them and orange where it does not;
@@ -272,6 +272,32 @@ rq.dungeon.room({
 
 Of the game's 275 rooms, 265 can be given back as they are; the other 10 have walk triangles facing
 down or walk points at or under 0 m, which the error names.
+
+**A stock room as a layout of cells.** A room can also be a layout of cells, `rq.dungeon.room`'s
+`layout`: a small text file of cells that RQ MOD builds in one of its skins from the player's copy of
+the game, so the mod ships no picture and no model. The game's stock rooms RQ MOD's skins are
+measured on (each tileset's ten, such as `mapE_news01` and the Castle's nine others) have **In RQ
+MOD's skins** on the right of the 3D tab. **Beside it, built by RQ MOD** reads the room's floor
+cells, each cell's floor tile and its props as a layout, and draws the room RQ MOD builds from it
+beside the game's, by one camera: in the room's own skin, or in another picked in the list (one of
+its family keeps its tiles and props, any other its cells alone). **Save the layout (.json)...**
+saves it, to start a room of cells from (RQ Map Editor opens it), and `--layout-of` does it from a
+command line.
+
+**A layout's room in Blender.** A layout opens in the same tab (a `.json` with `skin` and `cells`),
+built and checked as RQ MOD builds it, with RQ MOD's errors and notes and its `rq.dungeon.room`
+line. **Export the room for Blender (.glb)...** on the right, or RQ Map Editor's **Export for
+Blender...**, writes the room it builds with its walk mesh and its markers as empties named as this
+page names them (`start.N`, `exit.E`, `spot01`, `wide1`): open it in Blender to model a room of
+your own on its cells and heights, the markers already in place. The file holds the game's own
+pictures, read from your copy: it is for your own work, and says so in its properties; put pictures
+of your own in their place before your room goes into a mod.
+
+```
+rance-browser.exe --check-model rooms\hall.json --export-room hall.glb
+rance-browser.exe --layout-of castle.json --select mapE_news01
+rance-browser.exe --shot 3d beside.png --select mapE_news01 --skin malgrid
+```
 
 ## Things to know
 
