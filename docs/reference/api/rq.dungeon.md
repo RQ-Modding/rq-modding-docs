@@ -468,7 +468,12 @@ the grid; `levels` that are not rows as the cells are, a row of another length, 
 `#` on a solid cell, a floor cell's level that is no height from 0 to 9 and no arrow, a ramp that
 does not run from a flat floor to a higher one ahead of it or rises more than 2 m a cell, stairs on
 no ramp, on part of one or on one that is not two cells by two, a level other than 0 in a natural
-skin (the Cave's, the Water Cave's, the Snow's); a `scatter` that is not true or false; a prop with no `kind` or `at`, a wall's
+skin (the Cave's, the Water Cave's, the Snow's); a `scatter` that is not true or false; a `rough` or `corners`
+in a skin whose walls are straight (the Castle's, Malgrid's, the Building's), a `rough` that is no number from 0
+to 2, a `seed` that is no whole number from 0 to 999999, a corner with a key a corner does not have or no
+`into`, not on the floor's outline or given twice, whose points go back toward the floor, past their reach or
+the room's square or whose foot comes too far into the floor, or at which the walls fold (the side and the
+cell named); a prop with no `kind` or `at`, a wall's
 prop with no `face`, a standing one with a `face` or a `shift`, a prop with a key a prop does not
 have, a kind the skin does not have, a `shift` outside -2 to 2
 or on a tile prop, more than 256 props, a prop on a solid cell, a ramp or stairs, against a side of
@@ -504,6 +509,10 @@ rq.dungeon.room({ id = "mymod:landing", layout = "rooms/landing.json" })
 --   "props": [{ "kind": "rock", "at": [26, 26] }], "start": [24, 26, "S"],
 --   "exits": { "N": [25, 28], "S": [25, 24] } }
 rq.dungeon.room({ id = "mymod:grotto", layout = "rooms/grotto.json" })
+-- The same cave, its walls half as rough as the game's, another draw of them, and the corner at cell
+-- 23,27's south-west (the west wall's) placed by hand: rooms/grotto2.json adds "rough": 0.5,
+--   "seed": 12, "corners": [{ "at": [23, 27], "into": [0.2, 0.9, 1.6], "along": 0.3 }]
+rq.dungeon.room({ id = "mymod:grotto2", layout = "rooms/grotto2.json" })
 -- The same cells under the Water Cave's water among its weeds: rooms/pool.json holds the same keys
 -- with "skin": "water-cave" and a weed of its own, { "kind": "waterweed", "at": [26, 26] }.
 rq.dungeon.room({ id = "mymod:pool", layout = "rooms/pool.json" })
