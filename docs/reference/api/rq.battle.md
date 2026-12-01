@@ -51,7 +51,8 @@ end)
 | [`rq.battle.actor`](#rqbattleactor) | Returns the ally choosing a skill. |
 | [`rq.battle.skill_usable`](#rqbattleskill_usable) | Returns whether a character can use a skill now. |
 | [`rq.battle.start`](#rqbattlestart) | Opens a fight with the current party, using the game's scripted fight or its boss fight. |
-| [`rq.battle.backgrounds`](#rqbattlebackgrounds) | Lists the game's fight backgrounds, in the game's order. |
+| [`rq.battle.backgrounds`](#rqbattlebackgrounds) | Lists the fight backgrounds: the game's, in the game's order, then the mods' own. |
+| [`rq.battle.background`](#rqbattlebackground) | Makes a fight background of the mod's own: a 3D model of the mod's file, fought on as the game's backgrounds are. |
 | [`rq.battle.force_hit`](#rqbattleforce_hit) | Decides every accuracy check, of allies and enemies, until `force_hit(nil)`. |
 | [`rq.battle.time`](#rqbattletime) | Returns the actions left in this fight, the number on the TIME REMAINING panel. |
 | [`rq.battle.set_time`](#rqbattleset_time) | Sets the actions left in this fight. |
@@ -843,22 +844,75 @@ end)
 rq.battle.backgrounds() -> rq.FightBackground[]
 ```
 
-`since 2.36.0`
+`since 2.36.0` `changed 2.76.0`
 
-Lists the game's fight backgrounds, in the game's order.
+Lists the fight backgrounds: the game's, in the game's order, then the mods' own.
 
 Each map sets the background of its fights when it loads, by the map's kind;
-`rq.battle.start`'s `background` chooses one for its own fight.
+`rq.battle.start`'s `background` chooses one for its own fight, and a quest map's, floor's or
+area's `background` for the fights there.
 
 Raises an error before the game runs.
 
 ```lua
-for _, b in ipairs(rq.battle.backgrounds()) do rq.log(b.no, b.name) end
+for _, b in ipairs(rq.battle.backgrounds()) do rq.log(b.no, b.name, b.id) end
 ```
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `list` | [`rq.FightBackground`](../types/rq.FightBackground.md) `[]` | The backgrounds. |
+
+> Changed in 2.76.0: The mods' own backgrounds (`rq.battle.background`), with their ids.
+
+### rq.battle.background
+
+```lua
+rq.battle.background(def) -> integer
+```
+
+`since 2.76.0`
+
+Makes a fight background of the mod's own: a 3D model of the mod's file, fought on as the game's
+backgrounds are.
+
+The file (a glTF 2.0 file made in Blender, or another program that writes glTF) is read and
+checked when this is called, as `rq.monster.model`'s `file` is: its problems are worded for its
+maker, the error names the first ones and `logs\rqmod.log` lists every one. The background gets a
+row of the game's list of fight backgrounds, its number made from the id (20000 to 29999), so a
+save that keeps a fight's background keeps it. `rq.battle.start`'s `background` and a quest
+map's, floor's or area's take the id, and `rq.battle.backgrounds()` lists it with its id.
+
+A fight draws it as it draws the game's backgrounds: by the game's fight camera, light and fog,
+the enemies standing on the ground at 0 m, from 1 m left of the file's origin to 1 m right of it.
+A file's bones and animations are not played: its meshes are drawn as they stand at rest (a note
+in the log). Rance Browser exports each of the game's backgrounds as such a file, for Blender.
+
+Call it at the mod's top level, or later: the fights after the call fight on it. The mod that
+made an id may call again, which changes its file from the next fight on it. A fight on the
+number of a background whose mod is not loaded is fought on the game's Cave background, as the
+game fights on a number it lacks; a quest's area whose background's id no mod makes now is fought
+on its map kind's background (a line in `logs\rqmod.log`).
+
+Raises an error for a `def` that is not a table, an id that is not a text of 1 to 64 bytes, has
+the number of another background or was made by another mod, an unknown field, and a `file` that
+is not a text, outside the mod's folder, missing or larger than 64 MB, or that the game cannot
+draw (with the file's problems). A call that raises an error changes nothing.
+
+```lua
+rq.battle.background({ id = "mymod:arena", file = "backgrounds/arena.glb" })
+
+rq.spawn(function()
+  rq.battle.start({ enemies = { 0, rq.ids.monster.COCKROACH, 0 }, background = "mymod:arena" })
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `def` | [`rq.BackgroundDef`](../types/rq.BackgroundDef.md) | The background. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer` | Its number, 20000 to 29999 (`rq.battle.backgrounds`). |
 
 ### rq.battle.force_hit
 

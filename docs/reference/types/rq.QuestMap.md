@@ -30,7 +30,7 @@ objects placed again, as the game places them on a run's areas.
 | `gold` *(optional)* | `integer` | The gold of a fight: the base the game draws from, 0 to 999999. Default 50. |
 | `loot` *(optional)* | `"C"\|"B"\|"A"\|"C+"\|"B+"\|"A+"\|"A++"\|integer` | What the chests hold: equipment of rank C, B or A; with `+` also an item bonus; `"A++"` rank A with a superior item; or one of the game's chest types (0, 11 to 14, 21 to 24, 31 to 34, 40). The appraisal fee per item follows: 100, 300, 600 or 800 gold. Default: by Rance's level (the game's 0, a fee of 99). |
 | `music` *(optional)* | `integer` | The map's music, one of the game's map tracks (`◆マップ曲`). Default: the track the game's quests on that tileset use most. |
-| `background` *(optional)* | `integer` | The fight background (`rq.battle.backgrounds`). Default: the tileset's. |
+| `background` *(optional)* | `integer\|string` | The fight background: a number from `rq.battle.backgrounds`, or a mod's background's id (`rq.battle.background`, since 2.76.0). Default: the tileset's. |
 | `traps` *(optional)* | `{shroom?: integer, shock?: integer, alarm?: integer, pit?: integer}` | The weights, 0 to 10, of the kinds a trap draws (`rq.dungeon.set_traps`). Default all 0: every trap is a shock, as in the game. |
 | `groups` *(optional)* | `(integer\|string)[]` | The enemy groups of the random fights and the placed enemies, 1 to 5: the game's numbers or a mod's group ids (`rq.monster.group`). Needed here or in each area. |
 | `bonuses` *(optional)* | `{feats?: integer, enemies?: integer, level_ups?: integer}` | The quest bonuses' goals, 0 to 99 (0 or left out: no such bonus): the achievements found, the placed enemies beaten, the levels gained (`rq.QuestBonus`). |

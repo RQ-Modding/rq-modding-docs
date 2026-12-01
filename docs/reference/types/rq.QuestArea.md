@@ -27,7 +27,7 @@ least. The stock rooms: 1 has 17 spots, 2 has 20 and 2 wide spots, 101 has 19, 1
 | `gold` *(optional)* | `integer` | The area's own gold. |
 | `loot` *(optional)* | `"C"\|"B"\|"A"\|"C+"\|"B+"\|"A+"\|"A++"\|integer` | The area's own loot. |
 | `music` *(optional)* | `integer` | The area's own music. |
-| `background` *(optional)* | `integer` | The area's own fight background. |
+| `background` *(optional)* | `integer\|string` | The area's own fight background: a number or a mod's background's id. |
 | `groups` *(optional)* | `(integer\|string)[]` | The area's own groups. |
 
 ## Used by

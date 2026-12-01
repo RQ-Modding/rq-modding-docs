@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.75.0.
+Loader version 2.76.0.
 
 ## Namespaces
 
@@ -64,6 +64,7 @@ Loader version 2.75.0.
 | [`rq.AinHookCtx`](types/rq.AinHookCtx.md) | What an `rq.ain.hook` callback gets. |
 | [`rq.AinHookOpts`](types/rq.AinHookOpts.md) | What `rq.ain.hook` takes. |
 | [`rq.AreaCtx`](types/rq.AreaCtx.md) | What `rq.dungeon.on_area` gets. |
+| [`rq.BackgroundDef`](types/rq.BackgroundDef.md) | What `rq.battle.background` takes. |
 | [`rq.BagInfo`](types/rq.BagInfo.md) | One enemy in `rq.battle.bags`. |
 | [`rq.BattleActor`](types/rq.BattleActor.md) | The ally whose turn it is, from `rq.battle.actor`. |
 | [`rq.BattleDownCtx`](types/rq.BattleDownCtx.md) | What `rq.battle.on_down` gets. |
@@ -122,7 +123,7 @@ Loader version 2.75.0.
 | [`rq.EncounterInfo`](types/rq.EncounterInfo.md) | What `rq.encounters.info` returns. |
 | [`rq.EquipCtx`](types/rq.EquipCtx.md) | What `rq.item.on_equip` gets. |
 | [`rq.EscapeCtx`](types/rq.EscapeCtx.md) | What `rq.combat.on_escape` gets. |
-| [`rq.FightBackground`](types/rq.FightBackground.md) | One of the game's fight backgrounds. |
+| [`rq.FightBackground`](types/rq.FightBackground.md) | One of the game's fight backgrounds, or a mod's (`rq.battle.background`). |
 | [`rq.FightOpts`](types/rq.FightOpts.md) | What `rq.battle.start` takes. Only `enemies` is needed. |
 | [`rq.FightResult`](types/rq.FightResult.md) | How a fight from `rq.battle.start` ended, its second value. |
 | [`rq.FigureDef`](types/rq.FigureDef.md) | What `rq.dungeon.figure` and `rq.chara.figure` take. |

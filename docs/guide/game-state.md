@@ -672,7 +672,8 @@ Party screen or Quests, and the screen comes back after. Its options:
   ([Enemy groups](monsters.md#enemy-groups)).
 - `boss = true` for the game's boss fight: no escape, 999 actions, the boss music. With it,
   `strong` (the "+" boss) and `double_hp`.
-- `names` per rank, a `background` (a number or a name from `rq.battle.backgrounds()`), `music` (a
+- `names` per rank, a `background` (a number or a name from `rq.battle.backgrounds()`, or the id
+  of a background of the mod's own, made from a 3D file by `rq.battle.background`), `music` (a
   game track or a file in the mod's folder), the `escape` chance and the `gold` it pays.
 
 It returns `"won"`, `"lost"` or `"other"`, and a second value with how it ended (`how`: won, lost,

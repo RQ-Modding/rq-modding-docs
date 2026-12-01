@@ -30,7 +30,7 @@ map = {
 | `gold` *(optional)* | `integer` | The floor's gold, over the map's. |
 | `loot` *(optional)* | `"C"\|"B"\|"A"\|"C+"\|"B+"\|"A+"\|"A++"\|integer` | The floor's loot, over the map's. |
 | `music` *(optional)* | `integer` | The floor's music, over the map's. |
-| `background` *(optional)* | `integer` | The floor's fight background, over the map's. |
+| `background` *(optional)* | `integer\|string` | The floor's fight background, over the map's: a number or a mod's background's id. |
 | `groups` *(optional)* | `(integer\|string)[]` | The floor's groups, over the map's. |
 
 ## Used by
