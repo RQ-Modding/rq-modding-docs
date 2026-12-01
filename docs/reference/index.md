@@ -64,7 +64,10 @@ Loader version 2.76.0.
 | [`rq.AinHookCtx`](types/rq.AinHookCtx.md) | What an `rq.ain.hook` callback gets. |
 | [`rq.AinHookOpts`](types/rq.AinHookOpts.md) | What `rq.ain.hook` takes. |
 | [`rq.AreaCtx`](types/rq.AreaCtx.md) | What `rq.dungeon.on_area` gets. |
+| [`rq.BackgroundColor`](types/rq.BackgroundColor.md) | The colour a mod's background lays over the fight's 3D view (`rq.BackgroundDef`'s `color`), as the game's table of fight backgrounds gives one: a sprite of one colour over the view, under the fight's 2D. |
 | [`rq.BackgroundDef`](types/rq.BackgroundDef.md) | What `rq.battle.background` takes. |
+| [`rq.BackgroundFog`](types/rq.BackgroundFog.md) | The fog of a mod's background (`rq.BackgroundDef`'s `fog`): linear, nothing at `near` and all `color` at `far`, by the distance from the fight's camera. |
+| [`rq.BackgroundLight`](types/rq.BackgroundLight.md) | The fight's sun on a mod's background (`rq.BackgroundDef`'s `light`). Rance Quest draws its 3D unlit, whatever light the game sets, and its own fights stay so. A fight on a background with a `light` or an `ambient` is lit: a side facing the sun takes its colour, a side turned away the ambient, and a side between them a blend (half-Lambert). It lights the monsters and the background's meshes with a lit material (Blender's Principled BSDF); an unlit material (glTF's `KHR_materials_unlit`, as each of the game's backgrounds has, its light baked into its pictures) takes none of it. |
 | [`rq.BagInfo`](types/rq.BagInfo.md) | One enemy in `rq.battle.bags`. |
 | [`rq.BattleActor`](types/rq.BattleActor.md) | The ally whose turn it is, from `rq.battle.actor`. |
 | [`rq.BattleDownCtx`](types/rq.BattleDownCtx.md) | What `rq.battle.on_down` gets. |

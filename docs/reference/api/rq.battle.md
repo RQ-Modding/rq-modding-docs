@@ -882,24 +882,42 @@ row of the game's list of fight backgrounds, its number made from the id (20000 
 save that keeps a fight's background keeps it. `rq.battle.start`'s `background` and a quest
 map's, floor's or area's take the id, and `rq.battle.backgrounds()` lists it with its id.
 
-A fight draws it as it draws the game's backgrounds: by the game's fight camera, light and fog,
-the enemies standing on the ground at 0 m, from 1 m left of the file's origin to 1 m right of it.
-A file's bones and animations are not played: its meshes are drawn as they stand at rest (a note
-in the log). Rance Browser exports each of the game's backgrounds as such a file, for Blender.
+A fight draws it as it draws the game's backgrounds, by the game's fight camera: 0.7 m up, 3.4 m
+south of the middle place (Blender's -Y), looking north (Blender's +Y) and 4.8 degrees down, its
+view 40 degrees high and ending at 50 m. The five enemies stand on the ground at 0 m: the front
+three at 1 m left of the file's origin, on it and 1 m right of it, the back two 0.65 m left and
+right of it and 1 m further north. Rance Quest draws its fights' 3D unlit and with no fog;
+`light` and `ambient` light a fight on the background, `fog` gives it a fog, `color` lays a colour
+over the view, and `replace` draws it in the place of one of the game's backgrounds. These are set
+when the fight makes its 3D, and set again when the player changes Config's 3D settings during it.
+
+The file is checked as a background: a file whose every point lies behind the camera is refused,
+and the log notes each of the five places with no floor within 0.5 m of 0 m under it (a monster
+there stands on air) and the triangles wholly past 50 m, never drawn. A file's bones and
+animations are not played: its meshes are drawn as they stand at rest (a note). Rance Browser
+exports each of the game's backgrounds as such a file, for Blender.
 
 Call it at the mod's top level, or later: the fights after the call fight on it. The mod that
-made an id may call again, which changes its file from the next fight on it. A fight on the
+made an id may call again, which changes its file and the rest from the next fight on it (one
+without `replace` gives the game's background back). A fight on the
 number of a background whose mod is not loaded is fought on the game's Cave background, as the
 game fights on a number it lacks; a quest's area whose background's id no mod makes now is fought
 on its map kind's background (a line in `logs\rqmod.log`).
 
 Raises an error for a `def` that is not a table, an id that is not a text of 1 to 64 bytes, has
-the number of another background or was made by another mod, an unknown field, and a `file` that
-is not a text, outside the mod's folder, missing or larger than 64 MB, or that the game cannot
-draw (with the file's problems). A call that raises an error changes nothing.
+the number of another background or was made by another mod, an unknown field, `light`,
+`ambient`, `fog` or `color` out of their ranges (each named), a `replace` that is not one of the
+game's fight backgrounds or that another background replaces already, and a `file` that is not a
+text, outside the mod's folder, missing or larger than 64 MB, that the game cannot draw (with the
+file's problems) or that lies wholly behind the camera. A call that raises an error changes
+nothing.
 
 ```lua
 rq.battle.background({ id = "mymod:arena", file = "backgrounds/arena.glb" })
+rq.battle.background({ id = "mymod:night", file = "backgrounds/night.glb",
+  light = { color = { 0.5, 0.6, 0.9 } }, ambient = { 0.2, 0.2, 0.3 },
+  fog = { near = 8, far = 35, color = { 0.05, 0.05, 0.12 } },
+  color = { 180, 200, 230, mode = "multiply" } })
 
 rq.spawn(function()
   rq.battle.start({ enemies = { 0, rq.ids.monster.COCKROACH, 0 }, background = "mymod:arena" })
