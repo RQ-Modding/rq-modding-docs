@@ -123,6 +123,20 @@ builds with its walk mesh and its markers as empties (`start.N`, `exit.E`, `spot
 room of your own on it in Blender; the file holds the game's own pictures, so it is for your own
 use, as below, and says so in its properties.
 
+**A fight background of a mod's own.** A file in a folder named `backgrounds`, or any with **Read it
+as a fight background** on the right, opens as a fight background, as RQ MOD reads it for
+[`rq.battle.background`](../reference/api/rq.battle.md#rqbattlebackground). The tab draws it as a
+fight sees it, by the fight's camera in the fight's view of 1024 by 378, with a monster on each of
+the five places the game stands its enemies on (**Monsters**: the Cockroach, or another picked from
+the list) and a ring on each place (**Places**): green where a floor lies under it, red where a
+monster would stand on air. On the right are RQ MOD's errors and notes (the file is refused when the
+fight's camera sees none of it; a note for a place with no floor, for triangles past where the view
+ends at 50 m, for bones and animations, which a background does not play), the five places, then
+the background's light, ambient, fog and colour, drawn as RQ MOD draws them in a fight, and the
+`rq.battle.background` line with them. The game's own backgrounds, seen by the fight's camera, have
+the colour of their row of the game's table laid over the view as a fight lays it (**Its colour**),
+and the monsters too.
+
 **The stock rooms in RQ MOD's skins.** A game room that is one of the stock rooms RQ MOD's skins are
 measured on (each tileset's ten, such as `mapE_news01`) has **In RQ MOD's skins** on the right.
 **Beside it, built by RQ MOD** reads its floor cells, each cell's floor tile and its props as a
@@ -182,6 +196,8 @@ rance-browser.exe --shot 3d shot.png --model rooms\my-hall.json [--map-camera]
 rance-browser.exe --shot 3d shot.png --select mapE_news01 --skin malgrid [--view-only]
 rance-browser.exe --layout-of castle.json --select mapE_news01 [--skin NAME] [--no-props]
 rance-browser.exe --layout-of layouts --all
+rance-browser.exe --check-model backgrounds\my-arena.glb --background [--out report.json]
+rance-browser.exe --shot 3d shot.png --model backgrounds\my-arena.glb --background [--monster none]
 rance-browser.exe my_effect.aff
 rance-browser.exe --help
 ```
@@ -208,7 +224,13 @@ then read as a room; `--export-room` also writes its room for Blender, reads tha
 room's file and ends with 3 when the two differ. `--skin` draws a stock room of RQ MOD's skins beside
 the room RQ MOD builds from its cells in that skin (`own`: its own), `--view-only` saving the two
 side by side. `--layout-of` writes a stock room as a layout, or with a folder and `--all` each of
-the 130. A `.swf` or `.aff` path alone opens that file in the Flash tab, a `.glb` or `.gltf` path
+the 130. With `--background`, `--check-model` reads the file as a fight background (each place with
+a floor under it or not, the notes, the Lua line; 3 when RQ MOD would refuse it), and `--shot 3d`
+draws it by the fight's camera with a monster on each place: `--monster` picks the monster's model
+number (`none` for none; also on one of the game's backgrounds, `--select bgA_00_douk`),
+`--no-places` leaves the rings out, and `--light X,Y,Z[,R,G,B]`, `--ambient R,G,B`,
+`--fog NEAR,FAR,R,G,B` and `--color R,G,B[,MODE[,ALPHA]]` give its look as its Lua line does. A
+`.swf` or `.aff` path alone opens that file in the Flash tab, a `.glb` or `.gltf` path
 that model in the 3D tab, a `.json` path that layout.
 
 ## Other games
