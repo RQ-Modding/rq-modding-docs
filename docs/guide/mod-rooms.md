@@ -147,7 +147,7 @@ The walk mesh is found by its name, so the exporter's other settings change noth
 
 ## 7. Check it in Rance Browser
 
-In Rance Browser's **3D models** tab, **Open a model or room file (.glb, .gltf, .json)...** (or a
+In Rance Browser's **3D models** tab, **Open a model, room or effect file...** (or a
 drop of the file on the window) reads the file as RQ MOD does. A file in a folder named `rooms`, or one with a walk
 mesh, opens as a room. The view draws:
 

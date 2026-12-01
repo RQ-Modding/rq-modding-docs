@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.76.1.
+Loader version 2.77.0.
 
 ## Namespaces
 
@@ -121,6 +121,10 @@ Loader version 2.76.1.
 | [`rq.DungeonArea`](types/rq.DungeonArea.md) | One area of `rq.dungeon.areas()`. |
 | [`rq.DungeonCamera`](types/rq.DungeonCamera.md) | The camera range `rq.dungeon.camera` patches. |
 | [`rq.DungeonInfo`](types/rq.DungeonInfo.md) | Where the party is in a dungeon, from `rq.dungeon.info()`. |
+| [`rq.EffectDef`](types/rq.EffectDef.md) | What `rq.battle.effect` takes. |
+| [`rq.EffectHandle`](types/rq.EffectHandle.md) | A play of a 3D effect (`rq.battle.play_effect`). |
+| [`rq.EffectPlay`](types/rq.EffectPlay.md) | What `rq.battle.play_effect` takes. |
+| [`rq.EffectRow`](types/rq.EffectRow.md) | An effect as `rq.battle.effect` gives it back and `rq.battle.effects()` lists it. |
 | [`rq.ElementCtx`](types/rq.ElementCtx.md) | What `rq.combat.on_element` gets for one physical hit. |
 | [`rq.EncounterCtx`](types/rq.EncounterCtx.md) | What `rq.encounters.on_encounter` callbacks get. |
 | [`rq.EncounterInfo`](types/rq.EncounterInfo.md) | What `rq.encounters.info` returns. |

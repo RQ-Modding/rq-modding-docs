@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rq-modding.github.io/rq-modding-docs/schemas/effect.schema.json",
+  "title": "RQ MOD 3D effect of a mod's own",
+  "description": "A 3D effect of a Rance Quest Magnum mod's own for its fights, made by rq.battle.effect({ id = ..., file = \"effects/sparks.json\" }) and played by rq.battle.play_effect on an enemy, on one of its bones or at a point. Its objects are drawn in the fight's 3D view at 30 frames a second: pictures facing the camera, models and shakes of the camera. The fight is in metres: x to the view's right, y up, z away from the camera; the enemies stand on the ground at 0 m, the front three at x -1, 0 and 1, the back two at x -0.65 and 0.65 and z 1, the camera 3.4 m before the middle one and 0.7 m up. The pictures (PNG) and models (glTF 2.0) it names lie beside it, their paths from its folder. At most 256 KB, 64 objects, 2000 particles together, 64 files, each picture up to 1024 pixels a side and 16 million pixels together.",
+  "type": "object",
+  "required": ["objects"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/object" },
+      "description": "What it draws, each from its first frame up to its end. The effect plays from its objects' first frame to their last end, then ends by itself."
+    }
+  },
+  "$defs": {
+    "frames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600
+    },
+    "xyz": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "minimum": -100, "maximum": 100 },
+        { "type": "number", "minimum": -100, "maximum": 100 },
+        { "type": "number", "minimum": -100, "maximum": 100 }
+      ],
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[x, y, z] in metres, each -100 to 100: x to the view's right, y up, z away from the camera."
+    },
+    "range": {
+      "description": "A number, or [from, to] over each particle's life.",
+      "oneOf": [
+        { "type": "number" },
+        { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+      ]
+    },
+    "file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\:]([^:]*[^/\\\\])?$"
+    },
+    "place": {
+      "description": "A place: [x, y, z] a point of the fight; { \"point\": [x, y, z] } the same; { \"target\": [x, y, z] } that far from the place it plays on (the enemy's place on the ground, or the play's point); { \"bone\": \"name\", \"offset\": [x, y, z] } a bone of the enemy it plays on (\"\": the bone rq.battle.play_effect's bone names, else the enemy's place), with an offset from it (a bone the enemy lacks: its place); { \"random\": metres } that far in a random direction; { \"random_up\": metres } that far in a random direction upwards. A list of up to 3 is added: [{ \"bone\": \"\" }, { \"random\": 0.2 }]. At a point, target and bone places are the point.",
+      "oneOf": [
+        { "$ref": "#/$defs/unit" },
+        { "type": "array", "items": { "$ref": "#/$defs/unit" }, "minItems": 1, "maxItems": 3 }
+      ]
+    },
+    "unit": {
+      "oneOf": [
+        { "$ref": "#/$defs/xyz" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["point"],
+          "properties": { "point": { "$ref": "#/$defs/xyz" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": { "target": { "$ref": "#/$defs/xyz" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bone"],
+          "properties": {
+            "bone": { "type": "string", "maxLength": 64, "description": "A bone's name in the enemy's model, as rq.battle.bones and Rance Browser give them; \"\" the one the play names." },
+            "offset": { "$ref": "#/$defs/xyz" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["random"],
+          "properties": { "random": { "type": "number", "minimum": 0, "maximum": 100 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["random_up"],
+          "properties": { "random_up": { "type": "number", "minimum": 0, "maximum": 100 } }
+        }
+      ]
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "x": { "$ref": "#/$defs/range" },
+        "y": { "$ref": "#/$defs/range" },
+        "z": { "$ref": "#/$defs/range" }
+      }
+    },
+    "orbit_axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "distance"],
+      "properties": {
+        "angle": { "$ref": "#/$defs/range", "description": "Degrees round the axis, -36000 to 36000, a number or [from, to] over each particle's life." },
+        "distance": { "$ref": "#/$defs/range", "description": "Metres from the axis, 0 to 100, a number or [from, to]." }
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": ["frames"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 64, "description": "Its name, in RQ MOD's messages about it." },
+        "kind": {
+          "enum": ["billboard", "model", "shake"],
+          "default": "billboard",
+          "description": "billboard: a picture facing the camera (pictures); model: a glTF file's meshes, unlit, with no bones (model); shake: the fight's camera shaken as the game shakes it, its 3D view only (a shake takes only name, kind and frames: its strength is the game's)."
+        },
+        "frames": {
+          "type": "array",
+          "prefixItems": [{ "$ref": "#/$defs/frames" }, { "$ref": "#/$defs/frames" }],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[first, end]: whole frames at 30 a second, 0 to 3600, the first below the end; drawn from the first up to the end."
+        },
+        "count": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1, "description": "How many particles." },
+        "move": {
+          "enum": ["fixed", "straight", "emitted"],
+          "default": "straight",
+          "description": "fixed: each particle at from; straight: from from to to over the object's frames; emitted: born along from to to over emit's frames, each leaving on its own way at emit's spread."
+        },
+        "from": { "$ref": "#/$defs/place", "description": "Where it starts (default: the place it plays on)." },
+        "to": { "$ref": "#/$defs/place", "description": "Where it goes (default: from). An emitted object needs it." },
+        "ease": { "type": "number", "minimum": -8, "maximum": 8, "default": 1, "description": "How it goes from from to to: 1 evenly, 2 slow then fast, -2 fast then slow, 0 at to all along." },
+        "pictures": {
+          "description": "A billboard's PNG beside the effect file, or a list of 1 to 64 shown in turn (picture_frames each). Its height is its width times the picture's.",
+          "oneOf": [
+            { "$ref": "#/$defs/file" },
+            { "type": "array", "items": { "$ref": "#/$defs/file" }, "minItems": 1, "maxItems": 64 }
+          ]
+        },
+        "picture_frames": { "type": "number", "minimum": 0.01, "maximum": 3600, "default": 1, "description": "How many frames each of the pictures shows." },
+        "model": { "$ref": "#/$defs/file", "description": "A model object's .glb or .gltf beside the effect file: every mesh, unlit, no bones (its animations left out)." },
+        "size": {
+          "description": "A billboard's width in metres, a model's scale (1: as made); 0 to 100, a number or [start, end] over each particle's life. Default 1.",
+          "oneOf": [
+            { "type": "number", "minimum": 0, "maximum": 100 },
+            { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 100 }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "sizes": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 100 },
+          "minItems": 1,
+          "maxItems": 3601,
+          "description": "Sizes frame by frame through each particle's life, in the place of size (the last held)."
+        },
+        "stretch": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 0, "maximum": 100 },
+            { "type": "number", "minimum": 0, "maximum": 100 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[across, up]: the size times them."
+        },
+        "fade_in": { "type": "number", "minimum": 0, "maximum": 3600, "description": "How many frames each particle takes to show." },
+        "fade_out": { "type": "number", "minimum": 0, "maximum": 3600, "description": "How many frames before its end each particle starts to fade." },
+        "turn": { "$ref": "#/$defs/axes", "description": "Its turn round x, y and z in degrees, -36000 to 36000, each a number or [from, to] over each particle's life: { \"y\": [0, 720] }." },
+        "orbit": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "x": { "$ref": "#/$defs/orbit_axis" },
+            "y": { "$ref": "#/$defs/orbit_axis" },
+            "z": { "$ref": "#/$defs/orbit_axis" }
+          },
+          "description": "Its orbit round its way, by axis: { \"y\": { \"angle\": [0, 720], \"distance\": 0.6 } }. A fixed object with an orbit turns round its place."
+        },
+        "arc": { "$ref": "#/$defs/xyz", "description": "How far in metres its way from from to to bows at its middle: [0, 0.6, 0] up. A fixed object with an arc hops on its place." },
+        "blend": { "enum": ["normal", "add"], "default": "normal", "description": "normal, or add: lightens what is behind, as fire and light." },
+        "up": { "enum": ["y", "move", "particle"], "default": "y", "description": "A billboard's up: y, the fight's; move, along from to to; particle, along each particle's own way." },
+        "anchor": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": -1, "maximum": 1 },
+            { "type": "number", "minimum": -1, "maximum": 1 }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A billboard's point on its place, [x, y]: [0, 0] its middle, [0, -1] its bottom's middle."
+        },
+        "emit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frames", "life"],
+          "properties": {
+            "frames": {
+              "type": "array",
+              "prefixItems": [{ "$ref": "#/$defs/frames" }, { "$ref": "#/$defs/frames" }],
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[from, to]: the particles are born evenly from the first to the second."
+            },
+            "life": { "type": "integer", "minimum": 1, "maximum": 3600, "description": "How many frames each particle lives (frames' to and life at most 3600)." },
+            "length": { "type": "number", "minimum": -100, "maximum": 100, "default": 1, "description": "How far each particle goes in its life, in metres." },
+            "spread": {
+              "description": "The angle from the line from from to to at which each particle leaves, in degrees from 0 (along it) to 180 (back), a number or [from, to]. Default [0, 180].",
+              "oneOf": [
+                { "type": "number", "minimum": 0, "maximum": 180 },
+                { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 180 }, "minItems": 2, "maxItems": 2 }
+              ]
+            },
+            "inward": { "type": "boolean", "default": false, "description": "true: each particle comes in to where it is born, not out from it." },
+            "flat": { "type": "boolean", "default": false, "description": "true: the particles leave in the view's plane (x and y) only." }
+          },
+          "description": "An emitted object's births: { \"frames\": [0, 20], \"life\": 12, \"length\": 0.8, \"spread\": [10, 90] }. Only with \"move\": \"emitted\"."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "shake" } }, "required": ["kind"] },
+          "then": { "propertyNames": { "enum": ["name", "kind", "frames"] } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "model" } }, "required": ["kind"] },
+          "then": { "required": ["model"], "not": { "anyOf": [{ "required": ["pictures"] }, { "required": ["picture_frames"] }, { "required": ["up"] }, { "required": ["anchor"] }] } },
+          "else": { "not": { "required": ["model"] } }
+        },
+        {
+          "if": { "not": { "properties": { "kind": { "enum": ["model", "shake"] } }, "required": ["kind"] } },
+          "then": { "required": ["pictures"] }
+        },
+        {
+          "if": { "properties": { "move": { "const": "emitted" } }, "required": ["move"] },
+          "then": { "required": ["to", "emit"] },
+          "else": { "not": { "required": ["emit"] } }
+        }
+      ]
+    }
+  }
+}

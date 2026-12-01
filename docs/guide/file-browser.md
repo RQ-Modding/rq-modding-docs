@@ -93,7 +93,7 @@ and other 3D programs. [Game models in Blender](./game-models) goes through the 
 step by step, and [Learning 3D](./learning-3d) explains the words. Exported models are for your
 own use, as below.
 
-**A model of a mod's own.** Since 1.5.0, **Open a model or room file (.glb, .gltf, .json)...** at the
+**A model of a mod's own.** Since 1.5.0, **Open a model, room or effect file...** at the
 top of the 3D models tab's list, or a file dropped on the window, draws a model a mod ships as RQ MOD reads and
 draws it: what RQ MOD refuses or leaves out, the animation each moment of a fight plays, the game
 monster it is based on beside it, and the Lua lines for a monster, an object's look and the
@@ -137,6 +137,17 @@ the background's light, ambient, fog and colour, drawn as RQ MOD draws them in a
 `rq.battle.background` line with them. The game's own backgrounds, seen by the fight's camera, have
 the colour of their row of the game's table laid over the view as a fight lays it (**Its colour**),
 and the monsters too.
+
+**A 3D effect of a mod's own.** A `.json` whose top level has `objects`, or one in a folder named
+`effects`, opens as an effect file, as RQ MOD reads it for
+[`rq.battle.effect`](../reference/api/rq.battle.md#rqbattleeffect), with its pictures and models
+from its mod's folder. The tab plays it on the monster shown in a fight, as RQ MOD plays it (on the
+Cockroach on the Cave's background, by the fight's camera, when the model shown is no monster). On
+the right are RQ MOD's errors and notes, what the effect holds, a slider over its frames with
+**Play**, **From its start** and **Again**, the bone its places named `""` are on (the model's
+bones, those the file names marked) or **At a point**, and the `rq.battle.effect` and
+`rq.battle.play_effect` lines. `--check-model sparks.json` checks one from the command line and
+`--shot 3d --effect sparks.json --frame 10` draws one ([Animations](./animations#a-3d-effect)).
 
 **The stock rooms in RQ MOD's skins.** A game room that is one of the stock rooms RQ MOD's skins are
 measured on (each tileset's ten, such as `mapE_news01`) has **In RQ MOD's skins** on the right.

@@ -126,7 +126,7 @@ From another file or program, export glTF 2.0 with:
 
 ## 5. Check it in Rance Browser
 
-In Rance Browser's **3D models** tab, **Open a model or room file (.glb, .gltf, .json)...** (or a drop
+In Rance Browser's **3D models** tab, **Open a model, room or effect file...** (or a drop
 of the file on the window) draws the model as the game will, with every animation. On the right:
 
 - what RQ MOD says of the file: each **error** in red (the game would refuse it: what is wrong and

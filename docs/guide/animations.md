@@ -223,6 +223,47 @@ rqmod-aff unpack --game "D:\Games\Rance Quest Magnum" "Data/Flash/Battle/ファ�
 rqmod-aff list --game "D:\Games\Rance Quest Magnum"
 ```
 
+## A 3D effect
+
+A Flash file plays flat over the screen. Since loader 2.77.0 an effect can also be drawn inside the
+fight's 3D, with the monsters: pictures that face the camera, small models and a shake of the
+camera, from a JSON file of the mod's own with its pictures (PNG) and models (glTF) beside it, as
+the docs' schema `effect.schema.json` describes it (its `"$schema"` line gives an editor such as VS
+Code its keys). Each object of the file is drawn from its first frame up to its end, at 30 frames a
+second; its particles stay at a place, go from one place to another or are emitted along the way,
+and a place can be a point of the fight, the enemy's place or one of its bones.
+
+```json
+{
+  "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/effect.schema.json",
+  "objects": [
+    { "name": "sparks", "frames": [0, 30], "count": 40, "move": "emitted",
+      "from": { "bone": "" }, "to": { "bone": "", "offset": [0, 1, 0] },
+      "emit": { "frames": [0, 20], "life": 12, "length": 0.8, "spread": [10, 90] },
+      "pictures": "spark.png", "size": [0.2, 0.05], "fade_out": 6, "blend": "add" }
+  ]
+}
+```
+
+```lua
+rq.battle.effect({ id = "mymod:sparks", file = "effects/sparks.json" })
+
+-- in a fight, from a job: on the enemy at place 2, its places named "" on a bone rq.battle.bones(2) names
+rq.spawn(function()
+  rq.battle.play_effect("mymod:sparks", { on = 2, bone = "B_head", wait = true })
+end)
+```
+
+- `rq.battle.effect` reads and checks the file when it is called, and raises an error naming what
+  is wrong; `logs\rqmod.log` lists every problem.
+- `rq.battle.play_effect` plays it on an enemy (`on`, 1 to 5), which it follows as it moves, or at a
+  point (`at`, in metres: x to the right, y up, z away from the camera). `rq.battle.bones(on)` names
+  the enemy's bones. `wait` holds the job until the effect ends; the handle it returns has
+  `playing()` and `stop()`.
+- Rance Browser's 3D tab opens an effect file (**Open a model, room or effect file...**) and plays it
+  on a monster in a fight, frame by frame, with the Lua lines; `rance-browser --check-model
+  sparks.json` checks it as RQ MOD does.
+
 ## Things to know
 
 - **Keep animations small.** Every frame is a picture: the example's 20 frames of 128 by 128 make 25
