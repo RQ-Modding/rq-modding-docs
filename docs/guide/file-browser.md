@@ -136,7 +136,7 @@ ends at 50 m, for bones and animations, which a background does not play), the f
 the background's light, ambient, fog and colour, drawn as RQ MOD draws them in a fight, and the
 `rq.battle.background` line with them. The game's own backgrounds, seen by the fight's camera, have
 the colour of their row of the game's table laid over the view as a fight lays it (**Its colour**),
-and the monsters too.
+and the monsters too ([A fight background of your own](./fight-backgrounds)).
 
 **A 3D effect of a mod's own.** A `.json` whose top level has `objects`, or one in a folder named
 `effects`, opens as an effect file, as RQ MOD reads it for
@@ -147,7 +147,7 @@ the right are RQ MOD's errors and notes, what the effect holds, a slider over it
 **Play**, **From its start** and **Again**, the bone its places named `""` are on (the model's
 bones, those the file names marked) or **At a point**, and the `rq.battle.effect` and
 `rq.battle.play_effect` lines. `--check-model sparks.json` checks one from the command line and
-`--shot 3d --effect sparks.json --frame 10` draws one ([Animations](./animations#a-3d-effect)).
+`--shot 3d --effect sparks.json --frame 10` draws one ([Effects in a fight](./fight-effects)).
 
 **The stock rooms in RQ MOD's skins.** A game room that is one of the stock rooms RQ MOD's skins are
 measured on (each tileset's ten, such as `mapE_news01`) has **In RQ MOD's skins** on the right.

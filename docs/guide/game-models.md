@@ -186,3 +186,13 @@ A room has no bones and no animations. Its walk mesh is the object `collision`: 
 the Outliner) to see the room. A game room as Rance Browser exports it can be a mod's room since
 2.74.0, and a room changed or made in Blender too ([A room of your own](./mod-rooms)). Rooms are large: **Home** over the
 3D view (**View**, **Frame All**) brings the whole room into view.
+
+## Fight backgrounds
+
+A fight background has no bones and no animations either, and is made for one view: the fight's
+camera, 0.7 m up and 3.4 m south of the middle place, looking north and a little down. Its
+distances are pictures on few triangles and its light is baked into its points' colours and
+pictures, as the game draws a fight unlit. To see it as a fight does, look through a camera in
+the fight camera's place, as the template's fight starter has one. A game background as Rance
+Browser exports it can be a mod's background since 2.76.0, and one changed or made in Blender too
+([A fight background of your own](./fight-backgrounds)).

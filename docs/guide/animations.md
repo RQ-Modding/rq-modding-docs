@@ -264,6 +264,9 @@ end)
   on a monster in a fight, frame by frame, with the Lua lines; `rance-browser --check-model
   sparks.json` checks it as RQ MOD does.
 
+[Effects in a fight](./fight-effects) explains each key of the file, its places, and how to play it
+from a skill of the mod's own.
+
 ## Things to know
 
 - **Keep animations small.** Every frame is a picture: the example's 20 frames of 128 by 128 make 25

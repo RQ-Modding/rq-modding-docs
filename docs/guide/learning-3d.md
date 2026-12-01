@@ -153,7 +153,24 @@ corners and the glow of a lamp cost nothing as the game draws.
 - **In Blender:** a colour attribute (the Object Data tab's **Color Attributes**), painted in
   Vertex Paint mode or baked by Cycles. A material uses it through a **Color Attribute** node.
 - **In a mod:** the room starter keeps its light in the colour attribute `Light`, which each
-  material multiplies by its colour ([A room of your own](./mod-rooms#3-your-room-in-its-place)).
+  material multiplies by its colour ([A room of your own](./mod-rooms#3-your-room-in-its-place)),
+  and the fight starter the same way
+  ([A fight background of your own](./fight-backgrounds#3-your-background-in-its-place)).
+
+## Light, ambient and fog
+
+A **light** shines from one way: a side of a model turned to it is lit, a side turned away is in
+shade. The **ambient** is the light that is everywhere, how bright that shade is. **Fog** fades
+what is far into a colour, as haze does.
+
+- **In the game:** a fight's 3D is drawn unlit and with no fog. Its backgrounds carry their light
+  baked, and the monsters are drawn by their pictures alone.
+- **In Blender:** a Sun lamp lights the scene from its way, and the World's colour lights it
+  everywhere, in Material Preview and Rendered shading.
+- **In a mod:** a fight background of the mod's own can give its fight a light, an ambient and a
+  fog in its Lua line, which light the background and the monsters on it alike
+  ([A fight background of your own](./fight-backgrounds#6-in-the-game)). RQ MOD takes them from the
+  line, not from the file.
 
 ## glTF
 

@@ -67,6 +67,8 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'A model of your own', link: '/guide/mod-models' },
       { text: 'A room of your own', link: '/guide/mod-rooms' },
       { text: 'A dungeon from pieces', link: '/guide/map-editor' },
+      { text: 'A fight background of your own', link: '/guide/fight-backgrounds' },
+      { text: 'Effects in a fight', link: '/guide/fight-effects' },
       { text: 'Replacing music', link: '/guide/music' },
       { text: 'Battle states', link: '/guide/states' },
       { text: 'Combat rules', link: '/guide/combat' },

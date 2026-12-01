@@ -95,4 +95,8 @@ When a mod asks for it, or at low priority.
   marked in the file and checked by the game's rules
   ([A room of your own](guide/mod-rooms.md)); with 2.75.0 rooms of cells built by RQ MOD in the
   looks of the game's own dungeons, or in a skin of the mod's own, drawn in RQ Map Editor, a program
-  of its own in RQ MOD's package ([A dungeon from pieces](guide/map-editor.md)).
+  of its own in RQ MOD's package ([A dungeon from pieces](guide/map-editor.md)). The fifth came with
+  2.76.0 and 2.77.0: fight backgrounds of a mod's own, with their light, fog and colour, from a
+  starter file in the mod template, and 3D effects of a mod's own played in a fight, on a monster,
+  its bones or a point, each opened in Rance Browser first
+  ([A fight background of your own](guide/fight-backgrounds.md), [Effects in a fight](guide/fight-effects.md)).
