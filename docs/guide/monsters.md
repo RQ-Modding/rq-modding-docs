@@ -185,7 +185,8 @@ do not keep it in a save.
 Since loader 2.64.0 a model of a mod's own may have pictures of its own (`textures`), so a monster
 can look different from the game's while the game's keep their look: see
 [One monster only](./model-textures#one-monster-only). A mod's model, with pictures or not, plays
-its base's attack effects and waits for its hits as its base does.
+its base's attack effects and waits for its hits as its base does. Since loader 2.76.0 `effects`
+gives it attack effects of its own: see [A monster's attack effect](./animations#a-monsters-attack-effect).
 
 Since loader 2.73.0 `file` draws a 3D model of the mod's own in the base's place, a glTF file made
 in Blender, and `animations` moves the base's own model with the mod's animations; `motions` and

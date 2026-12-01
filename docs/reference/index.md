@@ -170,6 +170,7 @@ Loader version 2.76.0.
 | [`rq.MapObject`](types/rq.MapObject.md) | An object on the current map, from `rq.dungeon.objects()`. |
 | [`rq.MarkDef`](types/rq.MarkDef.md) | How `rq.battle.set_mark` shows one of the game's marks. |
 | [`rq.ModelDef`](types/rq.ModelDef.md) | What `rq.monster.model` takes. |
+| [`rq.ModelEffects`](types/rq.ModelEffects.md) | A model's own attack effects (`rq.monster.model`'s `effects`): for each attack, the Flash file the game plays as the monster starts it, by its name in the game's folder of monsters' effects, `Data/Flash/Monster/<name>.swf`. It is one of the game's 96 (Rance Browser's Flash tab lists them under Monster, and its 3D tab names a game model's), or a file of the mod's own added under that name with `rq.image.add_flash` before the call. |
 | [`rq.ModelInfo`](types/rq.ModelInfo.md) | A model in the game's model table, as `rq.monster.models` lists it. |
 | [`rq.ModelMotions`](types/rq.ModelMotions.md) | The animations a model of a mod's own file plays in a fight (`rq.monster.model`'s `motions`), each by its name in the file. Each plays from its first frame to its last at the game's 30 frames a second: the idle round and round, the others once. With `animations`, none is needed: a moment with no animation plays the base's own motion. |
 | [`rq.Monster`](types/rq.Monster.md) | A monster's data, as `rq.monster.get` returns it. The names are `rq.chara.get`'s. |

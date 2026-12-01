@@ -186,7 +186,8 @@ rq.monster.edit(rq.ids.monster.COCKROACH, { model = BLUE })
   `textures = { ["*"] = { hue = 90 }, ["hair＆cross.png"] = "textures/hair.png" }`.
 - The game loads such a model apart from its base, so the base and the game's monsters on it keep
   their pictures. It costs a second copy of the model in memory.
-- A mod's model plays its base's attack effects and waits for its hits as its base does.
+- A mod's model plays its base's attack effects and waits for its hits as its base does, unless
+  `effects` names its own ([A monster's attack effect](./animations#a-monsters-attack-effect)).
 
 ## When a change shows
 

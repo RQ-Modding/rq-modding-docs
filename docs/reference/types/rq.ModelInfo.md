@@ -20,6 +20,7 @@ A model in the game's model table, as `rq.monster.models` lists it.
 | `animations` *(optional)* | `string` | For a mod's model given an animations file: the file, as `rq.monster.model` was given it. `poly` stays the base's folder. Since 2.73.0. |
 | `hit` *(optional)* | `integer\|{attack?: integer, big_attack?: integer}` | For a mod's model given a `hit`: a copy of it. Since 2.73.0. |
 | `figure` *(optional)* | `boolean` | True for the party's figure of a mod's own (`rq.dungeon.figure`, `rq.chara.figure`), whose motions 0 and 1 are its idle and walk. Since 2.73.0. |
+| `effects` *(optional)* | [`rq.ModelEffects`](rq.ModelEffects.md) | The attack effects a fight plays for the model: a game model's row of the game's effect table (none listed for a game model with no row, which plays none), a mod's model's own `effects` (none listed for one that plays its base's). Since 2.76.0. |
 
 ## Used by
 

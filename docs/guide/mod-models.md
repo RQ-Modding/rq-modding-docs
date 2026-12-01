@@ -166,7 +166,8 @@ rq.dungeon.figure({ id = "mymod:creature-figure", file = "models/my-model.glb" }
 
 - `base` is the game model whose attack effects, shadow kind and hit timing the monster takes
   (Rance Browser's **Its base**, or `rq.monster.models()`). `scale` (1 for a file), `x`, `y` and `z`
-  place it; `motions` and `hit` are as above.
+  place it; `motions` and `hit` are as above; `effects` gives it attack effects of its own
+  ([A monster's attack effect](./animations#a-monsters-attack-effect)).
 - The file is read and checked at the call. An error names its first problems; `logs\rqmod.log`
   lists every one, with the notes and the animation each moment plays.
 - A monster shows from the next fight that loads it, a look on the cells drawn after the call, and

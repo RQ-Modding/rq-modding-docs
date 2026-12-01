@@ -267,7 +267,7 @@ local SWARM = rq.monster.no("mymod:roaches")
 rq.monster.models() -> rq.ModelInfo[]
 ```
 
-`since 2.40.0` `changed 2.64.0` `changed 2.73.0`
+`since 2.40.0` `changed 2.64.0` `changed 2.73.0` `changed 2.76.0`
 
 Lists the game's model table, with the models mods made after it.
 
@@ -285,13 +285,15 @@ for _, m in ipairs(rq.monster.models()) do rq.log(m.model, m.name, m.scale) end
 
 > Changed in 2.73.0: `file`, `animations` and `hit` on a mod's model; the party's figures of the mods' own, with `figure`.
 
+> Changed in 2.76.0: `effects`.
+
 ### rq.monster.model
 
 ```lua
 rq.monster.model(def) -> integer
 ```
 
-`since 2.40.0` `changed 2.64.0` `changed 2.73.0`
+`since 2.40.0` `changed 2.64.0` `changed 2.73.0` `changed 2.76.0`
 
 Makes a model for a monster's `model` field: a game model at another size, place or look, a game
 model with animations of the mod's own, or a 3D model of the mod's own file.
@@ -336,11 +338,13 @@ one moment must play the file's. Its size and place default to the base's, and `
 given beside it. A call with another file changes the model at its next load.
 
 A mod's model, with textures, a file, animations or neither, plays its base's attack effects and waits for its
-hits as its base does: the game's tables of both know the game's model numbers only. The effect
-table is read for the base's number unless it has a row for the model's own number (a mod may add
-one); the hit timing is the base's unless `hit` gives one. A mod's `rq.ain.hook` on
-`T_BattleEffectDataManager@search` or `戦闘_敵モーション当たり待ち率` sees the number the game then
-uses.
+hits as its base does: the game's tables of both know the game's model numbers only. With
+`effects` it plays its own (`rq.ModelEffects`): the call writes the model's own row of the game's
+effect table, which a fight reads before its base's, and a call again without `effects` takes the
+row back. The row lasts while the game runs and is never in a save; a call in `init.lua`, before
+the game makes its table, has its row written at the table's first look-up. The hit timing is the
+base's unless `hit` gives one. A mod's `rq.ain.hook` on `T_BattleEffectDataManager@search` or
+`戦闘_敵モーション当たり待ち率` sees the number the game then uses.
 
 Raises an error for a `def` that is not a table, an `id` that is not a text, an unknown field, a
 `base` that is not a game model, a `scale` that is not above 0 and at most 50, an offset that is
@@ -353,8 +357,13 @@ without it or naming an animation the file lacks, a needed moment with no animat
 that is not a whole number from 0 to 100; for `animations` that are not a text, beside `file`,
 outside the mod's folder, missing or larger than 64 MB, or that the base's model cannot play (no
 animation, no node that is one of its bones, a bone that changes its size, with the file's
-problems), and animations of which none plays a moment of a fight. A call that raises an error
-changes nothing.
+problems), and animations of which none plays a moment of a fight; for `effects` that are not a
+table, a moment other than `attack` and `big_attack`, an effect that is not a name or
+`{ name, screen = true }`, a name with a folder or an extension, past 80 bytes or naming no Flash
+file (neither the game's nor one added with `rq.image.add_flash`), and a `screen` that is not a
+boolean. In `init.lua` the game has not opened its Flash files yet: a name that is not a file
+added with `rq.image.add_flash` is checked when the row is written, and a wrong one is logged and
+plays none. A call that raises an error changes nothing.
 
 ```lua
 local ROACH_MODEL = 100122  -- rq.monster.get(rq.ids.monster.COCKROACH).model
@@ -374,6 +383,11 @@ rq.monster.define({ id = "mymod:slime", base = rq.ids.monster.COCKROACH, name = 
 -- The Cockroach with a dance of the mod's own as its attack; its idle and damage stay the game's.
 local DANCER = rq.monster.model({ id = "mymod:dancer", base = ROACH_MODEL,
   animations = "models/roach-dance.glb", motions = { attack = "dance" } })
+-- The slime's bite of the mod's own at the monster (made with rqmod-aff build --size 400x400),
+-- and the game's Lesser Dragon's breath over the screen as its big attack.
+rq.image.add_flash("Data/Flash/Monster/mymod_bite.swf", "effects/bite.aff")
+rq.monster.model({ id = "mymod:slime", base = ROACH_MODEL, file = "models/slime.glb",
+  effects = { attack = "mymod_bite", big_attack = { "レッサードラゴン・大", screen = true } } })
 ```
 
 | Parameter | Type | Description |
@@ -387,6 +401,8 @@ local DANCER = rq.monster.model({ id = "mymod:dancer", base = ROACH_MODEL,
 > Changed in 2.64.0: `textures`; the base's attack effects and hit timing.
 
 > Changed in 2.73.0: `file`, `animations`, `motions` and `hit`.
+
+> Changed in 2.76.0: `effects`.
 
 ## Events
 

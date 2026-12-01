@@ -86,7 +86,8 @@ goes into a mod ([Animations](./animations)).
 
 **3D models.** The 3D models tab draws each of the game's models with the game's own renderer:
 its motions at 30 frames a second with the frames the game plays, its bones, a room's walk mesh,
-a monster on a fight background with its shadow and the fight's camera. **Save this frame as
+a monster on a fight background with its shadow and the fight's camera, a monster's attack effects
+(each a button that opens the file in the Flash tab). **Save this frame as
 PNG...** saves the view, and **Export the model as glTF (.glb)...** writes the model for Blender
 and other 3D programs. [Game models in Blender](./game-models) goes through the tab and the export
 step by step, and [Learning 3D](./learning-3d) explains the words. Exported models are for your

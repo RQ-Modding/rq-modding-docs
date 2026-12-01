@@ -190,6 +190,31 @@ rq.skill.define({ id = "mymod:ring_strike", kind = "special", name = "Ring Strik
 The fight plays the ring over the target, as it plays a game skill's effect; make the file 400 by
 400, as above. `on_use` is what the skill does ([Combat rules](./combat#a-skill-of-your-own)).
 
+## A monster's attack effect
+
+A monster's attack plays a Flash file of the game's folder of monsters' effects,
+`Data/Flash/Monster/<name>.swf`, chosen by its model: the Honey Cannon's shot, the dragons' breath.
+A model of the mod's own plays its base's, or its own with `rq.monster.model`'s `effects` (loader
+2.76.0), one for its attack and one for its big attack:
+
+```lua
+rq.image.add_flash("Data/Flash/Monster/mymod_bite.swf", "flash/bite.aff")
+local BITER = rq.monster.model({ id = "mymod:biter", base = 100048,
+  effects = { attack = "mymod_bite", big_attack = { "レッサードラゴン・大", screen = true } } })
+rq.monster.define({ id = "mymod:biter", base = rq.ids.monster.COCKROACH, name = "Biter", model = BITER })
+```
+
+- Each name is a file of that folder, one of the game's 96 or one the mod adds under that name
+  first. Rance Browser's Flash tab lists the game's under Monster, and its 3D tab names the effects of
+  each monster's model, each a button that opens the file.
+- A name alone plays at the monster, over its place from its top left: make the file 400 by 400, as
+  most of the game's are (`--size 400x400`). `{ name, screen = true }` plays over the screen from its
+  top left, as the dragons' big attacks do: make it 1024 by 400. A file of another size is taken,
+  with a line in `logs\rqmod.log`, and drawn off its place.
+- An attack not named plays none: `effects = {}` plays none at all. A call again without `effects`
+  gives the model its base's again.
+- `rq.monster.models()` gives each model's `effects`, the game's and the mods'.
+
 To take one of the game's files apart in another program, `unpack` writes it as a plain SWF, which
 viewers such as JPEXS Free Flash Decompiler open, and `list` names them all:
 
