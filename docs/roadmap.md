@@ -93,4 +93,6 @@ When a mod asks for it, or at low priority.
   ([A model of your own](guide/mod-models.md)). The fourth began with 2.74.0: rooms of a mod's own for
   a quest's map, made in Blender or from a game room as Rance Browser exports it, with their cells
   marked in the file and checked by the game's rules
-  ([A room of your own](guide/mod-rooms.md)).
+  ([A room of your own](guide/mod-rooms.md)); with 2.75.0 rooms of cells built by RQ MOD in the
+  looks of the game's own dungeons, or in a skin of the mod's own, drawn in RQ Map Editor, a program
+  of its own in RQ MOD's package ([A dungeon from pieces](guide/map-editor.md)).

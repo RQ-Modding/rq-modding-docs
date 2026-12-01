@@ -11,6 +11,10 @@ file in the mod's folder, exported from Blender. It holds three things:
 RQ MOD reads the file as it is and checks it by the game's rules. The game then draws the room
 with its own renderer and lights, and walks the party on it as on its own rooms.
 
+A room of cells, as the game's random rooms are, can also be a layout drawn in RQ Map Editor and
+built by RQ MOD in one of the game's looks, with no Blender at all:
+[A dungeon from pieces](./map-editor).
+
 The mod template's room starter holds a small room ready to export, made to be replaced by yours.
 Rance Browser opens the exported file as RQ MOD will read it, with its floor cells and markers. It
 says what RQ MOD refuses and gives the Lua lines. The words are explained in
@@ -281,8 +285,8 @@ MOD's skins** on the right of the 3D tab. **Beside it, built by RQ MOD** reads t
 cells, each cell's floor tile and its props as a layout, and draws the room RQ MOD builds from it
 beside the game's, by one camera: in the room's own skin, or in another picked in the list (one of
 its family keeps its tiles and props, any other its cells alone). **Save the layout (.json)...**
-saves it, to start a room of cells from (RQ Map Editor opens it), and `--layout-of` does it from a
-command line.
+saves it, to start a room of cells from (RQ Map Editor opens it: [A dungeon from
+pieces](./map-editor)), and `--layout-of` does it from a command line.
 
 **A layout's room in Blender.** A layout opens in the same tab (a `.json` with `skin` and `cells`),
 built and checked as RQ MOD builds it, with RQ MOD's errors and notes and its `rq.dungeon.room`

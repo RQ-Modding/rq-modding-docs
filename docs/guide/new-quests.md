@@ -310,7 +310,9 @@ plays on it when its `room` is the room's id. The file holds the room as it is d
 mesh** (the floor the party walks on, never drawn) and its **markers**: the cells the party starts
 on, the exits' warps and the area's objects. [A room of your own](./mod-rooms) goes from the mod
 template's room starter in Blender to the game, through Rance Browser's room view; a game room
-exported by [Rance Browser](file-browser.md) can be one too.
+exported by [Rance Browser](file-browser.md) can be one too. Since 2.75.0 a room can also be a
+layout of cells (`layout` in the place of `file`), built by RQ MOD in the look of one of the game's
+tilesets and drawn in RQ Map Editor: [A dungeon from pieces](./map-editor).
 
 ```lua
 -- rooms/crypt.glb, made in Blender: its walk mesh named walk; its empties start, exit.E,
@@ -365,7 +367,7 @@ QUEST` or `stopping MOD FILE QUEST`.
 The play leaves nothing in the save. The game writes no save while it plays: the quest's autosaves
 at its start and its end and the suspend save are skipped. At its end the quest's number is freed,
 so the money, the items, the EXP and the quests are as they were. RQ Map Editor's **Play** button
-sends it for the room it has open.
+sends it for the room it has open ([A dungeon from pieces](./map-editor#playing-it-in-the-game)).
 
 ## A lever
 

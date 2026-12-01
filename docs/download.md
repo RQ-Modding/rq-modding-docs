@@ -37,7 +37,7 @@ details: where RQ MOD saves, the game's network box, and what to send when somet
 | `mods\` | Empty: put mods here, one folder each. |
 | `xsystem4\rance-browser.exe` | [Rance Browser](guide/file-browser.md), a window over the game's pictures, animations, 3D models, music and sounds. |
 | `xsystem4\rq-scene-editor.exe` | [RQ Scene Editor](guide/scene-editor.md), a window that writes a mod's scene files and plays them in the game. |
-| `xsystem4\rq-map-editor.exe` | RQ Map Editor, a window that draws a mod's rooms of cells for [`rq.dungeon.room`](reference/api/rq.dungeon.md#rqdungeonroom)'s `layout` and checks them as RQ MOD does. |
+| `xsystem4\rq-map-editor.exe` | [RQ Map Editor](guide/map-editor.md), a window that draws a mod's rooms of cells for [`rq.dungeon.room`](reference/api/rq.dungeon.md#rqdungeonroom)'s `layout`, checks them as RQ MOD does and plays them in the game. |
 | `xsystem4\rqmod-aff.exe` | Makes an animation the game plays from PNG frames, and checks a Flash file ([Animations](guide/animations.md)). On the command line. |
 | `xsystem4\api.html` | The API reference, offline. |
 | `lua\rq.lua` | Definitions for mod makers' editors. |

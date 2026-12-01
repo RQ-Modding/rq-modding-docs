@@ -113,7 +113,7 @@ game room in the list gives the line of an area on it: a stock room's `tileset` 
 fixed map's `fixed`. [A room of your own](./mod-rooms) makes one.
 
 **A layout of cells.** A room's layout (`rq.dungeon.room`'s `layout`: a `.json` with `skin` and
-`cells`, as RQ Map Editor writes one) opens the same way, or with **Read it as a layout** on the
+`cells`, as [RQ Map Editor](./map-editor) writes one) opens the same way, or with **Read it as a layout** on the
 right. A copy of RQ MOD's builder builds it from your copy's pictures and props as RQ MOD builds it
 at its call, checks it as RQ MOD does, and the tab draws the room with its cells, markers and Rance.
 On the right are RQ MOD's errors and notes, what the builder made (**The layout**: the skin, the
