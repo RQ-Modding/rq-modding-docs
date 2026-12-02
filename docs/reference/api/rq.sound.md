@@ -22,6 +22,7 @@ rq.sound.stop(h, 500)
 | Name | Summary |
 | --- | --- |
 | [`rq.sound.play`](#rqsoundplay) | Plays a game sound or a sound file from the mod folder. |
+| [`rq.sound.add`](#rqsoundadd) | Gives a sound file of the mod's folder a sound number the game plays as its own. |
 | [`rq.sound.play_flash`](#rqsoundplay_flash) | Plays a sound kept inside a Flash file. |
 | [`rq.sound.flash_info`](#rqsoundflash_info) | Lists the sounds in a Flash file: a mod's file under that key first (`rq.image.add_flash`), as for `play_flash`. |
 | [`rq.sound.stop`](#rqsoundstop) | Stops a sound, at once or with a fade out. |
@@ -55,6 +56,41 @@ local h = rq.sound.play("sfx/hit.wav", { volume = 80 })
 | `handle` | `integer\|nil` | The handle, or nil when the number does not exist or the file is not a sound. |
 
 See also: [`rq.sound.stop`](rq.sound.md#rqsoundstop)
+
+### rq.sound.add
+
+```lua
+rq.sound.add(path) -> integer
+```
+
+`since 2.78.0`
+
+Gives a sound file of the mod's folder a sound number the game plays as its own.
+
+The number, 900000 and up, plays wherever the game takes a sound number: `rq.scene.sound` and
+`jingle`, a choice row's `sound`, a face's beeps (`rq.scene.beeps`), `rq.sound.play`, and the
+game's own calls given it through `rq.ain`. The file is read and checked at the call (WAV, OGG,
+FLAC, Opus or MP3, up to 64 MB), then read at each play as `rq.sound.play` reads a file, kept in
+memory after the first. The same file gives the same number while the game runs; the numbers are
+made again at each start, so a save keeps none (call it from `init.lua`).
+
+Raises an error for a missing file, a path out of the mod folder, a file that is not a sound the
+game can read, or past 4096 files.
+
+Costs: one comparison more for each sound the game asks for by number.
+
+```lua
+local tick = rq.sound.add("sounds/tick.wav")
+rq.scene.sound(tick)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | A path in the mod folder. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer` | The sound number. |
 
 ### rq.sound.play_flash
 

@@ -94,6 +94,7 @@ end)
 | [`rq.scene.world_map`](#rqsceneworld_map) | Shows the game's world map with a place's tag, as a quest's start does (`地図点滅`). |
 | [`rq.scene.clear`](#rqsceneclear) | Clears the scene's pictures (`画面消去`). |
 | [`rq.scene.wait_click`](#rqscenewait_click) | Waits for a click (`キー待ち_クリック`). |
+| [`rq.scene.beeps`](#rqscenebeeps) | Gives a face its beeps: the two sounds the game plays in turn while its lines' letters come in. |
 | [`rq.scene.register_face`](#rqsceneregister_face) | Sets the name plate for one of the game's face numbers (`顔登録`). |
 | [`rq.scene.choice`](#rqscenechoice) | Shows a list of choices and waits until the player picks one. |
 | [`rq.scene.item`](#rqsceneitem) | Shows an item as the game does when a scene hands one over, and waits for a click. |
@@ -809,7 +810,8 @@ rq.scene.sound(no)
 
 Plays a game sound effect by number (`効果音`).
 
-`rq.sound.play` also plays files and returns a handle.
+`rq.sound.play` also plays files and returns a handle. A mod's file plays here by the number
+`rq.sound.add` gives it.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -824,6 +826,8 @@ rq.scene.jingle(no, wait)
 `since 0.18.0`
 
 Plays a jingle (`Ｒ８ジングル`).
+
+A mod's file plays here by the number `rq.sound.add` gives it.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -890,6 +894,54 @@ Waits for a click (`キー待ち_クリック`).
 | Returns | Type | Description |
 | --- | --- | --- |
 | `result` | `any` | What the game's command returns. |
+
+### rq.scene.beeps
+
+```lua
+rq.scene.beeps(face, beeps)
+```
+
+`since 2.78.0`
+
+Gives a face its beeps: the two sounds the game plays in turn while its lines' letters come in.
+
+The game plays them for the letters inside quotes and brackets (`「」`, `（）`, `『』` and the
+others), at most one per wait, unless Config's message speed is at its fastest. Each of its own
+faces has its pair (Rance's 915 and 916; most faces 901 and 902 at 70 ms), and so does a mod's
+face from `rq.image.add`, which gets the game's 901 and 902 until a mod gives it others.
+
+`face` is any face's CG number: a mod's own picture, or one of the game's faces given other
+beeps, as a voice pack would. `beeps` is:
+
+- a game face's number, such as `2310`: that face's beeps, as the game gives them;
+- `{ sounds = { 903, 904 }, wait = 140 }`: two sounds played in turn (one plays for both), each the
+  game's sound number or a mod's file from `rq.sound.add`, and the wait in ms before the next beep
+  (one for both, or `{ 140, 70 }` one for each; default 70);
+- `false`: no beeps;
+- `nil`: the game's own again.
+
+A face keeps its beeps while the game runs, in every scene, the game's own scenes too; the last
+mod's call for a face wins, with a line in `logs\rqmod.log` when it takes another mod's place.
+One line can have its own with `rq.SceneTextOpts`' `beeps`, and a scene file's cast entry with its
+`beeps`.
+
+Raises an error for a face that is no CG number, a number that is no face of the game's, a sound
+the game does not have, more than two sounds, or a wait under 0 or over 2000.
+
+Costs: nothing until a mod gives beeps; then a Lua call each time a line's frame opens (a line,
+not a letter).
+
+```lua
+local face = rq.image.add("mira-face", "faces/mira.png")
+local tick = rq.sound.add("sounds/tick.wav")
+rq.scene.beeps(face, { sounds = { tick }, wait = 90 })
+rq.scene.beeps(2310, 2000)  -- this game face sounds as Rance's
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `face` | `integer` | The face's CG number. |
+| `beeps` | `integer\|false\|` [`rq.SceneBeeps`](../types/rq.SceneBeeps.md) `\|nil` | Its beeps: a game face's number, two sounds and their waits, `false` for none, or `nil` for the game's own. |
 
 ### rq.scene.register_face
 

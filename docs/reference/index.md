@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.77.0.
+Loader version 2.78.0.
 
 ## Namespaces
 
@@ -237,6 +237,7 @@ Loader version 2.77.0.
 | [`rq.SaveMod`](types/rq.SaveMod.md) | A mod, as a profile records it. |
 | [`rq.SaveProfile`](types/rq.SaveProfile.md) | A save profile, from `rq.saves.list`. |
 | [`rq.SaveSummary`](types/rq.SaveSummary.md) | What a profile's save holds, read from its file. |
+| [`rq.SceneBeeps`](types/rq.SceneBeeps.md) | A face's beeps of a mod's own: the sounds the game plays in turn while a line's letters come in. |
 | [`rq.SceneChoice`](types/rq.SceneChoice.md) | One row of `rq.scene.choice`. |
 | [`rq.SceneCtx`](types/rq.SceneCtx.md) | What a scene file's function gets first (`rq.scene.functions`). |
 | [`rq.SceneFile`](types/rq.SceneFile.md) | A scene file from `rq.scene.file`. Pass it to `rq.scene.play`, `once` or `start`, or call it with a scene's `s` in a scene that plays already. |

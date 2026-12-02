@@ -36,6 +36,29 @@ end)
 coroutine of its own and returns at once; `rq.scene.once(flag, fn)` plays it once per save. The
 [reference](../reference/api/rq.scene.md) lists every call of `s`.
 
+### Beeps
+
+While a line's letters come in, the game plays two little sounds in turn for the letters inside
+quotes and brackets (`"`, `“ ”`, `( )` and the Japanese ones), at most one per wait, unless the
+player has Config's message speed at its fastest. Each face of the game has its pair (Rance's
+915 and 916; most faces 901 and 902, 70 ms apart), and a picture of the mod's gets 901 and 902.
+`rq.scene.beeps` (since loader 2.78.0) gives a face others: a sound file of the mod's
+(`rq.sound.add` gives it a number the game plays as its own), the game's sounds, another face's
+pair, or none.
+
+```lua
+local mira = rq.image.add("mira-face", "faces/mira.png")
+local tick = rq.sound.add("sounds/tick.wav")
+rq.scene.beeps(mira, { sounds = { tick }, wait = 90 })   -- one sound, every 90 ms at most
+rq.scene.beeps(2310, 2000)                               -- this game face sounds as Rance's
+```
+
+`sounds` holds one or two sounds, played in turn, and `wait` the time before the next beep, one for
+both or `{ 140, 70 }` one for each. A face keeps its beeps while the game runs, in the game's own
+scenes too, so a voice pack is a list of these calls in `init.lua`; `nil` gives the face the game's
+own again. One line can have its own with `{ beeps = ... }` in its options, and a scene file's cast
+entry with its `beeps` ([The cast](#the-cast)).
+
 ## A scene as a file
 
 Set `loader` to `2.60.0` in `mod.json`. A scene file goes in the mod's folder, by convention
@@ -94,7 +117,7 @@ beside it. One step per object.
 | `set` | `{ "set": { "wallpaper": 5510, "background": 5280 } }` | Several layers at once (`wallpaper`, `background`, `portrait`, `mini`, `cg`), with an `effect`. |
 | `black`, `white`, `clear` | `{ "black": true, "time": 800 }` | The screen to black or white, or cleared. |
 | `flash`, `shake`, `shake_face`, `shake_portrait` | `{ "shake": true }` | A flash, or a shake (`mode`). |
-| `music`, `sound`, `jingle` | `{ "music": 93 }` | Music by number (`effect`, `time` for its fade), until the scene ends: then the track before it comes back. A sound, a jingle (`wait`). |
+| `music`, `sound`, `jingle` | `{ "music": 93 }` | Music by number (`effect`, `time` for its fade), until the scene ends: then the track before it comes back. A sound, a jingle (`wait`): the game's by its number, or a sound file of the mod's by its path, `{ "sound": "sounds/door.ogg" }` (WAV, OGG, FLAC, Opus or MP3; since RQ MOD 2.78.0). |
 | `wait_click` | `{ "wait_click": true }` | Waits for a click. |
 | `world_map` | `{ "world_map": 1 }` | The game's world map with a place's tag, as a quest's start shows it: a place of the game's (1 to 40; 1 is Cidade), or a point of the mod's own, `{ "x": 640, "y": 300, "name": "Our Camp" }`. A click goes on, and the pictures and the message window are cleared after it. Since RQ MOD 2.62.0. |
 | `choice` | [Choices](#choices) | The game's choice menu. |
@@ -121,14 +144,16 @@ waiting for a click, the way the game writes a long line:
 ### The cast
 
 `cast` gives faces names, so a line reads `{ "say": "mira", ... }`. Each name has a `face` (a CG
-number or a picture path) and optionally a `name`, shown on the name plate. A character's other
-looks are more names:
+number or a picture path), and optionally a `name`, shown on the name plate, and its lines'
+`beeps` ([Beeps](#beeps), since RQ MOD 2.78.0: a game face's number, `false`, or `sounds` and
+`wait`, a sound by its number or by its path in the mod's folder). A character's other looks are
+more names:
 
 ```json
 "cast": {
   "pluepet": { "face": 2816 },
-  "mira": { "face": "faces/mira.png", "name": "Mira" },
-  "mira_angry": { "face": "faces/mira_angry.png", "name": "Mira" }
+  "mira": { "face": "faces/mira.png", "name": "Mira", "beeps": { "sounds": ["sounds/tick.wav"], "wait": 90 } },
+  "mira_angry": { "face": "faces/mira_angry.png", "name": "Mira", "beeps": { "sounds": ["sounds/tick.wav"], "wait": 60 } }
 }
 ```
 
@@ -148,7 +173,7 @@ under a key of the mod, so each picture takes one of the 256 mod images.
 ```
 
 A row has a `text`, and optionally a `comment` (shown in the game's comment window), `r`, `g`, `b`
-(its color), a `sound`, an `id`, an `if` (the row shows only when the condition holds), and where it
+(its color), a `sound` (a number or a sound file's path), an `id`, an `if` (the row shows only when the condition holds), and where it
 goes: its own `steps` (then the scene goes on after the choice), a `goto`, or an `end`. A row that is
 only a text has no way of its own: the scene goes on. `"-"` is a separator line. `into` keeps the
 pick's id in a variable; a row's id is its place in the list, from 1, unless it has one. The menu

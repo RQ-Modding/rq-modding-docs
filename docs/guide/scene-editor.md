@@ -63,9 +63,10 @@ Space shows the next page, a choice waits for a click on a row, an `if` asks whi
 music and sounds play. A mod's function is passed by and named under the stage. Escape stops it.
 
 A line makes the game's little sounds as its letters come in, as in the game: each face of the
-game has its own pair, and a picture of the mod's gets the game's default pair. They sound only
-inside quotes (`"`, `“ ”`, `( )` and the Japanese ones), so a line written without quotes is
-silent, and narration makes none.
+game has its own pair, and a picture of the mod's gets the game's default pair, unless its cast
+entry has **Beeps** of its own ([Cast and file](#cast-and-file)). They sound only inside quotes
+(`"`, `“ ”`, `( )` and the Japanese ones), so a line written without quotes is silent, and
+narration makes none.
 
 ## Faces, pictures, music and sounds
 
@@ -78,6 +79,11 @@ hundreds, and the pictures in the mod's folder. Search by a number or a name; a 
 as...** puts another face into the cast with a name. The scene CGs, the game's event pictures with
 its adult scenes among them, show only after **Show the scene CGs**. A track or a sound plays with
 **▶** before you pick it.
+
+A sound, a jingle and a choice's row also take a sound file of the mod's: type its path in the mod's
+folder (`sounds/door.ogg`; WAV, OGG, FLAC, Opus or MP3) in the place of a number. Its length shows
+under the field and **▶** plays it; in the game RQ MOD gives it a sound number of its own as the
+scene plays (since RQ MOD 2.78.0).
 
 The pictures, the music and the font come from your copy of the game; the editor carries none.
 
@@ -102,8 +108,11 @@ A `goto` picks one of the file's labels, and a label renamed takes the go-tos to
 
 ![Cast and file: the cast, the values for Play, and the mod's functions the file calls](/scene-editor/cast.png)
 
-The second tab of the steps. **Cast**: each entry's face, name plate and the lines that use it; a
-renamed entry takes those lines with it. **Values for Play**: each `{name}` of the file, with the
+The second tab of the steps. **Cast**: each entry's face, name plate, beeps and the lines that use
+it; a renamed entry takes those lines with it. **Beeps** are the sounds its lines make as their
+letters come in: the face's own (shown under the list), another face's of the game, one or two
+sounds of its own (each the game's number or a file of the mod's) with the wait after each, or none.
+Play from here plays them (since RQ MOD 2.78.0). **Values for Play**: each `{name}` of the file, with the
 value Play gives it (as a mod's `vars` would) and its type (a text, a number, true or false, or none),
 and the choice or call that sets it in the scene; the stage shows the value too. **The mod's
 functions this file calls**, each with where it is called and, with the game running, whether the mod

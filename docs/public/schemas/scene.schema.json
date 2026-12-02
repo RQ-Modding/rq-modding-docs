@@ -18,7 +18,7 @@
     },
     "cast": {
       "type": "object",
-      "description": "Names for faces, used by say and think in place of a number: each a face and its name plate. A character's other looks are more names.",
+      "description": "Names for faces, used by say and think in place of a number: each a face, its name plate and its beeps. A character's other looks are more names.",
       "propertyNames": { "$ref": "#/$defs/name" },
       "additionalProperties": { "$ref": "#/$defs/castEntry" }
     },
@@ -39,6 +39,48 @@
       "type": "string",
       "pattern": "^(?![/\\\\])(?!.*\\.\\.)[^:]*\\.(png|PNG|jpg|JPG|jpeg|JPEG|webp|WEBP|gif|GIF)$",
       "description": "A picture in the mod's folder, such as \"faces/mira.png\". A GIF or an animated WebP moves."
+    },
+    "soundPath": {
+      "type": "string",
+      "pattern": "^(?![/\\\\])(?!.*\\.\\.)[^:]*\\.([Ww][Aa][Vv]|[Oo][Gg][Gg]|[Ff][Ll][Aa][Cc]|[Oo][Pp][Uu][Ss]|[Mm][Pp]3)$",
+      "description": "A sound file in the mod's folder, such as \"sounds/tick.wav\": WAV, OGG, FLAC, Opus or MP3. It plays by the number rq.sound.add gives it."
+    },
+    "sound": {
+      "anyOf": [
+        { "type": "integer", "minimum": 0, "description": "A sound number of the game, or one from rq.sound.add." },
+        { "$ref": "#/$defs/soundPath" }
+      ]
+    },
+    "beeps": {
+      "description": "A face's beeps, the sounds the game plays in turn while a line's letters come in: a game face's number (that face's beeps), false (none), or two sounds and their waits.",
+      "anyOf": [
+        { "type": "integer", "minimum": 1, "description": "A game face's CG number: its beeps, as the game gives them." },
+        { "const": false, "description": "No beeps." },
+        {
+          "type": "object",
+          "required": ["sounds"],
+          "additionalProperties": false,
+          "properties": {
+            "sounds": {
+              "type": "array", "minItems": 1, "maxItems": 2,
+              "items": {
+                "anyOf": [
+                  { "type": "integer", "minimum": 1 },
+                  { "$ref": "#/$defs/soundPath" }
+                ]
+              },
+              "description": "One or two sounds, played in turn (one plays for both)."
+            },
+            "wait": {
+              "anyOf": [
+                { "type": "integer", "minimum": 0, "maximum": 2000 },
+                { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "integer", "minimum": 0, "maximum": 2000 } }
+              ],
+              "description": "The time in ms before the next beep: one for both, or one for each sound. Default 70."
+            }
+          }
+        }
+      ]
     },
     "picture": {
       "anyOf": [
@@ -65,7 +107,8 @@
           ],
           "description": "The face: a CG number or a picture in the mod's folder."
         },
-        "name": { "type": "string", "description": "The name plate. Default: the game's name for that face; none for a picture of the mod." }
+        "name": { "type": "string", "description": "The name plate. Default: the game's name for that face; none for a picture of the mod." },
+        "beeps": { "$ref": "#/$defs/beeps", "description": "The beeps of this name's lines, in the place of the face's. Default: the face's (a mod's picture has the game's 901 and 902)." }
       }
     },
     "text": {
@@ -199,7 +242,7 @@
             "r": { "type": "integer", "minimum": 0, "maximum": 255 },
             "g": { "type": "integer", "minimum": 0, "maximum": 255 },
             "b": { "type": "integer", "minimum": 0, "maximum": 255 },
-            "sound": { "type": "integer", "minimum": 0 },
+            "sound": { "$ref": "#/$defs/sound", "description": "A sound the row plays when picked." },
             "if": { "$ref": "#/$defs/condition", "description": "The row shows only when this holds." },
             "steps": { "$ref": "#/$defs/steps", "description": "Played when the row is picked; then the scene goes on after the choice." },
             "goto": { "$ref": "#/$defs/name", "description": "A label to go to when the row is picked." },
@@ -381,15 +424,15 @@
       }
     },
     "step_sound": {
-      "description": "Plays a sound effect of the game.",
+      "description": "Plays a sound effect: the game's, or a file of the mod's.",
       "type": "object", "required": ["sound"], "additionalProperties": false,
-      "properties": { "sound": { "type": "integer", "minimum": 0 } }
+      "properties": { "sound": { "$ref": "#/$defs/sound" } }
     },
     "step_jingle": {
       "description": "Plays a jingle.",
       "type": "object", "required": ["jingle"], "additionalProperties": false,
       "properties": {
-        "jingle": { "type": "integer", "minimum": 0 },
+        "jingle": { "$ref": "#/$defs/sound" },
         "wait": { "type": "boolean", "description": "true waits for its end. Default false." }
       }
     },
