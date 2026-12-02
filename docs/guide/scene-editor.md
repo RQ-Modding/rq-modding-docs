@@ -8,7 +8,8 @@ running game.
 
 It came with RQ MOD 2.62.1, a program with
 [a repository of its own](https://github.com/RQ-Modding/rq-scene-editor) that RQ MOD's package
-carries. Its version (1.0.0 in 2.62.1) shows at the bottom left of its window.
+carries. Its version (1.0.0 in 2.62.1, 1.0.1 in 2.63.0, 1.1.0 in 2.77.0) shows at the bottom left of
+its window.
 
 ![A line selected: the stage shows the speaker's face, the name plate and the page as the game lays them out, with the value given to {item}](/scene-editor/line.png)
 
@@ -35,10 +36,33 @@ sets another size.
 | Part | What it holds |
 | --- | --- |
 | Top bar | The mod, the file, Save, Undo, Redo; **▶ Play**, **▶ From here** and **■ Stop**, with the game's state beside them; the look, Copandon (dark) or Parchment (light) |
-| Scenes, at the left | The mod's scene files (every `.json` under `scenes`, and any other scene file in the mod's folder), each with its count of problems; **+ New scene**; the open file's labels |
+| Scenes, at the left | The mod's scene files (every `.json` under `scenes`, and any other scene file in the mod's folder), each with its count of problems; **+ New scene** and **+ New from a game scene...**; the open file's labels |
 | Steps, in the middle | The steps as a list, a branch's steps folded under it; **Cast and file** is the second tab |
 | The step, at the right | The stage at the selected step, the step's fields, and its JSON, folded |
 | The bottom panel | **Problems**, **Game log** and **Find**, folded to their tabs while the file has no problem |
+
+## A scene from one of the game's
+
+**+ New from a game scene...**, under **+ New scene**, starts a file from one of Rance Quest's 1,323
+scenes (since 1.1.0). Search for it by its name in the game's code, which is Japanese (`カオル` for
+Kaoru's scenes; Rance Browser's Events tab finds a scene by its speakers and its English text, and
+shows its name), pick it, and name the file. The editor writes it into the mod's `scenes` folder
+(`game-scene-0883.json` unless you name it) and opens it.
+
+![New from a game scene: the game's scenes whose name has カオル, one of them picked](/scene-editor/from-game.png)
+
+It is the file Rance Browser's **Export as a scene file...** writes ([Looking through the game's
+files](./file-browser)): the scene's pages as lines with their faces in the cast, its pictures,
+music and sounds, its choices with what each answer does, a test the scene files know as that
+condition, and any other test as a value under **Values for Play**, so that Play from here and Play
+in the game go the way you pick. What a scene file cannot do is a note with the game's code, and a
+call of the game's a `cmd` step; read them before you play the file in the game, as some of the
+game's calls change the save.
+
+![A game scene made into a file: its first note, then its pages with the game's faces](/scene-editor/from-game-made.png)
+
+Its first note says what it is: the game's text, for your own use, to learn how the game writes a
+scene or to rewrite it into your own. A mod you share holds your own words.
 
 ## Steps
 
@@ -112,7 +136,11 @@ The second tab of the steps. **Cast**: each entry's face, name plate, beeps and 
 it; a renamed entry takes those lines with it. **Beeps** are the sounds its lines make as their
 letters come in: the face's own (shown under the list), another face's of the game, one or two
 sounds of its own (each the game's number or a file of the mod's) with the wait after each, or none.
-Play from here plays them (since RQ MOD 2.78.0). **Values for Play**: each `{name}` of the file, with the
+Play from here plays them (since RQ MOD 2.78.0).
+
+![A cast entry's Beeps: a sound file of the mod's and one of the game's sounds, with the wait after each](/scene-editor/beeps.png)
+
+**Values for Play**: each `{name}` of the file, with the
 value Play gives it (as a mod's `vars` would) and its type (a text, a number, true or false, or none),
 and the choice or call that sets it in the scene; the stage shows the value too. **The mod's
 functions this file calls**, each with where it is called and, with the game running, whether the mod

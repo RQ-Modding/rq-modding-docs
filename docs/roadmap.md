@@ -68,15 +68,19 @@ When a mod asks for it, or at low priority.
   plays each, and saves them. Since 2.55.1 it also opens Rance VI and other System 4 games for the
   wiki, and since 2.63.0 (Rance Browser 1.2.0) it plays a Flash file as the game does, checks it by
   the engine's rules and opens one from disk, and draws the game's 3D models with their motions.
-  Later: the pictures and music the installed mods put in place, the game's text, and Escape to
-  close a dropdown.
+  Since 2.77.0 (Rance Browser 1.5.0) it shows the game's tables, read from its code (monsters, items,
+  skills, characters, quests, enemy groups and more), and Rance Quest's scenes, each written as a
+  scene file to start from. Later: the pictures and music the installed mods put in place, the other
+  games' scenes, and Escape to close a dropdown.
 - **Scenes as files, and a scene editor.** Scenes written as JSON files, played by a mod or from
   outside the game (`rqmod-ctl playscene`), came in 2.60.0 ([Scenes](guide/scenes.md#a-scene-as-a-file)).
   RQ Scene Editor, a program of its own in RQ MOD's package since 2.62.1, writes them, checks them
   with the game's checker and plays them in the running game ([The scene
   editor](guide/scene-editor.md)); 2.61.0 and 2.62.0 added what it needs from the game: a start at
-  any step, the file's values, which step plays, and the world map.
-  Maybe later: a tab in Rance Browser to look through the game's own dialogue events.
+  any step, the file's values, which step plays, and the world map. Since 2.77.0 (RQ Scene Editor
+  1.1.0) a scene starts from one of the game's own, as Rance Browser's Events tab shows them, and
+  since 2.78.0 a face speaks with beeps of the mod's own, also from its sound files
+  ([Beeps](guide/scenes.md#beeps)).
 - **3D models in Blender (ongoing).** Worked on over time, each step with a guide
   for people new to 3D: the game's models and animations shown in the browser and exported to glTF for
   Blender; a mod's own textures on the game's models; a mod's own models and animations, read from the

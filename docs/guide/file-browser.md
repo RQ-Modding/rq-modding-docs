@@ -1,14 +1,15 @@
 # Looking through the game's files
 
 Rance Browser (`rance-browser.exe`) is a window over the game's own files: its pictures, Flash
-files, music, sounds, 3D models and their textures, and the names `rq.ids` gives. Find what you
-want to change, read its number, copy the Lua line that replaces or plays it, and save the file to
-look at or draw over.
+files, music, sounds, 3D models and their textures, the names `rq.ids` gives, the game's tables and
+its scenes. Find what you want to change, read its number, copy the Lua line that replaces or plays
+it, and save the file to look at or draw over; read how the game writes a monster, an item or a
+scene before you write your own.
 
 It came with loader 2.43.0 as RQ Browser (`rq-browser.exe`). Since 2.55.1 it is Rance Browser, a
 program with [a repository of its own](https://github.com/RQ-Modding/rance-browser) that RQ MOD's
 package carries; its version (1.0.0 in loader 2.55.1, 1.2.0 in 2.63.0, 1.3.0 in 2.64.0, 1.4.0 in 2.65.3, 1.5.0 in
-2.73.0) shows in its title bar.
+2.73.0, with the Data and Events tabs since 2.77.0) shows in its title bar.
 
 ![The CGs tab: Rance's face, CG 2000, with its details and the Lua line that replaces it](/browser/cgs.png)
 
@@ -44,6 +45,8 @@ rance-browser.exe --scale 1.25
 | 3D models | The 647 models (monsters and the party's figures, dungeon rooms, fight backgrounds, the map's props), drawn as the game draws them, with their motions; each exported as a `.glb` for Blender; a PNG or colours tried on a texture, its UV map | `rq.monster.model({ id = ..., base = model })`, `rq.image.texture(path, "textures/name.png")`, `rq.battle.start({ ..., background = ... })`, `rq.dungeon.place("custom", x, z, { look = ... })` |
 | 3D textures | The 5,351 textures of the 3D models: characters, map rooms, backgrounds | `rq.image.texture(path, "textures/name.png")` |
 | Names | Every `rq.ids` list, with each name's key and the game's picture for it | `rq.ids.chara.RANCE` and so on |
+| Data | The game's tables: its monsters, items, skills, characters, faces, lines, quests, enemy groups, trivia and music, read from its code, its fight backgrounds, rooms and map objects, and every function of its code with its calls | None: a cell that names a picture, a track or a 3D model opens it in its tab |
+| Events | The game's 1,323 scenes, read from its code: each page with the speaker's face, name plate and lines, the pictures, music and sounds, the choices and the tests around them | None: **Export as a scene file...** writes one as a [scene file](./scenes#a-scene-as-a-file) |
 
 Each Lua line has a **Copy** button. The paths in it are examples: put your file where the path
 says, in your mod's folder, or change the path.
@@ -172,6 +175,63 @@ and **Open in the 3D tab** to that model with the monster's own motions.
 
 ![The Names tab: the characters with their faces](/browser/names.png)
 
+**The game's tables.** Since 1.5.0 the Data tab lists the game's tables at the left, under the file
+that holds each: the game's `Data` files (its fight backgrounds, rooms, map objects and billboards),
+its 3D monsters with their motions (`MonsterInfo.txt`), and the tables in its code
+(`RanceQuest.ain`). Rance Quest keeps most of its data as code, a call for each monster, item,
+skill, character or quest, and the browser reads each call as a row, its arguments as the columns,
+under English names: Monsters (with their 3D models), Monster lines, Items (with their pictures and
+prices), the six kinds of Skills, Characters, Character names, Faces, Character lines, Quests,
+Quest texts, Enemy groups, Trivia, the tracks its code plays and their names, and the backgrounds,
+event CGs and standing pictures its scenes show. A monster's, an item's, a skill's, a character's or a quest's
+number and name are the ones `rq.ids` gives, so a row is the thing a mod's calls name. The code is
+read when the tab first opens, in a fraction of a second.
+
+The search box over the table finds a text in any cell; a click on a column's title sorts by it (a
+second the other way, a third back to the file's order). The row picked shows whole on the right,
+with its pictures larger. A cell that names a CG, a track or a 3D model shows its picture beside it,
+in blue, and a click opens it in its tab. **Save the table (.tsv)...** saves the rows shown, in the
+order shown, for a spreadsheet or a wiki, and **Save all the tables...** saves each one.
+
+**All functions**, under the tables, lists each function of the game's code with how often it is
+called, most first. One picked is a table of its calls: a row a call, a column a parameter as the
+code names it, the number of the block it is in (`if (no == 348)`) and the function it is called
+from. It reads any part of the game the tables above leave out, in the code's own names, which are
+Japanese.
+
+![The Data tab: Rance Quest's monsters, read from its code, with their models](/browser/data.png)
+
+**The game's scenes.** Since 1.5.0 the Events tab lists Rance Quest's 1,323 scenes, each function of
+its code that opens the message window, by its name's first part (`カオル` > `出会い`) with its count
+of pages. The search above the list finds a scene's name, a speaker by the name plate ("Kaoru"), and
+every line of text that has the words, with its scene and page; a line picked opens its scene at
+that page.
+
+A scene shows its steps as the game runs them: each page with its number, the speaker's face and
+name plate and the lines as the game breaks them; the pictures it puts up, each with its thumbnail,
+a click opening it in the CGs tab; the music and sounds, with **▶**; a choice's rows; and the game's
+other calls, its tests, loops and switches around them as the code writes them, in the code's
+names. What the browser cannot read shows as a `code` line, never as a guess. Above the steps are
+the scene's source file, its pages and lines, and the functions that start it (**Started by**), a
+click opening one that is itself a scene. **Copy the scene as text** copies it.
+
+![The Events tab: a scene's pages with the speakers' faces, name plates and lines](/browser/events.png)
+
+**A game scene as a scene file.** **Export as a scene file...** writes the scene as a [scene
+file](./scenes#a-scene-as-a-file) of RQ MOD's, to learn how the game writes one, or to start one of
+your own from it: put it in your mod's `scenes` folder and open it in the [scene
+editor](./scene-editor), whose **New from a game scene...** writes the same file. Its pages are
+`say`, `think` and `narrate` steps with their faces in the file's cast; its pictures, music and
+sounds keep their numbers; a choice keeps its rows and what the game does on each answer. A test on
+the party, an item, a cleared quest or a chance becomes that [condition](./scenes#conditions), and
+any other test a value that **Play** can give (`game_value_1`), so you pick its way; a text the
+code works out becomes a `{value}`. A call of the game's becomes a `cmd` step, and what a scene file
+cannot do a note with the game's code, to read before you play the file. Every one of the 1,323
+passes RQ MOD's checker.
+
+The file's first note says what it is: the game's text, with its faces and pictures by number, for
+your own use, to learn from or rewrite. A mod you share holds your own words.
+
 ## Saving
 
 - **Save as PNG** (pictures, Flash pictures, textures) or **Save as OGG** (music and sounds, the file
@@ -185,9 +245,11 @@ and **Open in the 3D tab** to that model with the monster's own motions.
   **Save the UV map...** by a texture under **Its textures**.
 - **Export the room for Blender (.glb)...** for a layout, and **Save the layout (.json)...** for a
   stock room in RQ MOD's skins.
+- **Save the table (.tsv)...** and **Save all the tables...** in the Data tab, **Copy the scene as
+  text** and **Export as a scene file...** in the Events tab.
 
-The game's files belong to AliceSoft. Keep the saved copies for your own work, and share only what
-you made.
+The game's files, its text and its scenes belong to AliceSoft. Keep the saved copies for your own
+work, and share only what you made.
 
 ## From a script
 
@@ -210,16 +272,27 @@ rance-browser.exe --layout-of castle.json --select mapE_news01 [--skin NAME] [--
 rance-browser.exe --layout-of layouts --all
 rance-browser.exe --check-model backgrounds\my-arena.glb --background [--out report.json]
 rance-browser.exe --shot 3d shot.png --model backgrounds\my-arena.glb --background [--monster none]
+rance-browser.exe --table list
+rance-browser.exe --table Monsters --out monsters.tsv
+rance-browser.exe --shot data shot.png --select Monsters [--search Dragon]
+rance-browser.exe --scene list
+rance-browser.exe --scene カオル／出会い [--out kaoru.txt]
+rance-browser.exe --shot events shot.png --select カオル／出会い
+rance-browser.exe --export-scene カオル／出会い --out kaoru.json
+rance-browser.exe --export-scenes game-scenes
 rance-browser.exe my_effect.aff
 rance-browser.exe --help
 ```
 
 `--check` opens every archive, decodes some of each kind, reads every track's loop and every
 sound, checks every Flash file and plays it to its end, draws every 3D model and plays every
-motion, and prints a report in JSON; it ends with 0 when all went well. `--shot` saves one tab
-(`cgs`, `flash`, `music`, `sounds`, `3d`, `textures` or `names`) as a PNG, with `--select` choosing
-the number, row or kind shown (in the Flash tab also a file's name; in the 3D tab a model's folder,
-`Kind/folder` such as `Etc/takarabako`, or a model number such as 100122), `--grid` the pictures'
+motion, reads every table and every scene, and prints a report in JSON; it ends with 0 when all went
+well. `--shot` saves one tab (`cgs`, `flash`, `music`, `sounds`, `3d`, `textures`, `names`, `data`
+or `events`) as a PNG, with `--select` choosing the number, row or kind shown (in the Flash tab also
+a file's name; in the 3D tab a model's folder, `Kind/folder` such as `Etc/takarabako`, or a model
+number such as 100122; in the Data tab a table by its name or title, with `--search` keeping the
+rows that have a text; in the Events tab a scene by its name, or with `--search` the first line
+found), `--grid` the pictures'
 grid, `--frame` a Flash file's frame or a motion's, `--file` a Flash file from disk, `--size WxH`
 the picture's size and `--scale` the layout's (1 unless given). In the 3D tab, `--motion` picks a
 MOT of the model's folder (or `none`), `--bones` and `--walk` draw the skeleton and the walk mesh,
@@ -241,9 +314,14 @@ a floor under it or not, the notes, the Lua line; 3 when RQ MOD would refuse it)
 draws it by the fight's camera with a monster on each place: `--monster` picks the monster's model
 number (`none` for none; also on one of the game's backgrounds, `--select bgA_00_douk`),
 `--no-places` leaves the rings out, and `--light X,Y,Z[,R,G,B]`, `--ambient R,G,B`,
-`--fog NEAR,FAR,R,G,B` and `--color R,G,B[,MODE[,ALPHA]]` give its look as its Lua line does. A
-`.swf` or `.aff` path alone opens that file in the Flash tab, a `.glb` or `.gltf` path
-that model in the 3D tab, a `.json` path that layout.
+`--fog NEAR,FAR,R,G,B` and `--color R,G,B[,MODE[,ALPHA]]` give its look as its Lua line does.
+`--table NAME --out FILE.tsv` saves one of the Data tab's tables, by its name or title, as TSV in
+UTF-8 (`--table list` lists them, `--table functions` every function of the code with its calls).
+`--scene NAME` prints a scene as text, as **Copy the scene as text** copies it (`--scene list`, a
+line a scene). `--export-scene NAME` writes a scene as a scene file, as **Export as a scene file...**
+does, and `--export-scenes DIR` writes every one into the folder as `game-scene-NNNN.json`, with a
+`scenes.tsv` naming them. A `.swf` or `.aff` path alone opens that file in the Flash tab, a `.glb`
+or `.gltf` path that model in the 3D tab, a `.json` path that layout.
 
 ## Other games
 
@@ -252,4 +330,8 @@ writers: **Open another game...** at the bottom picks one. Rance VI - Collapse o
 Rance, Rance 01, Rance 02 and Rance 03 are tested, each with English labels for its CG groups; the
 others open marked "not tested". There the Names tab and the Lua lines are gone, since RQ MOD's
 calls work in Rance Quest Magnum only, and other tabs appear when a game has those files (Rance VI's
-dungeon textures, Rance 03's voices). Its README lists the games and what each shows.
+dungeon textures, Rance 03's voices). The Data tab shows each game's own tables (Rance VI's
+characters, enemies and their actions; Rance 01's and 03's monsters, items, skills, music and more,
+whose names also label their CGs, music and voices in the other tabs) and every game's **All
+functions**; the Events tab is Rance Quest's alone for now. Its README lists the games and what each
+shows.

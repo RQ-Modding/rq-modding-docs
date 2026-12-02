@@ -14,6 +14,9 @@ Both play the same way: over the current screen (the hub, a quest's map, the cas
 clicks, with the game's read flags (skip mode passes only lines the player has read). Faces,
 backgrounds and music are the game's CG and music numbers; [Rance Browser](file-browser.md) shows
 them with their numbers. A face can also be a picture of the mod's own ([Pictures](pictures.md)).
+Rance Browser's Events tab also shows each of the game's own scenes as the game writes it, and
+writes one as a scene file, as the scene editor's **New from a game scene...** does: a way to learn
+how the game builds a scene, or to start one of your own.
 
 ## A scene in Lua
 
