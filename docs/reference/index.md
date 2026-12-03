@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.78.0.
+Loader version 2.79.0.
 
 ## Namespaces
 
@@ -19,7 +19,7 @@ Loader version 2.78.0.
 | [`rq.debug`](api/rq.debug.md) | Adds rows to the engine's F3 debug menu. |
 | [`rq.dungeon`](api/rq.dungeon.md) | Reads and changes the dungeon: the map, the player's place, objects on it, and the camera. |
 | [`rq.encounters`](api/rq.encounters.md) | Random fights on a quest's map. |
-| [`rq.game`](api/rq.game.md) | The player's money and charisma, as the system bar shows them. |
+| [`rq.game`](api/rq.game.md) | The player's money and charisma, as the system bar shows them, the game's mode, and a game of a mod's own (`own`, `owner`, `on_new_game`). |
 | [`rq.gamebutton`](api/rq.gamebutton.md) | Buttons of mods in the game's own menus, made by the game itself. |
 | [`rq.hud`](api/rq.hud.md) | Draws text, boxes and CGs over the game, and reads clicks on them. |
 | [`rq.ids`](api/rq.ids.md) | The game's numbers by name: characters, items, monsters, quests, skills, and the small lists the game names (classes, states, races, character types, elements, item kinds, skill targets). |
@@ -193,6 +193,7 @@ Loader version 2.78.0.
 | [`rq.MusicOpts`](types/rq.MusicOpts.md) | How `rq.music.replace` and `ctx:file` play a file. |
 | [`rq.MusicPageOpts`](types/rq.MusicPageOpts.md) | What `rq.music.page` takes. |
 | [`rq.MusicPlayCtx`](types/rq.MusicPlayCtx.md) | What `rq.music.on_play` gets: a track the game is about to play. |
+| [`rq.NewGameCtx`](types/rq.NewGameCtx.md) | What an `rq.game.on_new_game` callback gets. |
 | [`rq.NewThisRun`](types/rq.NewThisRun.md) | What `rq.quests.new_this_run` returns. |
 | [`rq.ObjectCtx`](types/rq.ObjectCtx.md) | What an `rq.dungeon.on_object` function gets. |
 | [`rq.Offer`](types/rq.Offer.md) | A row `rq.chara.on_offer` adds to the skill buy list. |
@@ -200,6 +201,8 @@ Loader version 2.78.0.
 | [`rq.OfferRow`](types/rq.OfferRow.md) | A row of the skill buy list, from `rq.chara.offers`. |
 | [`rq.OrbMember`](types/rq.OrbMember.md) | A roster member, from `rq.orb.roster`. |
 | [`rq.OrderUnit`](types/rq.OrderUnit.md) | One unit of a fight, as `rq.battle.on_order` lists it. |
+| [`rq.OwnGame`](types/rq.OwnGame.md) | What `rq.game.own` takes. |
+| [`rq.OwnGameStart`](types/rq.OwnGameStart.md) | A mod's new game, from `rq.game.own`'s `start`. |
 | [`rq.PartyMember`](types/rq.PartyMember.md) | A recruited character, from `rq.party.roster`. |
 | [`rq.PhysicalCtx`](types/rq.PhysicalCtx.md) | What `rq.combat.on_physical` gets for one physical hit. |
 | [`rq.PlayFlashOpts`](types/rq.PlayFlashOpts.md) | Options for `rq.image.play_flash`: the sprite's (`rq.SpriteOpts`, such as `x`, `y`, `z`, `scale`, `attach` and `sound`) and the play's. |

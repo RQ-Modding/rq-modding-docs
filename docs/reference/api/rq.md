@@ -45,7 +45,7 @@ end)
 | [`rq.debug`](rq.debug.md) | Adds rows to the engine's F3 debug menu. |
 | [`rq.dungeon`](rq.dungeon.md) | Reads and changes the dungeon: the map, the player's place, objects on it, and the camera. |
 | [`rq.encounters`](rq.encounters.md) | Random fights on a quest's map. |
-| [`rq.game`](rq.game.md) | The player's money and charisma, as the system bar shows them. |
+| [`rq.game`](rq.game.md) | The player's money and charisma, as the system bar shows them, the game's mode, and a game of a mod's own (`own`, `owner`, `on_new_game`). |
 | [`rq.gamebutton`](rq.gamebutton.md) | Buttons of mods in the game's own menus, made by the game itself. |
 | [`rq.hud`](rq.hud.md) | Draws text, boxes and CGs over the game, and reads clicks on them. |
 | [`rq.ids`](rq.ids.md) | The game's numbers by name: characters, items, monsters, quests, skills, and the small lists the game names (classes, states, races, character types, elements, item kinds, skill targets). |

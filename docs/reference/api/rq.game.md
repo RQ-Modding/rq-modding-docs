@@ -1,11 +1,12 @@
 # rq.game
 
-`since 2.33.0`
+`since 2.33.0` `changed 2.79.0`
 
-The player's money and charisma, as the system bar shows them.
+The player's money and charisma, as the system bar shows them, the game's mode, and a game of a
+mod's own (`own`, `owner`, `on_new_game`).
 
-Every call that changes a value redraws the system bar. Not at the top level of a mod: the game is
-not running yet.
+Every call that changes a value redraws the system bar. Not at the top level of a mod, where the
+game is not running yet; `own` is the one call made only there.
 
 ```lua
 --- Money and charisma for every level a character gains
@@ -27,6 +28,8 @@ end)
 | [`rq.game.set_charisma`](#rqgameset_charisma) | Sets the charisma rank, and its points when given. |
 | [`rq.game.mode`](#rqgamemode) | Returns the game's mode: Classic or TADA. |
 | [`rq.game.set_mode`](#rqgameset_mode) | Sets the game's mode, as the choice at the support menu does. It stays in the save. |
+| [`rq.game.own`](#rqgameown) | Makes the game the mod's own: its new game in the place of the game's prologue, and none of the game's own quests opened by its story. |
+| [`rq.game.owner`](#rqgameowner) | Returns the mod that made the game its own (`rq.game.own`). |
 
 ### rq.game.gold
 
@@ -200,3 +203,105 @@ rq.game.set_mode("classic")
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `mode` | `"classic"\|"tada"` | The mode. |
+
+### rq.game.own
+
+```lua
+rq.game.own(spec)
+```
+
+`since 2.79.0`
+
+Makes the game the mod's own: its new game in the place of the game's prologue, and none of the
+game's own quests opened by its story.
+
+A new game is the title's START with no autosave. There the game's prologue would run quest 25,
+the Epiphany Cave; with this switch the mod's `start` runs instead: its party, gold and items, the
+castle, then `rq.game.on_new_game`'s callbacks, then its first quest, or its scene and the hub, or
+the hub. A save the player loads is played as it is.
+
+The game opens its quests 1 to 301 by its story: each quest's clear, each visit to the quest list
+and each load write them. With the switch, none of them opens but those `keep` names; a quest a
+save has already opened stays open. A mod's own quests (`rq.quests.define`) are the mod's, and
+`rq.quests.set_state` and `unlock` still open any quest, a game one too.
+
+One mod at a time makes the game its own. Call it at the top level of `init.lua`, so the game's
+first start already runs under it; calling it again from the same mod replaces the switch. It
+costs nothing to a game without it: the hooks are placed by this call.
+
+Raises an error for a call outside the top level of a mod's `init.lua`, a second mod's call
+(naming both), an unknown key, a `start` with both `quest` and `scene`, a party of none or more
+than five or with a character twice, a value of the wrong kind, or a `keep` number outside 1 to
+301. What the start names is looked up at the new game: a character, an item or a quest no mod
+defines, or a scene file RQ MOD refuses, is left out with a line in `rqmod.log`.
+
+```lua
+--- init.lua
+rq.chara.define({ id = "edo:hana", name = "Hana", class = 1 })
+rq.quests.define({ id = "edo:arrival", name = "Arrival", run = function()
+  return rq.scene.play(rq.scene.file("scenes/arrival.json"))
+end })
+rq.game.own({
+  start = { party = { "edo:hana" }, gold = 500, quest = "edo:arrival" },
+})
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `spec` | [`rq.OwnGame`](../types/rq.OwnGame.md) | The switch. |
+
+See also: [`rq.game.on_new_game`](rq.game.md#rqgameon_new_game)
+
+### rq.game.owner
+
+```lua
+rq.game.owner() -> string|nil
+```
+
+`since 2.79.0`
+
+Returns the mod that made the game its own (`rq.game.own`).
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `mod` | `string\|nil` | The mod's id, or nil when no mod did. |
+
+## Events
+
+| Name | Summary |
+| --- | --- |
+| [`rq.game.on_new_game`](#rqgameon_new_game) | Runs a function when the player starts a new game. |
+
+### rq.game.on_new_game
+
+```lua
+rq.game.on_new_game(fn) -> fun()
+```
+
+`since 2.79.0`
+
+Runs a function when the player starts a new game.
+
+A new game is the title's START with no autosave. The callback runs once, after the game made the
+new game's state (its party, quests and gold) and before its first quest, the prologue; under
+`rq.game.own`, after the owner's party, gold and items. A game loaded from a save is not a new
+game. Callbacks run in the order they were added; one that raises an error is logged, and the next
+still runs.
+
+Raises an error for a value that is not a function.
+
+```lua
+rq.game.on_new_game(function(ctx)
+  rq.item.give("mymod:starter-ring")
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fn` | `fun(ctx:` [`rq.NewGameCtx`](../types/rq.NewGameCtx.md) `)` | The callback. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `remove` | `fun()` | Removes the callback. |
+
+See also: [`rq.game.own`](rq.game.md#rqgameown)
