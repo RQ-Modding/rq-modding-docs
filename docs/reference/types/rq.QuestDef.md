@@ -9,7 +9,7 @@ What `rq.quests.define` takes: a quest of the mod's own, with a map or with none
 | `id` | `string` | The quest's id, such as "mymod:lotion", 1 to 64 bytes. The calls that take a quest number take it. |
 | `name` | `string` | The name the list shows, 1 to 40 characters. |
 | `text` *(optional)* | `string\|string[]` | The quest's text, up to 5 lines: a list of lines, or one text with line breaks. Default none. |
-| `place` *(optional)* | `string` | Where it takes place, up to 100 characters. Default "". |
+| `place` *(optional)* | `string` | Where it takes place, up to 100 characters; a place's id (`rq.world.place`) shows the place's name (since 2.81.0). Default "". |
 | `fights` *(optional)* | `boolean` | The quest has fights: the list's battle mark (the game's kind 2). false (the default) shows no mark (kind 3, a story or a menu). Not with `map`, which has its own mark. |
 | `main` *(optional)* | `boolean` | A main quest, in the list's main tab. false (the default) is a side quest. |
 | `difficulty` *(optional)* | `integer` | The difficulty, 0 to 999, before the world's addition (+2 per world after the first, when not 0). Default 0. |

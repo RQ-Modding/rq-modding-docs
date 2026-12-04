@@ -54,6 +54,10 @@ The story can also live in a scene file, with the quest's end written in it: see
 An error in `run` is written to the log and gives the quest up. `q` holds the quest's `id`, its
 number `no`, its `tries` (this one included) and `clears`, and `first` while it was never cleared.
 
+`place` is the text the quest list shows under "[Quest Location]". Since loader 2.81.0 it can be
+the id of a place the mod made with `rq.world.place`: the list shows the place's name, and the
+quest list can open with only that place's quests. See [Places and the hub](places.md).
+
 A cleared quest stays in the list and can be taken again. A quest with no fights gives its fame on
 its first clear only; one with `fights = true` gives half of it again after each clear, as the
 game's quests do.

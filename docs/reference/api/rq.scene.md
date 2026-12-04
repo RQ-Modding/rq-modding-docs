@@ -841,7 +841,7 @@ A mod's file plays here by the number `rq.sound.add` gives it.
 rq.scene.world_map(place, y, name)
 ```
 
-`since 2.62.0`
+`since 2.62.0` `changed 2.81.0`
 
 Shows the game's world map with a place's tag, as a quest's start does (`地図点滅`).
 
@@ -851,16 +851,18 @@ screen goes black, with the pictures and the message box cleared, so the scene s
 pictures after it.
 
 `place` is one of the game's places, 1 to 40, each with the name and the point the game gives it
-(1 is Cidade). With `y` and `name`, the first value is instead the x of a point of the mod's own on
-the game's 1024 by 768 screen, and `name` is the text on its tag. The tag opens to the right of a
-point left of x 512, and to the left of one right of it.
+(1 is Cidade), or the id of a place a mod made with `rq.world.place`. With `y` and `name`, the
+first value is instead the x of a point of the mod's own on the game's 1024 by 768 screen, and
+`name` is the text on its tag. The tag opens to the right of a point left of x 512, and to the left
+of one right of it.
 
-Raises an error for a place out of 1 to 40, or a point whose x or y is not a whole number or
-whose name is not a text.
+Raises an error for a place out of 1 to 40, an id no mod's place has, or a point whose x or y is
+not a whole number or whose name is not a text.
 
 ```lua
 rq.scene.play(function(s)
   s.world_map(1)                    -- the game's Cidade
+  s.world_map("mymod:harbour")      -- a place made with rq.world.place
   s.world_map(640, 300, "Our Camp") -- a point of the mod's own
   s.background(5280)
 end)
@@ -868,9 +870,11 @@ end)
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `place` | `integer` | A place of the game's, 1 to 40; with `y` and `name`, a point's x, 0 to 1023. |
+| `place` | `integer\|string` | A place of the game's, 1 to 40, or a place's id; with `y` and `name`, a point's x, 0 to 1023. |
 | `y` *(optional)* | `integer` | The point's y, 0 to 767. |
 | `name` *(optional)* | `string` | The name on the point's tag. |
+
+> Changed in 2.81.0: A place's id.
 
 ### rq.scene.credits
 

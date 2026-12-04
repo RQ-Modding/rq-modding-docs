@@ -37,6 +37,8 @@ end)
 | [`rq.quests.unlock`](#rqquestsunlock) | Makes a locked quest available. |
 | [`rq.quests.current`](#rqquestscurrent) | Returns the quest being played. |
 | [`rq.quests.start`](#rqquestsstart) | Starts a quest through the game's own flow, with no click on the quest list. |
+| [`rq.quests.list_filter`](#rqquestslist_filter) | Sets which quests the game's quest list shows, for the calling mod. |
+| [`rq.quests.show_list`](#rqquestsshow_list) | Opens the game's quest list, with only some quests in it if asked. |
 | [`rq.quests.new_this_run`](#rqquestsnew_this_run) | Returns what the victory screen will show as new. |
 | [`rq.quests.can_take`](#rqquestscan_take) | Returns whether a quest can be taken now: the game's `クエスト_有効`, which lights the quest list's Take button. |
 | [`rq.quests.refresh`](#rqquestsrefresh) | Draws the quest list again, with the chosen quest's buttons as the game draws them. |
@@ -136,7 +138,7 @@ Returns the quest being played.
 rq.quests.start(no)
 ```
 
-`since 0.23.0` `changed 2.41.0`
+`since 0.23.0` `changed 2.41.0` `changed 2.81.0`
 
 Starts a quest through the game's own flow, with no click on the quest list.
 
@@ -145,10 +147,13 @@ once the quest started. Any join dialog or scene of the quest plays as usual, an
 it autosaves and counts as a try. A locked quest starts too, including the game's debug entries
 (quest 10 goes straight back to town).
 
+It starts from the hub, the quest list, Frostbuy, the castle or the Party screen (each leaves for
+the quest list as its quest tab does). The Party screen leaves only when the party has one
+character or more; with none, the game says so and the quest does not start (the log says why).
+
 Raises an error for a value that is not a whole number, an unknown quest, a quest this party cannot
-take, while a quest runs or another is starting, and on any screen but the hub or the quest list.
-The game can still refuse after that with its own message, at 2500 items or more or when its Alice
-event is due.
+take, while a quest runs or another is starting, and on any other screen. The game can still
+refuse after that with its own message, at 2500 items or more or when its Alice event is due.
 
 ```lua
 if rq.ui.get().screen == "hub" then rq.quests.start(126) end
@@ -159,6 +164,72 @@ if rq.ui.get().screen == "hub" then rq.quests.start(126) end
 | `no` | `integer\|string` | The quest number, or the id of a quest a mod defined. |
 
 > Changed in 2.41.0: Takes a mod's quest's id.
+
+> Changed in 2.81.0: From Frostbuy, the castle and the Party screen too.
+
+### rq.quests.list_filter
+
+```lua
+rq.quests.list_filter(fn)
+```
+
+`since 2.81.0`
+
+Sets which quests the game's quest list shows, for the calling mod.
+
+The game makes the list each time it opens and each time its tab, sort or storage changes; for
+each quest it would show (open or cleared, in the list or in the Quest Storage), `fn` is asked,
+and a quest it answers `false` for is left out, also from the count at the top ("Clear"). Each
+mod's filter is asked in turn; a quest any of them leaves out is not shown. Call it again to change
+the mod's filter, and with nil to take it away; on the list, the list is made again at once. An
+error in `fn` is logged once and the quest is shown. The quests stay what they are: only the list
+leaves them out.
+
+Raises an error for a value that is not a function or nil.
+
+```lua
+-- only the quests of the place the party is in
+rq.quests.list_filter(function(ctx)
+  return ctx.place == current_place or ctx.id == nil
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fn` | `fun(ctx:` [`rq.QuestListCtx`](../types/rq.QuestListCtx.md) `): boolean\|nil` | Asked for each quest; false leaves it out. nil takes the mod's filter away. |
+
+See also: [`rq.quests.show_list`](rq.quests.md#rqquestsshow_list)
+
+### rq.quests.show_list
+
+```lua
+rq.quests.show_list(opts)
+```
+
+`since 2.81.0`
+
+Opens the game's quest list, with only some quests in it if asked.
+
+From the hub, Frostbuy, the castle or the Party screen it leaves for the list as the quest tab does
+(the Party screen only with one character or more in the party); on the list it makes the list
+again. `place` and `filter` hold while this list shows, beside the mods' `rq.quests.list_filter`;
+the next time the list opens it is whole. The player takes a quest from it as from any list.
+
+Raises an error for a bad option, before a save is loaded, while a quest runs, while the list is
+opening already, and on any other screen.
+
+```lua
+rq.uikit.travel_map({ on_pick = function(place, map)
+  map.close()
+  rq.quests.show_list({ place = place.id })
+end })
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opts` *(optional)* | [`rq.QuestListOpts`](../types/rq.QuestListOpts.md) | Which quests. Default: the list as the game makes it. |
+
+See also: [`rq.quests.list_filter`](rq.quests.md#rqquestslist_filter)
 
 ### rq.quests.new_this_run
 

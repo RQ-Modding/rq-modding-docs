@@ -69,7 +69,8 @@ scene or to rewrite it into your own. A mod you share holds your own words.
 **+ Add step** puts a step of any kind after the selected one, and the **+** that shows between two
 rows puts one there. Drag a row to move it, also into a branch or out of one. Each kind has fields
 of its own: a line's speaker and pages, a picture's number with **Pick...**, an effect or a shake
-by its name, a place of the world map. What you type shows in the list and on the stage at once,
+by its name, a place of the world map (one of the game's, a mod's place by its id or a point of
+the mod's own). What you type shows in the list and on the stage at once,
 and one Ctrl+Z takes back a field's whole change. An optional field left empty is taken out of the
 file, so the game's default applies. **JSON**, under the fields, shows the step as the file holds
 it and takes a change by hand.

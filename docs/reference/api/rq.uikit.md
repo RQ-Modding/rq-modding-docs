@@ -107,6 +107,7 @@ end)
 | [`rq.uikit.item_window`](#rquikititem_window) | Draws the game's Quest Storage window holding item tiles, and returns whether it is still open. |
 | [`rq.uikit.section`](#rquikitsection) | Draws a heading in the quest panel's look, with an optional box under it. |
 | [`rq.uikit.balloon`](#rquikitballoon) | Draws text in Frostbuy's speech balloon. |
+| [`rq.uikit.travel_map`](#rquikittravel_map) | Opens the game's world map with places to pick, as a map to travel on. |
 | [`rq.uikit.options`](#rquikitoptions) | Draws the game's choice menu as a widget: its green base, grey rows, separators and a text panel at the top, laid out as the game lays out the menu. It is not modal and does not wait: it returns the picked row's id on the update it is clicked. Use it inside a page; `rq.ui.choose` opens the game's own menu instead. |
 | [`rq.uikit.item_data`](#rquikititem_data) | Reads an item instance's row data from the game: its name, level line, stats line, icon, rank, kind, lock, price, place, the classes that may equip it, and whether the game lets it go. |
 | [`rq.uikit.item_refresh`](#rquikititem_refresh) | Makes item rows and lists read an instance again on their next update. |
@@ -1412,6 +1413,57 @@ rq.uikit.balloon("Over here!", { x = 600, y = 200, w = 260, tail_x = 200 })
 | `y` | `integer` | The body's top edge. |
 | `w` | `integer` | The body's width. |
 | `h` | `integer` | The body's height, without the tail. |
+
+### rq.uikit.travel_map
+
+```lua
+rq.uikit.travel_map(spec) -> rq.TravelMap
+```
+
+`since 2.81.0`
+
+Opens the game's world map with places to pick, as a map to travel on.
+
+The map is the game's, as its scenes show it: CG 5530 over the screen and each place's tag, the
+game's Flash tag (`場所名札左向き` or `右向き`), its bottom corner on the place and its name in it,
+as `rq.scene.world_map` shows one. The tag under the mouse or the keys' cursor plays the game's
+light over it; a click picks the place (`on_pick`). The map takes the mouse and the keys from the
+game while it shows; every mod's `rq.uikit` widgets under it take nothing and are not listed for
+agents, and what the mods draw on the HUD (not on its top layer) is hidden. Esc, the right button
+and its close button close it, and so does a change of screen. Its picture and tags are the calling
+mod's sprites (`rq.sprite`), at z 8001 and 8002: over the hub and the bottom bar, under the game's
+fades, dialogs and choice menus. The names, the title and the close button are the HUD's top layer.
+Made at the call, it shows until it closes: call it from a button or a callback, not every update.
+One travel map shows at a time. For agents the map is `map-travel`, each place `place-<id>` with
+`selected` on the current one, and the close button `button-close-travel-map`, in `rq.ui.get`.
+
+Raises an error for a bad field, a place no mod made, more than 32 places, a picture that cannot
+show, or while another travel map is open.
+
+```lua
+rq.world.place({ id = "mymod:harbour", name = "Old Harbour", x = 300, y = 420 })
+rq.world.place({ id = "mymod:peak", name = "Frost Peak", x = 812, y = 180 })
+rq.on_frame(function()
+  if rq.ui.get().screen ~= "hub" then return end
+  if rq.uikit.button("Travel", { x = 880, y = 70, w = 120 }) then
+    rq.uikit.travel_map({ title = "Where to?", current = "mymod:harbour",
+      on_pick = function(place, map)
+        map.close()
+        rq.quests.show_list({ place = place.id })
+      end })
+  end
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `spec` *(optional)* | [`rq.TravelMapSpec`](../types/rq.TravelMapSpec.md) | The places, the picture and the callbacks. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `map` | [`rq.TravelMap`](../types/rq.TravelMap.md) | The map, to close it or ask whether it is open. |
+
+See also: [`rq.world.place`](rq.world.md#rqworldplace)
 
 ### rq.uikit.options
 

@@ -12,7 +12,8 @@ A quest's data as the quest list shows it, from `rq.quests.get`.
 | `main` | `boolean` | A main quest: the list's main tab. false for a side quest. Since 2.41.0. |
 | `name` | `string` | The name. |
 | `description` | `string[]` | The quest's text, one entry per line, up to 5; empty lines at the end are left out. |
-| `place` | `string` | Where it takes place (`発生場所`, `rq.Quest.map`). |
+| `place` | `string` | Where it takes place (`発生場所`, `rq.Quest.map`): a place's name when a mod gave a place's id. |
+| `place_id` *(optional)* | `string` | The id of the place a mod gave it (`rq.world.place`), when its place is one; nil otherwise. Since 2.81.0. |
 | `special` | `string` | The text of its special condition, "" when it has none now. |
 | `state` | `integer` | 0 locked, 1 available, 2 cleared. |
 | `kind` | `"quest"\|"fights"\|"menu"\|"other"` | The list's marks. `quest` a quest with a map (the map and battle marks); `fights` a quest with fights and no map (the battle mark), whose fights give a half of their EXP after its first clear, a third after the second and a fifth after that; `menu` a quest with no map and no fights (no mark): a story, or a menu such as Alice's Mansion or Scouting at the Bar. In 3.0.0 `menu` will be `story`, the name `rq.quests.define` would take: a mod that checks for it can accept both. |

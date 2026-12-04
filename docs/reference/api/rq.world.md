@@ -16,6 +16,8 @@ gold and the items in the vault and the storage stay.
 | --- | --- |
 | [`rq.world.current`](#rqworldcurrent) | Returns the world being played. |
 | [`rq.world.set`](#rqworldset) | Sets the world the game plays. |
+| [`rq.world.place`](#rqworldplace) | Makes a place of the mod's own on the game's world map, or changes one it made. |
+| [`rq.world.places`](#rqworldplaces) | Returns the places the mods made, in the order they were first made. |
 
 ### rq.world.current
 
@@ -69,6 +71,53 @@ rq.world.set(1)                    -- as "Return to World 1"
 | `opts` *(optional)* | [`rq.WorldSetOpts`](../types/rq.WorldSetOpts.md) | How. Default: only the number. |
 
 See also: [`rq.world.current`](rq.world.md#rqworldcurrent)
+
+### rq.world.place
+
+```lua
+rq.world.place(def)
+```
+
+`since 2.81.0`
+
+Makes a place of the mod's own on the game's world map, or changes one it made.
+
+A place has an id, a name and a point on the game's world map (CG 5530, the whole screen). Its id
+goes where the game would take a place: `rq.scene.world_map(id)` and a scene file's `world_map`
+show the map with its tag; a quest's `place` in `rq.quests.define` or `rq.quests.edit` that is a
+place's id shows the place's name on the quest list and keeps the id for `rq.quests.show_list`
+and the list's filters; `rq.uikit.travel_map` shows the places to pick. Called again with the same
+id, the place changes, and the quests that name it show its new name. It can be called at the top
+level of `init.lua`. Places last while the game runs; they are not saved.
+
+Raises an error for a bad field, or for an id another mod's place has (naming that mod).
+
+```lua
+rq.world.place({ id = "mymod:harbour", name = "Old Harbour", x = 300, y = 420 })
+rq.quests.define({ id = "mymod:smugglers", name = "Smugglers", place = "mymod:harbour", run = run })
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `def` | [`rq.PlaceDef`](../types/rq.PlaceDef.md) | The place. |
+
+See also: [`rq.world.places`](rq.world.md#rqworldplaces), [`rq.uikit.travel_map`](rq.uikit.md#rquikittravel_map)
+
+### rq.world.places
+
+```lua
+rq.world.places() -> rq.PlaceInfo[]
+```
+
+`since 2.81.0`
+
+Returns the places the mods made, in the order they were first made.
+
+The game's own 40 places (`rq.scene.world_map(1)` to `40`) are not in it.
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `places` | [`rq.PlaceInfo`](../types/rq.PlaceInfo.md) `[]` | A copy of each. |
 
 ## Events
 

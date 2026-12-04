@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.80.0.
+Loader version 2.81.0.
 
 ## Namespaces
 
@@ -214,6 +214,8 @@ Loader version 2.80.0.
 | [`rq.OwnGameStart`](types/rq.OwnGameStart.md) | A mod's new game, from `rq.game.own`'s `start`. |
 | [`rq.PartyMember`](types/rq.PartyMember.md) | A recruited character, from `rq.party.roster`. |
 | [`rq.PhysicalCtx`](types/rq.PhysicalCtx.md) | What `rq.combat.on_physical` gets for one physical hit. |
+| [`rq.PlaceDef`](types/rq.PlaceDef.md) | What `rq.world.place` takes: a place of the mod's own on the game's world map. |
+| [`rq.PlaceInfo`](types/rq.PlaceInfo.md) | A place a mod made, from `rq.world.places`. |
 | [`rq.PlayFlashOpts`](types/rq.PlayFlashOpts.md) | Options for `rq.image.play_flash`: the sprite's (`rq.SpriteOpts`, such as `x`, `y`, `z`, `scale`, `attach` and `sound`) and the play's. |
 | [`rq.PoisonCtx`](types/rq.PoisonCtx.md) | What `rq.combat.on_poison` gets where the game works out a poison. |
 | [`rq.Quest`](types/rq.Quest.md) | A quest, from `rq.quests()`. |
@@ -229,6 +231,8 @@ Loader version 2.80.0.
 | [`rq.QuestEvent`](types/rq.QuestEvent.md) | What `rq.quests.on_event` and `on_event_after` callbacks get. |
 | [`rq.QuestFloor`](types/rq.QuestFloor.md) | A floor of a mod's quest's map, in `rq.QuestMap.floors`: 16 areas of its own on the grid, as a map of areas has them. The settings from `tileset` to `groups` are the floor's, over the map's, and an area may give its own over them. Since 2.74.0. |
 | [`rq.QuestLink`](types/rq.QuestLink.md) | A link on an exit of a mod's quest's area (`rq.QuestArea.links`). Since 2.74.0. |
+| [`rq.QuestListCtx`](types/rq.QuestListCtx.md) | What a filter of `rq.quests.list_filter` or `rq.quests.show_list` gets for a quest. |
+| [`rq.QuestListOpts`](types/rq.QuestListOpts.md) | Options of `rq.quests.show_list`. |
 | [`rq.QuestMap`](types/rq.QuestMap.md) | A mod's quest's map, in `rq.QuestDef.map`. |
 | [`rq.QuestMapShape`](types/rq.QuestMapShape.md) | The shape of a mod's quest's map, in `rq.QuestData.map`. |
 | [`rq.QuestObject`](types/rq.QuestObject.md) | An object of a mod's quest's area, in `rq.QuestArea.objects`. |
@@ -291,6 +295,8 @@ Loader version 2.80.0.
 | [`rq.TransferContext`](types/rq.TransferContext.md) | What `rq.world.on_transfer` and `on_transfer_after` callbacks get. |
 | [`rq.TrapCtx`](types/rq.TrapCtx.md) | What an `rq.dungeon.on_trap` callback gets. |
 | [`rq.TrapWeights`](types/rq.TrapWeights.md) | The weights of the trap kinds, from `rq.dungeon.traps()`: each 0 to 10. |
+| [`rq.TravelMap`](types/rq.TravelMap.md) | A travel map that `rq.uikit.travel_map` opened. |
+| [`rq.TravelMapSpec`](types/rq.TravelMapSpec.md) | What `rq.uikit.travel_map` takes. |
 | [`rq.TryEquipCtx`](types/rq.TryEquipCtx.md) | What `rq.item.on_try_equip` gets. |
 | [`rq.UiAskRow`](types/rq.UiAskRow.md) | One row of `rq.ui.ask`. |
 | [`rq.UiBarOpts`](types/rq.UiBarOpts.md) | What `rq.uikit.bar` takes. |
