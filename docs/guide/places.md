@@ -3,7 +3,8 @@
 Since loader 2.81.0 a mod can put places of its own on the game's world map: a harbour, a village,
 a tower. A place has an id, a name and a point on the map. Its id goes where the game takes a
 place: a scene's world map, a quest's place, the quest list. A travel map shows the mod's places
-to pick, and the quest list can open with only one place's quests in it.
+to pick, and the quest list can open with only one place's quests in it. In the town, a mod's
+place can have a button on the hub's first column, where Rance Castle is, and a shop of its own.
 
 Each example here is part of one `init.lua`; set `loader` to `2.81.0` in its `mod.json`. The quests
 themselves are made as [Quests of your own](new-quests.md) says, and scenes as [Scenes](scenes.md)
@@ -144,6 +145,92 @@ mod's filter leaves out is not on the list, nor in the count at its top. The que
 are: a quest left out is still open or cleared, only not listed. An error in a filter is logged
 once and the quest is shown.
 
+## A place in the town
+
+`rq.gamebutton.add` with `group = "town"` puts a button of the mod's own on the hub's first
+column, Rance Castle's:
+
+```lua
+local open = false
+rq.gamebutton.add({ group = "town", id = "tavern", label = "Tavern",
+  tip = "A drink and the news.",
+  on_click = function() open = true end })
+```
+
+Once the story has opened the castle, the castle keeps its column, and the mods' buttons stand at
+its foot in the town tabs' look, the first one added at the bottom, up to four. They show while
+the hub takes input, with their `tip` beside them under the mouse:
+
+![The hub with Rance Castle's column and two buttons of the Lab's at its foot, Lab Smithy over Lab Tavern](/places/town.png)
+
+Before the story opens the castle, its column is only a greyed picture. There the first button
+shown takes the whole column: a button of the hub itself, which F1 presses too, with the label on
+the column's title plate, the column's yellow frame under the mouse, and the castle's picture
+darkened, or a picture of the mod's own with `picture`:
+
+```lua
+local TAVERN = rq.image.add("edo:tavern", "pictures/tavern.png") -- 256 by 588
+rq.gamebutton.add({ group = "town", id = "tavern", label = "Tavern", picture = TAVERN,
+  on_click = function() open = true end })
+```
+
+![The hub with the Lab's tavern in the castle's column, a piece of the world map as its picture, and Lab Smithy at its foot](/places/column.png)
+
+The picture is stretched to the column's 256 by 588 pixels, under its frame: keep what matters
+out of the top 56 pixels and the 8 at each side. Frostbuy, the Quests screen and the Party screen
+then show the column's tab in the castle's place; a click there goes back to the hub and runs
+`on_click` once the hub shows. The other buttons stand at the column's foot as above.
+
+- **`on_click`**: runs with the hub still there. Draw a page of the mod's own from `rq.on_frame`
+  (a shop, below), and start anything that waits, a question or a scene, from a job (`rq.spawn`).
+- **`enabled`**: false greys the button, and a click plays the deny sound.
+- **`shown`**: false leaves the button out, and the next one takes its place, the column too.
+  Both can be functions, asked every 200 ms while the hub shows.
+- The handle's `set` changes the label, the tip, `enabled`, `shown` or `picture`, and `remove`
+  takes the button away. With no button left, the castle's column is the game's again.
+
+For agents the column and its tab are the control `<mod id>.<id>`, and a button at the column's
+foot is `button-<mod id>-<id>`. `rq.gamebutton.groups()` says whether the castle was open when the
+hub was made (`castle`) and where each button is.
+
+## A shop of your own
+
+`rq.uikit.shop` draws a shop over the hub: the shopkeeper and what they say on the left, the BUY
+and SELL tabs on the right over the items in the look of the game's shop. Call it on every update
+while the shop is open, as `rq.uikit.page`; it returns false on the update it closes:
+
+```lua
+local KEEPER = rq.image.add("edo:keeper", "pictures/keeper.png")
+local stock = {
+  { item = "edo:sake", price = 50, count = 2 },
+  { item = 4 },
+}
+rq.on_frame(function()
+  if not open then return end
+  open = rq.uikit.shop({ id = "tavern", title = "Tavern", stock = stock, keeper = KEEPER,
+    say = "Welcome to the tavern!\nTake a look around.",
+    on_buy = function(entry, ii) rq.log("bought", entry.item) end })
+end)
+```
+
+![The Lab's tavern over the hub: Rance's face as the keeper under a balloon, the BUY and SELL tabs, and three items with their prices](/places/shop.png)
+
+- **`stock`**: what it sells, in order. Each entry's `item` is an item number of the game's or the
+  id of an item a mod defined; `price` is the item's own price unless given; `count` is how many
+  are left, none by default for no end. The shop lowers `count` after each purchase, in the
+  table itself, so keep the table to keep the count.
+- **`keeper`**: a CG drawn standing on the page's foot, shrunk to fit 580 by 467 pixels.
+- **`say`**: what the keeper says, in Frostbuy's balloon.
+- **`sell`**: false leaves the SELL tab out.
+- **`on_buy(entry, ii)`** and **`on_sell(ii, price)`**: after a purchase, with the item's instance
+  in the vault, and after a sale, with the gold it gave.
+
+A purchase asks "Purchase NAME?" as Frostbuy asks, puts the item in the vault, takes its price and
+counts it as money spent, with Frostbuy's sound. A row is greyed when the money is short or none
+is left. SELL lists the vault's items the game lets go, each at what a sale gives in the game, and
+sells one after the game's question. The close button at the top right, Esc and the right button
+close the shop, and the buttons at the column's foot come back.
+
 ## Starting a quest from any tab
 
 `rq.quests.start` starts a quest from Frostbuy, the castle and the Party screen too, not only from
@@ -155,4 +242,6 @@ quest starts from there. The Party screen leaves only with one character or more
 Nothing per frame, and nothing without the calls. `rq.world.place` takes microseconds. A filter is
 asked once per quest each time the game makes the list; the game makes it as the list opens and as
 its tab, sort or storage changes, so keep a filter quick. The travel map draws its names and
-buttons on the HUD's top layer while it shows.
+buttons on the HUD's top layer while it shows. The town's buttons are asked whether they are shown
+and enabled every 200 ms while the hub shows, and a shop takes about half a millisecond an update
+while it is open.

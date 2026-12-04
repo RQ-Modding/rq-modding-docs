@@ -1,6 +1,6 @@
 # rq.gamebutton
 
-`since 2.16.0` `changed 2.17.0` `changed 2.20.0` `changed 2.32.0` `changed 2.58.0` `changed 2.59.0`
+`since 2.16.0` `changed 2.17.0` `changed 2.20.0` `changed 2.32.0` `changed 2.58.0` `changed 2.59.0` `changed 2.81.0`
 
 Buttons of mods in the game's own menus, made by the game itself.
 
@@ -82,6 +82,27 @@ it from `rq.on_frame` (`rq.uikit.item_window` is the game's Quest Storage window
 tab as the control `<mod id>.<id>` with its `button`, while the map takes input (not while the
 Quest Storage screen shows over the panel, which stays drawn under it).
 
+`"town"` (2.81.0): a place of the mod's own in the town, on the hub's first column, Rance Castle's.
+Before the story opens the castle, that column is its greyed picture. Then the first entry shown
+takes the whole column (256 × 588 at the hub's top left): a button of the hub itself (`T_Button`
+600011, key F1) with the entry's `picture` (or the castle's own, darkened) under the column's
+frame, the label on the column's title plate, the column's yellow frame and lit picture under the
+mouse, greyed while `enabled` is false (a click or F1 plays the deny sound). Its `on_click` runs
+with the hub still there. Frostbuy, the Quests screen and the Party screen then show its tab in
+the castle's place (256 × 45 at 0,8, F1), dimmed as the game's tabs are and bright under the
+mouse; a click on it goes back to the hub and runs `on_click` once the hub takes input. The other
+shown entries, and every entry once the castle is open, are buttons of the kit at the column's
+foot: 248 × 45 at x 4 from y 537 up, 49 apart, in the order they were added (a fifth is not placed,
+and the log says so), on the column's title plate, bright under the mouse, the label in the game's
+font, the `tip` beside it. They show while the hub takes input (not under the SYSTEM menu or a
+dialog), and not under a page of the kit (`rq.uikit.page`, `rq.uikit.shop`) or the travel map.
+`shown` and `enabled` are asked every 200 ms while the hub shows, and at once after `set`. Whether
+the castle is open is read each time the hub is made, as the game reads it; a tab is made with
+its screen. `on_click` runs from the game's update: draw a page of your own from `rq.on_frame`
+(`rq.uikit.shop` is a shop), and start anything that waits (a question, a scene) from a job
+(`rq.spawn`). Agents see the column and its tab as the control `<mod id>.<id>` with its `button`,
+and a button of the kit as `button-<mod id>-<id>`.
+
 ```lua
 rq.gamebutton.add({ id = "settings", label = "My Mod settings", tip = "Opens My Mod's page",
   on_click = function() rq.log("open my page here") end })
@@ -110,6 +131,18 @@ local open = false
 rq.gamebutton.add({ group = "map", id = "bag", label = "My Bag", icon = 11329,
   tip = "What is in my bag.", enabled = function() return rq.dungeon.exploring() end,
   on_click = function() open = true end })
+-- A tavern in the town: the castle's column before the story opens it, then a button at its foot.
+local in_tavern = false
+rq.gamebutton.add({ group = "town", id = "tavern", label = "Tavern", tip = "A drink and the news.",
+  picture = rq.image.add("my-mod:tavern", "pictures/tavern.png"),
+  on_click = function() in_tavern = true end })
+rq.on_frame(function()
+  if in_tavern then
+    in_tavern = rq.uikit.page({ id = "tavern", title = "Tavern" }, function()
+      rq.uikit.label("The usual?")
+    end)
+  end
+end)
 ```
 
 ## Functions
@@ -125,7 +158,7 @@ rq.gamebutton.add({ group = "map", id = "bag", label = "My Bag", icon = 11329,
 rq.gamebutton.add(spec) -> rq.GameButtonHandle
 ```
 
-`since 2.16.0` `changed 2.20.0` `changed 2.32.0` `changed 2.58.0` `changed 2.59.0`
+`since 2.16.0` `changed 2.20.0` `changed 2.32.0` `changed 2.58.0` `changed 2.59.0` `changed 2.81.0`
 
 Adds an entry to a game menu.
 
@@ -134,7 +167,7 @@ Raises an error for a spec that is not a table, an unknown group, no id or label
 `"map"` entry with no `icon` (a `"status"` entry with `list = true` may have a `text` instead), a
 `spot` other than `"title"` or `"left"` or outside `"status"`, a `list` or `text` outside
 `"status"`'s title spot or of the wrong type, an `on_state` outside `"status"` or not a function,
-or an id the mod already has.
+a `picture` outside `"town"` or not a CG number, or an id the mod already has.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -152,13 +185,15 @@ or an id the mod already has.
 
 > Changed in 2.59.0: `list`, `text` and `on_state` in `"status"`.
 
+> Changed in 2.81.0: The group `"town"`, with `shown` and `picture`.
+
 ### rq.gamebutton.groups
 
 ```lua
 rq.gamebutton.groups() -> rq.GameButtonGroup[]
 ```
 
-`since 2.16.0` `changed 2.69.0`
+`since 2.16.0` `changed 2.69.0` `changed 2.81.0`
 
 Lists the groups and their entries.
 
@@ -167,3 +202,5 @@ Lists the groups and their entries.
 | `groups` | [`rq.GameButtonGroup`](../types/rq.GameButtonGroup.md) `[]` | One for each group. |
 
 > Changed in 2.69.0: The `"system-menu"` group lists its entries again (from 2.59.0 it listed none and its `row` was false).
+
+> Changed in 2.81.0: The group `"town"`, with its `castle`.

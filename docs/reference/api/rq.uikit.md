@@ -108,6 +108,7 @@ end)
 | [`rq.uikit.section`](#rquikitsection) | Draws a heading in the quest panel's look, with an optional box under it. |
 | [`rq.uikit.balloon`](#rquikitballoon) | Draws text in Frostbuy's speech balloon. |
 | [`rq.uikit.travel_map`](#rquikittravel_map) | Opens the game's world map with places to pick, as a map to travel on. |
+| [`rq.uikit.shop`](#rquikitshop) | A shop of the mod's own: a page over the hub with the shop's items, to buy, and the vault's, to sell. |
 | [`rq.uikit.options`](#rquikitoptions) | Draws the game's choice menu as a widget: its green base, grey rows, separators and a text panel at the top, laid out as the game lays out the menu. It is not modal and does not wait: it returns the picked row's id on the update it is clicked. Use it inside a page; `rq.ui.choose` opens the game's own menu instead. |
 | [`rq.uikit.item_data`](#rquikititem_data) | Reads an item instance's row data from the game: its name, level line, stats line, icon, rank, kind, lock, price, place, the classes that may equip it, and whether the game lets it go. |
 | [`rq.uikit.item_refresh`](#rquikititem_refresh) | Makes item rows and lists read an instance again on their next update. |
@@ -1464,6 +1465,68 @@ end)
 | `map` | [`rq.TravelMap`](../types/rq.TravelMap.md) | The map, to close it or ask whether it is open. |
 
 See also: [`rq.world.place`](rq.world.md#rqworldplace)
+
+### rq.uikit.shop
+
+```lua
+rq.uikit.shop(spec) -> boolean
+```
+
+`since 2.81.0`
+
+A shop of the mod's own: a page over the hub with the shop's items, to buy, and the vault's, to sell.
+
+The page is `rq.uikit.page`'s, with the title; on its right the BUY and SELL tabs (the town's tabs)
+over three item rows at a time in the look of the game's shop (`rq.uikit.item_list`'s `"shop"`
+style, the price in the GOLD box), with their scroll bar; on its left the keeper and the balloon.
+BUY lists `stock`: a row greyed when the money is short or none is left, the count left on its
+icon. A click on a row (or Enter on it) asks "Purchase NAME?" as Frostbuy asks; Yes puts the item
+in the vault, takes the price and counts it as money spent, as Frostbuy does, with its sound and
+the money bar's number blinking, and lowers the entry's `count`. The money is read again after the
+question: when it is short then, the game's notice says so and nothing is bought. SELL lists the
+vault's items that are not locked and that the game lets go (as `rq.item.sell` sells them), in the
+vault's order, each at what a sale gives (100 gold for an item priced over 1000, else 10); a click
+asks the game's question and sells it (`rq.item.sell`). The questions are the game's, from a job,
+with the page drawn under them; the page takes nothing else while one shows.
+
+Call it on every update while the shop is open, as `rq.uikit.page`, from `rq.on_frame`; it returns
+false on the update it closes (its close button, Esc or the right button). Agents see the page as
+`page-<id>`, the tabs as `tab-shop-<id>-tab-1` and `-2`, the rows as `row-shop-<id>-buy-N` or
+`-sell-N` and the close button as `button-close-<id>`.
+
+Raises an error for a spec or an entry that is not a table, a field it does not know, a stock that
+is not a list, a `price` or `count` that is not a whole number of 0 or more, an `item` that is not a
+number or a text, an id no mod defined, a number the game has no item for, or a `keeper`, `say`,
+`title`, `sell`, `on_buy` or `on_sell` of the wrong type.
+
+```lua
+local KEEPER = rq.image.add("my-mod:barkeep", "pictures/barkeep.png")
+local stock = {
+  { item = "my-mod:ale", price = 30 },
+  { item = 4, count = 3 },
+}
+local open = false
+rq.gamebutton.add({ group = "town", id = "tavern", label = "Tavern",
+  on_click = function() open = true end })
+rq.on_frame(function()
+  if open then
+    open = rq.uikit.shop({ id = "tavern", title = "Tavern", stock = stock,
+      keeper = KEEPER,
+      say = "What'll it be?",
+      on_buy = function(entry, ii) rq.log("bought", ii) end })
+  end
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `spec` | [`rq.ShopSpec`](../types/rq.ShopSpec.md) | The stock, the page's look and the callbacks. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `open` | `boolean` | false on the update it closes. |
+
+See also: [`rq.gamebutton`](rq.gamebutton.md)
 
 ### rq.uikit.options
 

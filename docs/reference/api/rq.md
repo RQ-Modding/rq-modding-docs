@@ -331,7 +331,7 @@ See also: [`rq.spawn`](rq.md#rqspawn)
 rq.on_frame(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.3.0` `changed 2.69.0`
+`since 0.2.0` `changed 0.3.0` `changed 2.69.0` `changed 2.81.0`
 
 Calls `fn` once on every game update.
 
@@ -340,10 +340,12 @@ run in load order. An update is not a drawn frame: the game draws a frame only w
 the screen changed, the HUD included, and updates in between. On a still screen updates come
 about as often as the monitor shows frames; while the screen moves, once a frame, which with VSync
 off can be hundreds of times a second. Use `rq.time_ms` for anything that must last a real time.
-An error in `fn` is logged once for each new error text, not on every update.
+An error in `fn` is logged once for each new error text, not on every update. Up to 256 callbacks
+in all, every mod's and RQ MOD's own parts together; one more raises an error.
 
 thousands of times a second), and a HUD drawn the same as on the last update asks for no new
 frame.
+so with many mods installed the next mod's call failed at its load.
 
 ```lua
 rq.on_frame(function()
@@ -362,6 +364,8 @@ end)
 > Changed in 0.3.0: Every mod keeps its own callback (before, the last mod replaced the others).
 
 > Changed in 2.69.0: A still screen updates about as often as the monitor shows frames (it updated
+
+> Changed in 2.81.0: Up to 256 callbacks; there were 32 for every mod and RQ MOD's own parts together,
 
 ### rq.on_reset
 

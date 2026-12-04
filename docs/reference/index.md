@@ -264,6 +264,8 @@ Loader version 2.81.0.
 | [`rq.SettingsOpts`](types/rq.SettingsOpts.md) | What `rq.config.settings` takes. |
 | [`rq.SettingsRow`](types/rq.SettingsRow.md) | One row of a settings page, for `rq.config.settings`. |
 | [`rq.ShopCopy`](types/rq.ShopCopy.md) | What `rq.shop.next` gives for each copy: `rq.item.info`'s row data and the copy's shop level. |
+| [`rq.ShopEntry`](types/rq.ShopEntry.md) | One thing a shop of `rq.uikit.shop` sells. |
+| [`rq.ShopSpec`](types/rq.ShopSpec.md) | What `rq.uikit.shop` takes. |
 | [`rq.SkillBrief`](types/rq.SkillBrief.md) | A skill as `rq.units()` lists it. |
 | [`rq.SkillInfo`](types/rq.SkillInfo.md) | What `rq.skill.get` returns. |
 | [`rq.SkillLevel`](types/rq.SkillLevel.md) | A skill and its level, as `rq.chara.base_skills` lists them and `edit`'s `learn` takes them. |
