@@ -13,7 +13,7 @@ each moment:
 | `"fight"` | An everyday fight starts | 51, 52, 55, 60 by the save's progress; 57 against Hannies |
 | `"boss"` | A boss fight starts (`ボス戦闘処理`) | 53; 54, 58, 59 or 99 for some bosses |
 | `"dungeon"` | A quest's map plays its track (`迷宮音楽_再生`) | 1 to 14 by the quest; 57 in quest 135 |
-| `"town"` | The town, the shop, the Party and Quests screens (`システム曲_再生`) | 105 before Rance Castle opens, then 101, or 106 with the Magnum set |
+| `"town"` | The town, the shop, the Party and Quests screens (`システム曲_再生`) | 105 before Rance Castle opens, then 101, or 106 with the Magnum set; a town of a mod's own (`rq.town`) plays its `music` over it |
 | `"castle"` | Rance Castle | 89 |
 | `"opening"` | The opening (`ＯＰ曲_再生`) | 103, or 107 with the Magnum set |
 | `"result"` | The results screen after a quest | 102 |

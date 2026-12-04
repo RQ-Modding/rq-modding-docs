@@ -101,7 +101,8 @@ the castle is open is read each time the hub is made, as the game reads it; a ta
 its screen. `on_click` runs from the game's update: draw a page of your own from `rq.on_frame`
 (`rq.uikit.shop` is a shop), and start anything that waits (a question, a scene) from a job
 (`rq.spawn`). Agents see the column and its tab as the control `<mod id>.<id>` with its `button`,
-and a button of the kit as `button-<mod id>-<id>`.
+and a button of the kit as `button-<mod id>-<id>`. While a town of a mod's own shows in the hub's
+place (`rq.town`), the group places nothing.
 
 ```lua
 rq.gamebutton.add({ id = "settings", label = "My Mod settings", tip = "Opens My Mod's page",

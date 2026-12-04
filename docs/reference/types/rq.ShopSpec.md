@@ -19,4 +19,4 @@ What `rq.uikit.shop` takes.
 
 ## Used by
 
-[`rq.uikit.shop`](../api/rq.uikit.md#rquikitshop)
+[`rq.TownPlace`](rq.TownPlace.md), [`rq.uikit.shop`](../api/rq.uikit.md#rquikitshop)

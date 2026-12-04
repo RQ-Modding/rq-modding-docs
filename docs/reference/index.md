@@ -49,6 +49,7 @@ Loader version 2.81.0.
 | [`rq.statuspage`](api/rq.statuspage.md) | A character's status page, for mods. |
 | [`rq.store`](api/rq.store.md) | Small key and value storage for each mod and each save profile. |
 | [`rq.store.global`](api/rq.store.global.md) | The same calls as `rq.store`, in one file for every save profile. |
+| [`rq.town`](api/rq.town.md) | A hub of a mod's own: a town with its picture, its music and its places, in the game's hub's place. |
 | [`rq.ui`](api/rq.ui.md) | Reads what is on the screen and saves screenshots. |
 | [`rq.uikit`](api/rq.uikit.md) | Widgets in the look of the game's Config screen and, since 2.6.0, of its hub. |
 | [`rq.units`](api/rq.units.md) | Lists the recruited characters. |
@@ -294,6 +295,10 @@ Loader version 2.81.0.
 | [`rq.TakeContext`](types/rq.TakeContext.md) | What an `rq.quests.on_take` callback gets. |
 | [`rq.TextureColors`](types/rq.TextureColors.md) | Colors by numbers on a texture, as `rq.image.texture` takes them. At least one field. |
 | [`rq.TextureInfo`](types/rq.TextureInfo.md) | One texture of a game model, as `rq.image.textures` lists it. |
+| [`rq.TownDef`](types/rq.TownDef.md) | What `rq.town.define` takes. |
+| [`rq.TownInfo`](types/rq.TownInfo.md) | A town, from `rq.town.towns`. |
+| [`rq.TownPlace`](types/rq.TownPlace.md) | One place of a town: a tab on the town's top. |
+| [`rq.TownPlaceInfo`](types/rq.TownPlaceInfo.md) | A place of a town, from `rq.town.towns`. |
 | [`rq.TransferContext`](types/rq.TransferContext.md) | What `rq.world.on_transfer` and `on_transfer_after` callbacks get. |
 | [`rq.TrapCtx`](types/rq.TrapCtx.md) | What an `rq.dungeon.on_trap` callback gets. |
 | [`rq.TrapWeights`](types/rq.TrapWeights.md) | The weights of the trap kinds, from `rq.dungeon.traps()`: each 0 to 10. |

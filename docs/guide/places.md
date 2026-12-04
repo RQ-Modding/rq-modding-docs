@@ -5,6 +5,7 @@ a tower. A place has an id, a name and a point on the map. Its id goes where the
 place: a scene's world map, a quest's place, the quest list. A travel map shows the mod's places
 to pick, and the quest list can open with only one place's quests in it. In the town, a mod's
 place can have a button on the hub's first column, where Rance Castle is, and a shop of its own.
+A mod can also put a whole hub of its own, a town, in the game's hub's place.
 
 Each example here is part of one `init.lua`; set `loader` to `2.81.0` in its `mod.json`. The quests
 themselves are made as [Quests of your own](new-quests.md) says, and scenes as [Scenes](scenes.md)
@@ -231,6 +232,73 @@ is left. SELL lists the vault's items the game lets go, each at what a sale give
 sells one after the game's question. The close button at the top right, Esc and the right button
 close the shop, and the buttons at the column's foot come back.
 
+## A hub of your own
+
+`rq.town.define` makes a town: a picture, music and up to six places, drawn as tabs along the top.
+`rq.town.go` shows it in the hub's place from then on, in this save:
+
+```lua
+local HARBOUR = rq.image.add("edo:harbour", "pictures/harbour.png") -- 1024 by 588
+local market = {
+  { item = "edo:rope", price = 20, count = 5 },
+  { item = 4 },
+}
+rq.town.define({ id = "edo:harbour", name = "Harbour", background = HARBOUR,
+  music = "music/harbour.ogg",
+  places = {
+    { id = "crew", label = "Crew", go = "party" },
+    { id = "board", label = "Notices", go = "quests", place = "edo:harbour" },
+    { id = "market", label = "Market", shop = { id = "market", title = "Market", stock = market } },
+    { id = "store", label = "Storehouse", go = "vault" },
+    { id = "notes", label = "Harbour Notes", title = "Notes", page = function()
+      rq.uikit.label("The tide comes in at noon.")
+    end },
+    { id = "sail", label = "Set Sail", on_click = function() rq.town.go("edo:camp") end },
+  },
+})
+rq.game.on_new_game(function() rq.town.go("edo:harbour") end)
+```
+
+![The Lab's harbour in the hub's place: the world map as its picture, six tabs along the top (Crew, Notices, Market, Storehouse, Harbour Notes, Set Sail), the party's cards and the system bar below](/places/hub.png)
+
+The hub's four columns are gone; the town's picture covers the hub's top, 1024 by 588, and the
+party's cards and the system bar stay the game's. Without a `background` the hub's own picture
+shows, darkened as the game's other screens lay it. Each place does one thing:
+
+- **`go`**: one of the game's screens. `"party"`, `"quests"`, `"frostbuy"` and `"castle"` leave
+  the town and come back to it; `"vault"` and `"trivia"` open over it as from the system bar.
+  `"castle"` is greyed until the story opens Rance Castle, `"trivia"` until the game has some.
+  With `go = "quests"`, `place` shows only that place's quests, as
+  [`rq.quests.show_list`](#the-quest-list-by-place) does.
+- **`shop`**: a shop of the mod's own under the tabs, drawn as `rq.uikit.shop` draws it (above).
+- **`page`**: a page of the kit under the tabs, titled with `title` or the label; the function
+  draws inside it at each update.
+- **`on_click(town, place)`**: a function, run in a job, so it may ask, wait, open
+  `rq.uikit.travel_map` or go to another town.
+
+A tab is current while its shop or page shows. F1 to F4 pick the first four tabs. `shown` and
+`enabled` work as on the town's buttons: true, false or a function asked every 200 ms.
+
+On Frostbuy, the quest list, the Party screen and Rance Castle's screen, the game's tabs to screens
+the town has no place for are taken away, their places left empty, so the player stays in the
+town's places; here the harbour's Party screen, which has no tab for the castle or Frostbuy:
+
+![The Party screen reached from the harbour: the Party tab current, the Quests tab beside it, and empty places where Rance Castle's and Frostbuy's tabs were](/places/hub-party.png)
+
+`music` is a track of the game's (`rq.ids.music`) or a sound file in the mod's folder. It plays
+wherever the game plays the town's music: on the town, Frostbuy, the Party screen and the quest
+list. `rq.music.on_play`'s callbacks still see the game's track at the `"town"` moment.
+
+The town shown is kept with the save: a save loads on the town it was made in, and
+`rq.town.current()` gives its id. `rq.town.go(nil)` shows the game's hub again. A save whose town
+no mod defines now, as when the mod was removed, shows the game's hub and keeps the id, so the town
+comes back with its mod. Call `rq.town.define` again with the same id to change a town; while it
+shows, its tabs change at once. `rq.town.towns()` lists the towns the mods defined.
+
+While a town shows, the buttons of the `"town"` group (above) are not placed: the town's own
+places are the way. For agents each tab is the control `tab-<town id>-<place id>`, and a place's
+page is `page-town-<town id>-<place id>`.
+
 ## Starting a quest from any tab
 
 `rq.quests.start` starts a quest from Frostbuy, the castle and the Party screen too, not only from
@@ -244,4 +312,6 @@ asked once per quest each time the game makes the list; the game makes it as the
 its tab, sort or storage changes, so keep a filter quick. The travel map draws its names and
 buttons on the HUD's top layer while it shows. The town's buttons are asked whether they are shown
 and enabled every 200 ms while the hub shows, and a shop takes about half a millisecond an update
-while it is open.
+while it is open. A town is nothing until it is defined; while it shows, its tabs are drawn on each
+update the hub takes input, and `rq.town.go` makes the hub again in about 150 ms with the game's
+fade.
