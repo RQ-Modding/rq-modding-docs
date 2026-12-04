@@ -23,6 +23,7 @@ What `rq.ui.window` returns.
 | `hd_shown` | `boolean` | The last frame showed the HD frame, the whole frame drawn at the window's size. Since 2.72.0. |
 | `hd_w` *(optional)* | `integer` | The HD frame's width then, in pixels (`view.w`); nil when not shown. Since 2.72.0. |
 | `hd_h` *(optional)* | `integer` | Its height (`view.h`). Since 2.72.0. |
+| `name` | `string` | The name the window's title shows before RQ MOD's version: a mod's (`rq.ui.set_window_name`), or the game's. Since 2.79.0. |
 
 ## Used by
 

@@ -30,6 +30,8 @@ end)
 | [`rq.game.set_mode`](#rqgameset_mode) | Sets the game's mode, as the choice at the support menu does. It stays in the save. |
 | [`rq.game.own`](#rqgameown) | Makes the game the mod's own: its new game in the place of the game's prologue, and none of the game's own quests opened by its story. |
 | [`rq.game.owner`](#rqgameowner) | Returns the mod that made the game its own (`rq.game.own`). |
+| [`rq.game.texts`](#rqgametexts) | Lists the game's texts that hold a text: the lines of its scenes and the texts of its code. |
+| [`rq.game.replace_text`](#rqgamereplace_text) | Replaces a text in what the game shows: every line of its scenes, and every text of its code that the code shows, that holds `from`. |
 
 ### rq.game.gold
 
@@ -231,8 +233,8 @@ costs nothing to a game without it: the hooks are placed by this call.
 
 Raises an error for a call outside the top level of a mod's `init.lua`, a second mod's call
 (naming both), an unknown key, a `start` with both `quest` and `scene`, a party of none or more
-than five or with a character twice, a value of the wrong kind, or a `keep` number outside 1 to
-301. What the start names is looked up at the new game: a character, an item or a quest no mod
+than five or with a character twice, a value of the wrong kind, a `keep` number outside 1 to
+301, or a `name` `rq.ui.set_window_name` refuses. What the start names is looked up at the new game: a character, an item or a quest no mod
 defines, or a scene file RQ MOD refuses, is left out with a line in `rqmod.log`.
 
 ```lua
@@ -242,6 +244,7 @@ rq.quests.define({ id = "edo:arrival", name = "Arrival", run = function()
   return rq.scene.play(rq.scene.file("scenes/arrival.json"))
 end })
 rq.game.own({
+  name = "Edo Quest",
   start = { party = { "edo:hana" }, gold = 500, quest = "edo:arrival" },
 })
 ```
@@ -265,6 +268,82 @@ Returns the mod that made the game its own (`rq.game.own`).
 | Returns | Type | Description |
 | --- | --- | --- |
 | `mod` | `string\|nil` | The mod's id, or nil when no mod did. |
+
+### rq.game.texts
+
+```lua
+rq.game.texts(find) -> rq.GameText[]
+```
+
+`since 2.79.0`
+
+Lists the game's texts that hold a text: the lines of its scenes and the texts of its code.
+
+What `rq.game.replace_text` would change, before changing it: each row says whether it is shown
+and, when not, why. The first call of this or `replace_text` reads the game's code once (about
+20 to 60 ms); later calls only search.
+
+Raises an error for a value that is not a text, an empty text, or a character the game's text
+cannot hold (its characters are Shift JIS: English, Japanese and the usual signs).
+
+```lua
+for _, t in ipairs(rq.game.texts("Rance Quest")) do
+  rq.log(t.kind, t.shown, t.where, t.text, t.why or "")
+end
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `find` | `string` | The text to find, in UTF-8; letters' case counts. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `texts` | [`rq.GameText`](../types/rq.GameText.md) `[]` | The lines first, then the code's texts, in the game's order. |
+
+See also: [`rq.game.replace_text`](rq.game.md#rqgamereplace_text)
+
+### rq.game.replace_text
+
+```lua
+rq.game.replace_text(from, to) -> integer
+```
+
+`since 2.79.0`
+
+Replaces a text in what the game shows: every line of its scenes, and every text of its code that
+the code shows, that holds `from`.
+
+For a game of a mod's own, the game's name in its lines ("Last time on Rance Quest Magnum:").
+A text of the code is changed only where RQ MOD sees the code show it and never use it as a name:
+a file's, a picture's, a save's or a key's name stays the game's, so the saves and the game's
+files are found as before. Where the code compares a text with another, both change or neither.
+A text the game builds from parts changes only where `from` lies whole in one of them; the
+game's pictures (a CG with words on it) are not texts. `rq.game.texts` lists what would change.
+
+It changes the game's code while the game runs, never its files: what the game shows next takes
+it, a text on the screen stays until the game draws it again, and it lasts until the game
+closes, so call it from `init.lua`. Calls add up, each over the texts as the last left them. The
+first call reads the game's code once (about 20 to 60 ms); each call then takes a few
+milliseconds, logged with its counts.
+
+Raises an error for a value that is not a text, an empty `from`, or a character the game's text
+cannot hold (its characters are Shift JIS).
+
+```lua
+rq.game.replace_text("Rance Quest Magnum", "Edo Quest")
+rq.game.replace_text("Rance Quest", "Edo Quest")
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `from` | `string` | The text to replace, in UTF-8; letters' case counts. |
+| `to` | `string` | What to put in its place; may be empty. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `count` | `integer` | How many lines and texts changed. |
+
+See also: [`rq.game.texts`](rq.game.md#rqgametexts)
 
 ## Events
 

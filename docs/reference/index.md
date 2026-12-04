@@ -145,6 +145,7 @@ Loader version 2.79.0.
 | [`rq.GameButtonInfo`](types/rq.GameButtonInfo.md) | An entry, as `rq.gamebutton.groups` lists it. |
 | [`rq.GameButtonList`](types/rq.GameButtonList.md) | The status page's MODS button and its list, as `rq.gamebutton.groups` gives them. |
 | [`rq.GameButtonSpec`](types/rq.GameButtonSpec.md) | An entry for `rq.gamebutton.add`. |
+| [`rq.GameText`](types/rq.GameText.md) | One of the game's texts `rq.game.texts` found. |
 | [`rq.GifInfo`](types/rq.GifInfo.md) | What `rq.image.gif_info` returns. |
 | [`rq.GifOpts`](types/rq.GifOpts.md) | Options for `rq.image.add_gif`. |
 | [`rq.GoHomeCtx`](types/rq.GoHomeCtx.md) | What an `rq.party.on_go_home` callback gets. |
@@ -312,6 +313,7 @@ Loader version 2.79.0.
 | [`rq.UnequipCtx`](types/rq.UnequipCtx.md) | What `rq.item.on_unequip` gets. |
 | [`rq.Unit`](types/rq.Unit.md) | A recruited character, from `rq.units()`. |
 | [`rq.VanillaSave`](types/rq.VanillaSave.md) | What `rq.saves.vanilla` returns. |
+| [`rq.WorldSetOpts`](types/rq.WorldSetOpts.md) | Options of `rq.world.set`. |
 
 ## Aliases
 

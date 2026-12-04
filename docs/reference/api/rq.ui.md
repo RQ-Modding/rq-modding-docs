@@ -15,6 +15,7 @@ Reads what is on the screen and saves screenshots.
 | [`rq.ui.shot`](#rquishot) | Saves what the game draws as a PNG at the next drawn frame. |
 | [`rq.ui.window`](#rquiwindow) | Returns the window's size, the game's picture in it, and what is drawn at the window's size. |
 | [`rq.ui.set_window_size`](#rquiset_window_size) | Sets the window's inside size, in points, out of full screen. |
+| [`rq.ui.set_window_name`](#rquiset_window_name) | Sets the window's name: its title shows it in the place of the game's, RQ MOD's version still after it. |
 | [`rq.ui.shot_result`](#rquishot_result) | Returns how the last `rq.ui.shot` ended, once. |
 | [`rq.ui.choose`](#rquichoose) | Opens the game's own choice menu outside a scene, on the hub or any of the game's screens, and calls `fn` with the row the player picks. |
 | [`rq.ui.choosing`](#rquichoosing) | Says whether the game's choice menu shows: one of the game's own, `rq.scene.choice` or `rq.ui.choose`. |
@@ -212,7 +213,7 @@ See also: [`rq.ui.shot_result`](rq.ui.md#rquishot_result), [`rq.ui.window`](rq.u
 rq.ui.window() -> rq.UiWindow
 ```
 
-`since 2.67.0` `changed 2.72.0`
+`since 2.67.0` `changed 2.72.0` `changed 2.79.0`
 
 Returns the window's size, the game's picture in it, and what is drawn at the window's size.
 
@@ -241,6 +242,8 @@ if w.hd_shown then rq.log(("HD mode at %dx%d"):format(w.hd_w, w.hd_h)) end
 | `window` | [`rq.UiWindow`](../types/rq.UiWindow.md) | The window now. |
 
 > Changed in 2.72.0: The setting's three values; `hd`, `hd_shown`, `hd_w` and `hd_h`.
+
+> Changed in 2.79.0: `name`.
 
 See also: [`rq.ui.set_window_size`](rq.ui.md#rquiset_window_size)
 
@@ -271,6 +274,35 @@ rq.ui.set_window_size(2048, 1536)  -- twice the game's picture on a monitor at 1
 | Returns | Type | Description |
 | --- | --- | --- |
 | `ok` | `boolean` | false when there is no window yet. |
+
+See also: [`rq.ui.window`](rq.ui.md#rquiwindow)
+
+### rq.ui.set_window_name
+
+```lua
+rq.ui.set_window_name(name)
+```
+
+`since 2.79.0`
+
+Sets the window's name: its title shows it in the place of the game's, RQ MOD's version still
+after it.
+
+For a game of a mod's own (`rq.game.own`'s `name` calls it). Only the title changes: the game's
+own name stays where the game uses it, as in the folder of its saves. The last call wins; nil
+puts the game's name back. It lasts while the game runs, so call it from `init.lua`.
+
+Raises an error for a value that is not a text or nil, an empty name, one longer than 128
+characters (or 255 bytes), or one holding a control character such as a line break.
+
+```lua
+rq.ui.set_window_name("Edo Quest")
+rq.log(rq.ui.window().name)  -- Edo Quest
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | `string\|nil` | The name, or nil for the game's. |
 
 See also: [`rq.ui.window`](rq.ui.md#rquiwindow)
 
