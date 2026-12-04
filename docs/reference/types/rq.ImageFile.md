@@ -15,4 +15,4 @@ path: `{ path = "faces/alice@2x.png", scale = 2 }` is a file at twice the pictur
 
 ## Used by
 
-[`rq.CharaFields`](rq.CharaFields.md), [`rq.ItemDef`](rq.ItemDef.md)
+[`rq.CharaFields`](rq.CharaFields.md), [`rq.ClassDef`](rq.ClassDef.md), [`rq.ItemDef`](rq.ItemDef.md)

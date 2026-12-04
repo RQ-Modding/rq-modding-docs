@@ -56,6 +56,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: "Looking through the game's files", link: '/guide/file-browser' },
       { text: 'Gold, encounters and levels', link: '/guide/game-state' },
       { text: 'Monsters and enemy groups', link: '/guide/monsters' },
+      { text: 'Characters', link: '/guide/characters' },
       { text: 'Data that follows the save', link: '/guide/save-data' },
       { text: "The game's own code", link: '/guide/game-code' },
       { text: 'Pictures', link: '/guide/pictures' },

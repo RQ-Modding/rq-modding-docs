@@ -13,8 +13,9 @@ and does the work in Lua.
 
 A familiar is an item in the item slot with `subtype = 20`; its owner needs Familiar Knowledge
 (321). The game reads three effects by place: the monster number, the class (1 to 4) and the
-growth. Its icon must be 6500 to 6516 or 6632, or the familiar never takes a turn. The monster may
-be a mod's (`rq.monster.define`), whose `capture` gives such an item (`rq.MonsterCapture`).
+growth. Its icon must be 6500 to 6516 or 6632, or the familiar never takes a turn, unless the item
+is defined with `familiar` and Flash files of its own (`rq.FamiliarDef`). The monster may be a
+mod's (`rq.monster.define`), whose `capture` gives such an item (`rq.MonsterCapture`).
 
 ```lua
 local broken = rq.item.define({ id = "mymod:broken_lens", name = "Broken Lens", price = 10,
@@ -57,7 +58,7 @@ rq.item.transform(ii, "mymod:broken_lens")                       -- later, it br
 rq.item.define(def) -> integer
 ```
 
-`since 0.8.0` `changed 2.71.0` `changed 2.72.0`
+`since 0.8.0` `changed 2.71.0` `changed 2.72.0` `changed 2.80.0`
 
 Registers an item template.
 
@@ -65,8 +66,30 @@ No instance exists until it is given or stocked. Defining the same id again repl
 Up to 1024 templates, every mod's together. The number is `def.no`, else the id's hash, and the
 save keeps it in each instance; `rq.item.no` gives an id's number.
 
+With `familiar` the item is a familiar (`rq.FamiliarDef`). A familiar's Flash files named at the
+top level of `init.lua`, where the game's are not open yet, are looked for at each fight until
+they are there: until then it takes no turn, and the log says so once.
+
 Raises an error for a `no` that is not a whole number from 1000 to 9999, a text id whose number
-another id already has (naming both ids and their mods), or a 1025th template.
+another id already has (naming both ids and their mods), or a 1025th template. With `familiar`,
+also for one that is not an `rq.FamiliarDef` (an unknown field, a monster that is neither a
+monster number nor a defined monster's id, a class outside 1 to 4, a growth outside 0 to 5000),
+`effects` beside it, a `subtype` other than 20 or a `type` other than "item", an `icon` without a
+`cutin` or the reverse, a Flash file's name with a folder or an extension or of no file, Flash
+files with no icon of the item's own or with a game familiar's icon, an icon another item's
+familiar shows, and with no Flash files an icon that is no game familiar's. A call that raises an
+error defines nothing.
+
+```lua
+rq.image.add_flash("mymod_fox_icon", "flash/fox-icon.aff")
+rq.image.add_flash("mymod_fox_cutin", "flash/fox-cutin.aff")
+rq.item.define({ id = "mymod:fox_charm", name = "Fox Charm", icon = "icons/fox-charm.png", price = 3000,
+  info = "A fox follows whoever carries it.",
+  familiar = { monster = "mymod:fox", class = 2, icon = "mymod_fox_icon", cutin = "mymod_fox_cutin" } })
+-- a game familiar's look: the Yamorin's icon and files for a monster of the game's
+rq.item.define({ id = "mymod:roach_charm", name = "Roach Charm", icon = 6502,
+  familiar = { monster = rq.ids.monster.COCKROACH } })
+```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -79,6 +102,8 @@ another id already has (naming both ids and their mods), or a 1025th template.
 > Changed in 2.71.0: `no`; 1024 templates (128 before); the error names both mods.
 
 > Changed in 2.72.0: `icon` takes an `rq.ImageFile`.
+
+> Changed in 2.80.0: `familiar`.
 
 ### rq.item.give
 

@@ -690,7 +690,7 @@ end)
 rq.dungeon.figure(def) -> integer|nil
 ```
 
-`since 2.73.0`
+`since 2.73.0` `changed 2.80.0`
 
 Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the
 party.
@@ -701,6 +701,12 @@ is called, as `rq.monster.model`'s `file` is. Its problems are worded for its ma
 names the first ones, and `logs\rqmod.log` lists every one, with the animations it plays. It is
 drawn with the game's outline, lights and shadow, plays its idle while it stands and its walk
 while it walks, and stands where the game's figure stands, facing where it faces.
+
+In the place of a file, `model` takes a model of the game's model table: a game model by its
+number, such as the figures some story quests show or a monster's, or a monster's model a mod made
+with `rq.monster.model`, drawn with its textures, its file or its animations and shown again when
+that model is made again. It plays its idle while it stands and its walk while it walks, its idle
+when it has no walk, and has its own size unless `scale` gives another.
 
 It shows from the next map that loads; on a map, as soon as the figure stands still (a step it is
 taking ends first), and a call again with another file shows the new file the same way. A
@@ -713,28 +719,36 @@ One mod sets everyone's figure: the mod that set it may call again with another 
 changes that figure, another id makes a new one) or with nil, which puts the game's figure back.
 
 Raises an error for a `def` that is neither a table nor nil, an id that is not a text, is a
-monster model's id (`rq.monster.model`) or was made by another mod, an unknown field, a `scale`
-that is not a number above 0 and at most 50, `motions` that is not a table, names a moment other
-than `idle` and `walk` or an animation the file lacks, no animation for the idle or the walk, a
-`file` that is not a text, outside the mod's folder, missing or larger than 64 MB, or that the
-game cannot draw (with the file's problems), and when another mod set everyone's figure. A call
-that raises an error changes nothing.
+monster model's id (`rq.monster.model`) or was made by another mod, an unknown field, a `file` and
+a `model` both or neither, a `scale` that is not a number above 0 and at most 50, `motions` with a
+`model`, `motions` that is not a table, names a moment other than `idle` and `walk` or an
+animation the file lacks, no animation for the idle or the walk, a `file` that is not a text,
+outside the mod's folder, missing or larger than 64 MB, or that the game cannot draw (with the
+file's problems), a `model` that is neither a game model's number with an idle nor the id of a
+monster's model (`rq.monster.model`), and when another mod set everyone's figure. A call that
+raises an error changes nothing.
 
 ```lua
 rq.dungeon.figure({ id = "mymod:hero", file = "models/hero.glb" })
 -- a file whose animations have other names, drawn a little smaller than Rance
 rq.dungeon.figure({ id = "mymod:hero", file = "models/hero.glb", scale = 1.8,
   motions = { idle = "Idle", walk = "Walk" } })
+-- one of the game's models: a story figure, or a monster's model of the mod's in its colours
+rq.dungeon.figure({ id = "mymod:hero", model = 100216 })
+rq.monster.model({ id = "mymod:blue-roach", base = 100122, textures = { ["*"] = { hue = 200 } } })
+rq.dungeon.figure({ id = "mymod:hero", model = "mymod:blue-roach", scale = 2 })
 rq.dungeon.figure(nil) -- the game's figure again
 ```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file, or nil for the game's figure. |
+| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file or model, or nil for the game's figure. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `model` | `integer\|nil` | The figure's model number (`rq.monster.models`), or nil for nil. |
+
+> Changed in 2.80.0: `model`.
 
 See also: [`rq.chara.figure`](rq.chara.md#rqcharafigure)
 

@@ -113,6 +113,7 @@ Loader version 2.80.0.
 | [`rq.ChestInfo`](types/rq.ChestInfo.md) | What `rq.chest.on_attempt` and `on_result` get for a red chest. |
 | [`rq.ChooseCtx`](types/rq.ChooseCtx.md) | What `rq.battle.on_choose` gets on an enemy's or the familiar's turn. |
 | [`rq.ChooseSkill`](types/rq.ChooseSkill.md) | A skill in `rq.ChooseCtx.skills`: one slot of the actor's list as it is now. |
+| [`rq.ClassDef`](types/rq.ClassDef.md) | A class's name and pictures, for `rq.chara.class`; each field left out stays the game's. |
 | [`rq.CombatRules`](types/rq.CombatRules.md) | What a skill can do in a fight, from `rq.combat.rules`. |
 | [`rq.ConfigPage`](types/rq.ConfigPage.md) | A page in the Mods tab of the game's Config screen. |
 | [`rq.CounterCtx`](types/rq.CounterCtx.md) | What `rq.combat.on_counter` gets after a hit. |
@@ -136,10 +137,11 @@ Loader version 2.80.0.
 | [`rq.EncounterInfo`](types/rq.EncounterInfo.md) | What `rq.encounters.info` returns. |
 | [`rq.EquipCtx`](types/rq.EquipCtx.md) | What `rq.item.on_equip` gets. |
 | [`rq.EscapeCtx`](types/rq.EscapeCtx.md) | What `rq.combat.on_escape` gets. |
+| [`rq.FamiliarDef`](types/rq.FamiliarDef.md) | A familiar, for `rq.ItemDef.familiar`: the item its owner holds to call a monster into a fight. |
 | [`rq.FightBackground`](types/rq.FightBackground.md) | One of the game's fight backgrounds, or a mod's (`rq.battle.background`). |
 | [`rq.FightOpts`](types/rq.FightOpts.md) | What `rq.battle.start` takes. Only `enemies` is needed. |
 | [`rq.FightResult`](types/rq.FightResult.md) | How a fight from `rq.battle.start` ended, its second value. |
-| [`rq.FigureDef`](types/rq.FigureDef.md) | What `rq.dungeon.figure` and `rq.chara.figure` take. |
+| [`rq.FigureDef`](types/rq.FigureDef.md) | What `rq.dungeon.figure` and `rq.chara.figure` take: a file of the mod's own or a model, one of the two. |
 | [`rq.FigureMotions`](types/rq.FigureMotions.md) | The animations the party's figure plays on a quest's map (`rq.FigureDef`'s `motions`), each by its name in the file, round and round at the game's 30 frames a second. |
 | [`rq.FlashBitmap`](types/rq.FlashBitmap.md) | One bitmap of a game Flash file, as `rq.image.flash_bitmaps` lists it. |
 | [`rq.FlashBitmapOpts`](types/rq.FlashBitmapOpts.md) | Options for `rq.image.flash_bitmap`. |

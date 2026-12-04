@@ -67,6 +67,8 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 | [`rq.chara.figure`](#rqcharafigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own while this character leads the party. |
 | [`rq.chara.lines`](#rqcharalines) | Gives a character lines in pools by kind, a game character's too. |
 | [`rq.chara.events`](#rqcharaevents) | Gives a character events: scenes it plays on a quest's map, each once per save. |
+| [`rq.chara.class`](#rqcharaclass) | Gives one of the game's eight classes a name, a short name, an icon or a vault filter of a mod's. |
+| [`rq.chara.set_class`](#rqcharaset_class) | Changes a character's class as the game's character creator does. |
 | [`rq.chara.edit`](#rqcharaedit) | Patches a character, again at the end of every recalculation, so it covers old saves too. |
 | [`rq.chara.get`](#rqcharaget) | Returns everything known about a character. |
 | [`rq.chara.set`](#rqcharaset) | Writes character fields by the names `rq.chara.get` uses. |
@@ -667,7 +669,7 @@ See also: [`rq.chara.id_of`](rq.chara.md#rqcharaid_of)
 rq.chara.figure(chara, def) -> integer|nil
 ```
 
-`since 2.73.0`
+`since 2.73.0` `changed 2.80.0`
 
 Draws the party's figure on a quest's map from a 3D model of the mod's own while this character
 leads the party.
@@ -675,9 +677,9 @@ leads the party.
 The party's leader is its first character in rank order (`rq.party.get`). While this character
 leads, the map draws this figure; otherwise the figure `rq.dungeon.figure` set, else the game's.
 On a map the figure follows the leader: read four times a second, it changes as soon as the
-figure stands still, such as after the party screen or a character sent home. The file, its
-animations and its size are as `rq.dungeon.figure` takes them, and so are the story's figures and
-a suspend save.
+figure stands still, such as after the party screen or a character sent home. The file or the
+model, its animations and its size are as `rq.dungeon.figure` takes them, and so are the story's
+figures and a suspend save.
 
 One mod sets a character's figure: the mod that set it may call again with another def or with
 nil, which takes it away. A figure's id may serve several characters and everyone's figure; each
@@ -697,11 +699,13 @@ rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, nil) -- taken away: Kenshin leads w
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `chara` | `integer\|string` | The character number (`rq.ids.chara`, `rq.chara.number`), or a defined character's id. |
-| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file, or nil to take it away. |
+| `def` | [`rq.FigureDef`](../types/rq.FigureDef.md) `\|nil` | The figure's id and file or model, or nil to take it away. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `model` | `integer\|nil` | The figure's model number (`rq.monster.models`), or nil for nil. |
+
+> Changed in 2.80.0: `model`.
 
 See also: [`rq.dungeon.figure`](rq.dungeon.md#rqdungeonfigure)
 
@@ -793,6 +797,77 @@ rq.chara.events("mymod:alice", {
 | `list` | `(fun(s:` [`rq.scene`](rq.scene.md) `, iic: integer)\|` [`rq.SceneFile`](../types/rq.SceneFile.md) `\|string\|` [`rq.CharaEvent`](../types/rq.CharaEvent.md) `)[]\|nil` | The events in order, or nil to take this mod's away. |
 
 See also: [`rq.chara.lines`](rq.chara.md#rqcharalines), [`rq.scene.once`](rq.scene.md#rqsceneonce)
+
+### rq.chara.class
+
+```lua
+rq.chara.class(class, spec)
+```
+
+`since 2.80.0`
+
+Gives one of the game's eight classes a name, a short name, an icon or a vault filter of a mod's.
+
+The classes are 1 Fighter, 2 Guard, 3 Gunner, 4 Sorcerer, 5 Healer, 6 Ranger, 7 Brawler and 8
+Civilian (`rq.ids.class`). What a call gives shows wherever the game shows the class, on the
+screens the game makes after it (one already shown, such as the hub's party cards, keeps what it
+drew until the game makes it again); what it leaves out stays the game's. A class's stats, skills
+and gear stay the game's rules, which `rq.chara.on_recalc`, `rq.chara.on_offer` and
+`rq.item.on_can_equip` change. A new class (9 and up) is not made.
+
+Each mod keeps its last call for a class, so a call gives every field it wants; with several mods a
+field is the last caller's that gives it. nil takes the calling mod's away, and a field no mod
+gives is the game's again.
+
+Raises an error for a class that is not 1 to 8, a spec that is neither an `rq.ClassDef` nor nil
+(an unknown field, a name or short name of the wrong length, an icon CG that shows nothing), an
+empty one, a picture `rq.image.add` or `rq.image.replace` refuses, and when no mod calls it. A call
+that raises an error changes nothing.
+
+```lua
+rq.chara.class(rq.ids.class.SORCERER, { name = "Witch", short = "WI", icon = "icons/witch.png" })
+rq.chara.class(rq.ids.class.SORCERER, nil) -- the game's Sorcerer again
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `class` | `integer` | The class, 1 to 8 (`rq.ids.class`). |
+| `spec` | [`rq.ClassDef`](../types/rq.ClassDef.md) `\|nil` | What to give it, or nil to take this mod's away. |
+
+See also: [`rq.chara.set_class`](rq.chara.md#rqcharaset_class)
+
+### rq.chara.set_class
+
+```lua
+rq.chara.set_class(iic, class) -> integer
+```
+
+`since 2.80.0`
+
+Changes a character's class as the game's character creator does.
+
+The class is set; the old class's starting skills are taken away and the new one's given with the
+creator's uses and ranks, the new ones set for battle in the place of the skills there; and the
+character is recalculated. Its other skills stay.
+An open status page shows it when it is opened again.
+
+Raises an error for a roster slot with no character, a class that is not 1 to 8, with no game
+loaded, and in a fight.
+
+```lua
+local old = rq.chara.set_class(iic, rq.ids.class.HEALER)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `iic` | `integer` | The roster slot. |
+| `class` | `integer` | The class, 1 to 8 (`rq.ids.class`). |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `old` | `integer` | The class it had. |
+
+See also: [`rq.chara.class`](rq.chara.md#rqcharaclass)
 
 ### rq.chara.edit
 

@@ -9,8 +9,8 @@ game's: the title screen, the hub, the vault, the shop, the fights and the saves
 This page puts those calls together. Each example is part of one `init.lua`; set `loader` to
 `2.79.0` in its `mod.json`. The quests, scenes, characters and maps the mod's story is made of
 have pages of their own: [Quests of your own](new-quests.md), [Scenes](scenes.md),
-[The scene editor](scene-editor.md), [A room of your own](mod-rooms.md) and
-[A dungeon from pieces](map-editor.md).
+[The scene editor](scene-editor.md), [Characters](characters.md), [A room of your own](mod-rooms.md)
+and [A dungeon from pieces](map-editor.md).
 
 ## The switch
 
@@ -253,5 +253,6 @@ The game's own roll, at its endings, stays the game's: a game of a mod's own nev
   and [Monsters and enemy groups](monsters.md). Their lines in a fight, after it and on a quest's
   map, and their events on a quest's map, come from
   [`rq.chara.lines`](../reference/api/rq.chara.md#rqcharalines) and
-  [`rq.chara.events`](../reference/api/rq.chara.md#rqcharaevents) (since 2.80.0).
+  [`rq.chara.events`](../reference/api/rq.chara.md#rqcharaevents) (since 2.80.0), as
+  [Characters](characters.md) shows with their figures, familiars and classes.
 - The save files and their folder.

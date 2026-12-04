@@ -24,6 +24,7 @@ An item template for `rq.item.define`.
 | `vanishes` *(optional)* | `boolean` | Vanishes (`消滅します`). |
 | `keep` *(optional)* | `boolean` | The player cannot get rid of it: the vault's DISCARD, SELL and DONATE refuse it, as the game does for Chaos the Darksword (`アイテム_破棄可能` says false). `rq.item.remove` still removes it. Default false. Since 2.50.0. |
 | `on_create` *(optional)* | `fun(ii: integer)` | Runs when an instance is created. |
+| `familiar` *(optional)* | [`rq.FamiliarDef`](rq.FamiliarDef.md) | The item as a familiar, written as the game reads one: the item slot, `subtype` 20 and the monster, class and growth as effects 1 to 3 (no `effects`, and no other `type` or `subtype`), with Flash files of its own shown by its own icon, or a game familiar's look by that familiar's icon (6500 to 6516, 6632). Since 2.80.0. |
 
 ## Used by
 
