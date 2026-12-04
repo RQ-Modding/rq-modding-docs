@@ -115,6 +115,9 @@ Loader version 2.79.0.
 | [`rq.CounterCtx`](types/rq.CounterCtx.md) | What `rq.combat.on_counter` gets after a hit. |
 | [`rq.CounterGuardCtx`](types/rq.CounterGuardCtx.md) | What `rq.counter.on_guard_counter` gets. |
 | [`rq.CreateCtx`](types/rq.CreateCtx.md) | What `rq.chara.on_create` gets. |
+| [`rq.Credits`](types/rq.Credits.md) | What `rq.scene.credits` takes. |
+| [`rq.CreditsCast`](types/rq.CreditsCast.md) | A character beside a page of `rq.scene.credits`, as the game's roll shows the party. |
+| [`rq.CreditsSection`](types/rq.CreditsSection.md) | A section of `rq.scene.credits`: a title and the names under it. |
 | [`rq.CritCtx`](types/rq.CritCtx.md) | What `rq.combat.on_crit` gets where the game rolls a critical. |
 | [`rq.DebugAction`](types/rq.DebugAction.md) | A row on the F3 debug menu. |
 | [`rq.DebugStats`](types/rq.DebugStats.md) | The game's frame and CPU times, and the GPU and monitor it draws for, as `rq.debug.stats` returns them. |

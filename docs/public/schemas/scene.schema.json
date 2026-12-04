@@ -278,6 +278,7 @@
         { "$ref": "#/$defs/step_jingle" },
         { "$ref": "#/$defs/step_bare" },
         { "$ref": "#/$defs/step_world_map" },
+        { "$ref": "#/$defs/step_credits" },
         { "$ref": "#/$defs/step_choice" },
         { "$ref": "#/$defs/step_if" },
         { "$ref": "#/$defs/step_flag" },
@@ -459,6 +460,64 @@
             }
           ]
         }
+      }
+    },
+    "step_credits": {
+      "description": "A roll of credits of the mod's own, in the look and the time of the game's staff roll; it waits until the roll ends (rq.scene.credits; RQ MOD 2.79.0).",
+      "type": "object", "required": ["credits"], "additionalProperties": false,
+      "properties": {
+        "credits": {
+          "type": "object", "additionalProperties": false,
+          "anyOf": [{ "required": ["sections"] }, { "required": ["cast"] }],
+          "properties": {
+            "sections": {
+              "type": "array", "maxItems": 500,
+              "description": "The sections, in order; a page holds up to four.",
+              "items": {
+                "type": "object", "required": ["title"], "additionalProperties": false,
+                "properties": {
+                  "title": { "type": "string", "minLength": 1, "description": "The title, in the game's large green letters." },
+                  "names": {
+                    "anyOf": [
+                      { "type": "string" },
+                      { "type": "array", "items": { "type": "string" } }
+                    ],
+                    "description": "The lines under the title: a text (a line break starts a new line) or a list of texts."
+                  },
+                  "page": { "type": "boolean", "description": "true starts a new page with this section." }
+                }
+              }
+            },
+            "cast": {
+              "type": "array", "maxItems": 500,
+              "description": "The characters: the first beside the first page, and so on.",
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "properties": {
+                  "face": { "$ref": "#/$defs/face", "description": "The face: a CG number, a name of the file's cast (its face, and its name plate when name is left out) or a picture." },
+                  "name": { "type": "string", "description": "The name on the plate under the face." },
+                  "text": { "type": "string", "description": "The text under the plate, fading in once the page has stopped." }
+                }
+              }
+            },
+            "background": {
+              "anyOf": [{ "$ref": "#/$defs/picture" }, { "const": false }],
+              "description": "The background, 1024 by 768, or false for black. Default 10600, the game's roll's."
+            },
+            "music": {
+              "anyOf": [
+                { "type": "integer", "minimum": 1, "description": "A game track." },
+                { "$ref": "#/$defs/soundPath" },
+                { "const": false, "description": "The music left as it is." }
+              ],
+              "description": "The music, played once from its start. Default 104, the game's roll's."
+            },
+            "logo": { "type": "string", "minLength": 1, "description": "The text that ends the roll, as the game's \"ALICE SOFT\"." },
+            "speed": { "type": "number", "minimum": 0.25, "maximum": 10, "description": "How fast the roll goes, times the game's. Default 1." },
+            "skip": { "type": "boolean", "description": "false lets no click stop the roll. Default true." }
+          }
+        },
+        "into": { "$ref": "#/$defs/name", "description": "A variable set to true when the roll played to its end, false when the player stopped it." }
       }
     },
     "step_choice": {

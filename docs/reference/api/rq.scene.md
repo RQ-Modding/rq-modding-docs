@@ -92,6 +92,7 @@ end)
 | [`rq.scene.sound`](#rqscenesound) | Plays a game sound effect by number (`効果音`). |
 | [`rq.scene.jingle`](#rqscenejingle) | Plays a jingle (`Ｒ８ジングル`). |
 | [`rq.scene.world_map`](#rqsceneworld_map) | Shows the game's world map with a place's tag, as a quest's start does (`地図点滅`). |
+| [`rq.scene.credits`](#rqscenecredits) | Plays a roll of credits of the mod's own, in the look and the time of the game's staff roll. |
 | [`rq.scene.clear`](#rqsceneclear) | Clears the scene's pictures (`画面消去`). |
 | [`rq.scene.wait_click`](#rqscenewait_click) | Waits for a click (`キー待ち_クリック`). |
 | [`rq.scene.beeps`](#rqscenebeeps) | Gives a face its beeps: the two sounds the game plays in turn while its lines' letters come in. |
@@ -870,6 +871,62 @@ end)
 | `place` | `integer` | A place of the game's, 1 to 40; with `y` and `name`, a point's x, 0 to 1023. |
 | `y` *(optional)* | `integer` | The point's y, 0 to 767. |
 | `name` *(optional)* | `string` | The name on the point's tag. |
+
+### rq.scene.credits
+
+```lua
+rq.scene.credits(spec) -> boolean
+```
+
+`since 2.79.0`
+
+Plays a roll of credits of the mod's own, in the look and the time of the game's staff roll.
+
+The screen goes black in a second while the background fades in over ten, and the music starts.
+At 15.5 s the first page comes: its sections slide up from the bottom of the right side and its
+character down from the top of the left side, they stop for 8 s while the character's text fades
+in, then slide off the other way; a page every 10.1 s. After the last page, a second's wait and the
+logo; at the end everything fades out in a second with the music, and the track that played before
+comes back. It is drawn over the whole screen and over every mod's HUD, and the game's mouse is
+hidden under it.
+
+While the pages roll, a left click asks the game's "Abridge staff roll?": Yes ends the roll, No goes
+on where it was. The game's skip mode runs the pages faster, as in the game's roll. Before the first
+page and during the logo a click does nothing, as in the game.
+
+It waits until the roll ends, running the game's frames as the game's roll does: call it in a
+scene, in a job from `rq.spawn`, in a quest's `run` or in any callback the game waits under, not
+straight from `rq.on_frame`. In a scene file it is the step `credits`.
+
+The game's own roll, at its endings, stays the game's.
+
+Raises an error for a field that is not one of the above or out of its range, a CG that does not
+exist, a track the game does not have or a sound file that is not in the mod's folder or cannot be
+read, nothing to roll, a call straight from `rq.on_frame`, or a roll that already plays.
+
+```lua
+rq.spawn(function()
+  local watched = rq.scene.credits({
+    sections = {
+      { title = "Story", names = "Mira" },
+      { title = "Pictures", names = { "Mira", "Tomo" } },
+      { title = "Testing", names = { "Ana", "Bea", "Caio" }, page = true },
+    },
+    cast = { { face = 2000, name = "Rance", text = "Off to find the next adventure." } },
+    music = "music/ending.ogg",
+    logo = "MY TEAM",
+  })
+  rq.log(watched and "seen to the end" or "skipped")
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `spec` | [`rq.Credits`](../types/rq.Credits.md) | The sections, cast, background, music, logo, speed and skip. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `played` | `boolean` | true when it played to its end, false when the player stopped it. |
 
 ### rq.scene.clear
 
