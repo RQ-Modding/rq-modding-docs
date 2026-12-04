@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.79.0.
+Loader version 2.80.0.
 
 ## Namespaces
 
@@ -100,9 +100,12 @@ Loader version 2.79.0.
 | [`rq.CastleRoomPlace`](types/rq.CastleRoomPlace.md) | Where a mod's room is this time, from a room's `where()`. |
 | [`rq.CastleRoomSpec`](types/rq.CastleRoomSpec.md) | A mod's room in Rance Castle, for `rq.castle.room`. |
 | [`rq.CharaDef`](types/rq.CharaDef.md) | A character template for `rq.chara.define`. |
-| [`rq.CharaEdit`](types/rq.CharaEdit.md) | A patch for `rq.chara.edit`. `level`, `level_max`, `skills` and `lines` do not apply. |
+| [`rq.CharaEdit`](types/rq.CharaEdit.md) | A patch for `rq.chara.edit`. `level`, `level_max` and `skills` do not apply. |
+| [`rq.CharaEvent`](types/rq.CharaEvent.md) | A character's event on a quest's map, in `rq.chara.events` and `rq.CharaDef.events`. |
 | [`rq.CharaFields`](types/rq.CharaFields.md) | The fields `rq.chara.define` and `rq.chara.edit` share. |
 | [`rq.CharaInit`](types/rq.CharaInit.md) | Stat bonuses that each recalculation adds, in `rq.CharaFields.init`. |
+| [`rq.CharaLines`](types/rq.CharaLines.md) | A character's lines by kind, for `rq.chara.lines`, `rq.CharaDef.lines` and `rq.CharaEdit.lines`. |
+| [`rq.CharaLinesOpts`](types/rq.CharaLinesOpts.md) | How `rq.chara.lines` gives its lines. |
 | [`rq.CharaSkillGrant`](types/rq.CharaSkillGrant.md) | A skill a character gets, in `rq.CharaFields.skills` and `rq.CharaEdit.learn`. |
 | [`rq.CharaSlot`](types/rq.CharaSlot.md) | One row of a character's skill list, from `rq.chara.slots`. |
 | [`rq.CharaState`](types/rq.CharaState.md) | Everything `rq.chara.get` returns about a character. `rq.chara.set` takes the same names. |

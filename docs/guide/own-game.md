@@ -250,5 +250,8 @@ The game's own roll, at its endings, stays the game's: a game of a mod's own nev
 - The fights and their rules, the result screen after a quest.
 - The game's characters, items and monsters, which the mod uses or leaves alone; a mod's own come
   from [`rq.chara.define`](../reference/api/rq.chara.md), [`rq.item.define`](../reference/api/rq.item.md)
-  and [Monsters and enemy groups](monsters.md).
+  and [Monsters and enemy groups](monsters.md). Their lines in a fight, after it and on a quest's
+  map, and their events on a quest's map, come from
+  [`rq.chara.lines`](../reference/api/rq.chara.md#rqcharalines) and
+  [`rq.chara.events`](../reference/api/rq.chara.md#rqcharaevents) (since 2.80.0).
 - The save files and their folder.

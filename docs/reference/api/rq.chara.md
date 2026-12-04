@@ -65,6 +65,8 @@ rq.chara.edit(62, { init = { eva = 50, spd = 25 }, learn = { { id = 246, n = 2 }
 | [`rq.chara.id_of`](#rqcharaid_of) | Returns the text id of a defined character number. |
 | [`rq.chara.no`](#rqcharano) | Returns the character number of a defined text id. |
 | [`rq.chara.figure`](#rqcharafigure) | Draws the party's figure on a quest's map from a 3D model of the mod's own while this character leads the party. |
+| [`rq.chara.lines`](#rqcharalines) | Gives a character lines in pools by kind, a game character's too. |
+| [`rq.chara.events`](#rqcharaevents) | Gives a character events: scenes it plays on a quest's map, each once per save. |
 | [`rq.chara.edit`](#rqcharaedit) | Patches a character, again at the end of every recalculation, so it covers old saves too. |
 | [`rq.chara.get`](#rqcharaget) | Returns everything known about a character. |
 | [`rq.chara.set`](#rqcharaset) | Writes character fields by the names `rq.chara.get` uses. |
@@ -388,7 +390,7 @@ This is what the game's price (`スキルポン`) reads when it raises the cost 
 rq.chara.define(def) -> integer
 ```
 
-`since 0.4.0` `changed 2.70.1` `changed 2.71.0` `changed 2.72.0`
+`since 0.4.0` `changed 2.70.1` `changed 2.71.0` `changed 2.72.0` `changed 2.80.0`
 
 Registers a character template.
 
@@ -398,9 +400,21 @@ template. Up to 1024 templates, every mod's together.
 The number is `def.no`, else the id's hash (see `rq.CharaDef.no`), and the save keeps it: a
 character keeps its number as long as its id and `no` stay. `rq.chara.no` gives an id's number.
 
+`lines` by kind and `events` are the defining mod's, as `rq.chara.lines` and `rq.chara.events`
+give them: other mods' lines join them or take their place by kind, and the mod's own
+`rq.chara.events` for the character replaces its `events`. Defining the id again replaces both.
+
 Raises an error for a missing or too long id, a `no` that is not a whole number from 1000 to 9999,
-an id whose number another id already has (naming both ids and their mods), `lines` that is not a
-list of at most 5, or a 1025th template.
+an id whose number another id already has (naming both ids and their mods), `lines` that is not an
+`rq.CharaLines` (more than 5 in the list among them), `events` that `rq.chara.events` refuses, or
+a 1025th template.
+
+```lua
+rq.chara.define({ id = "mymod:alice", name = "Alice", class = 1, level = 5,
+  lines = { own_turn = { "My turn!", "Watch this." }, attack = "Hyah!", win = "We did it!",
+    map = { "Which way now?", "(It's so quiet here...)" } },
+  events = { "scenes/alice-camp.json" } })
+```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -415,6 +429,8 @@ list of at most 5, or a 1025th template.
 > Changed in 2.71.0: `no`; 1024 templates (96 before); the error names both mods.
 
 > Changed in 2.72.0: `face` and `portrait` take an `rq.ImageFile`.
+
+> Changed in 2.80.0: `lines` takes pools by kind (`rq.CharaLines`), and `events`; a key of `lines` that is neither a place from 1 to 5 nor a kind is refused.
 
 See also: [`rq.chara.recruit`](rq.chara.md#rqchararecruit)
 
@@ -689,13 +705,102 @@ rq.chara.figure(rq.ids.chara.KENSHIN_UESUGI, nil) -- taken away: Kenshin leads w
 
 See also: [`rq.dungeon.figure`](rq.dungeon.md#rqdungeonfigure)
 
+### rq.chara.lines
+
+```lua
+rq.chara.lines(who, lines, opts)
+```
+
+`since 2.80.0`
+
+Gives a character lines in pools by kind, a game character's too.
+
+The game draws a character's lines from pools by kind: one of each kind each time it registers the
+character's lines (at each of its turns in a fight, and each time it asks for a line after a fight
+or on the map), so a fight's line is the one drawn at the character's last turn. A mod's lines go
+into those pools: with `add` each kind's lines join the character's own and are drawn among them,
+else the kinds given take the place of its own and the others stay as they were. A character's
+own lines are the game's for a game character, and its define's (`rq.CharaDef.lines`) for a mod's.
+
+A mod's character speaks after a fight and on the map only with lines from these pools: the game
+has none for it. The `poison` and `low_hp` lines take the place of any character's turn line while
+they hold. A line the game gives a skill of its own (Rance Attack's) stays the game's.
+
+Each mod keeps its last call's lines for a character, and several mods' lines go together; the
+character's own lines of a kind go out when one of them gives that kind without `add`. nil takes
+the calling mod's lines away. A character in the roster draws again at once.
+
+Raises an error for a character that is neither a number from 1 to 9999 nor a defined character's
+id, lines that are not an `rq.CharaLines` (an unknown kind, an empty list or more than 20 lines, a
+line that is not a text or is empty, a place and its kind together) or give no line, and opts
+that are not an `rq.CharaLinesOpts`.
+
+```lua
+rq.chara.lines(rq.ids.chara.RANCE, {
+  win = { "Gahahaha! Too easy!", "Who's next?" },
+  map = "Where's the treasure?",
+}, { add = true })
+rq.chara.lines("mymod:alice", { poison = "Ugh... I feel sick...", low_hp = "Not... yet..." })
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `who` | `integer\|string` | The character number (`rq.ids.chara`), or a defined character's id. |
+| `lines` | [`rq.CharaLines`](../types/rq.CharaLines.md) `\|nil` | The lines, or nil to take this mod's away. |
+| `opts` *(optional)* | [`rq.CharaLinesOpts`](../types/rq.CharaLinesOpts.md) | Whether they join the character's own lines. |
+
+See also: [`rq.chara.events`](rq.chara.md#rqcharaevents)
+
+### rq.chara.events
+
+```lua
+rq.chara.events(who, list)
+```
+
+`since 2.80.0`
+
+Gives a character events: scenes it plays on a quest's map, each once per save.
+
+At the third new area the party walks into on a quest's map the game picks a party member, not the
+one it picked last time, and plays that member's next event if it has one. There the first of the
+mods' events for that character not seen yet, whose `when` allows it, plays as the mod that gave
+it, over the map, and is marked seen in the save as `rq.scene.once` marks a scene; the game's own
+events for the character wait until the mods' are all seen. The map goes on after it.
+
+The game plays none on the maps of the Building, the Snow, the Water Cave, the Burning Forest, the
+Tower and the Waterside tilesets, in one of its quests, nor while a quest has locked the party; a
+quest of a mod's own plays them unless its map has `chatter = false`.
+
+Each mod keeps its last call's list for a character; the lists of several mods play in the order
+of their first calls. nil or an empty list takes the calling mod's away. A defined character's
+`events` (`rq.CharaDef.events`) are its defining mod's list.
+
+Raises an error for a character that is neither a number from 1 to 9999 nor a defined character's
+id, a list that is not a list of scenes and `rq.CharaEvent`, a path `rq.scene.file` refuses, and
+two entries kept by one flag (give one an `id`).
+
+```lua
+rq.chara.events("mymod:alice", {
+  "scenes/alice-1.json",
+  { id = "alice-2", scene = "scenes/alice-2.json", when = function() return rq.quests.state("mymod:ruins") == 2 end },
+  function(s, iic) s.narrate("Alice stops and listens.") end,
+})
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `who` | `integer\|string` | The character number (`rq.ids.chara`), or a defined character's id. |
+| `list` | `(fun(s:` [`rq.scene`](rq.scene.md) `, iic: integer)\|` [`rq.SceneFile`](../types/rq.SceneFile.md) `\|string\|` [`rq.CharaEvent`](../types/rq.CharaEvent.md) `)[]\|nil` | The events in order, or nil to take this mod's away. |
+
+See also: [`rq.chara.lines`](rq.chara.md#rqcharalines), [`rq.scene.once`](rq.scene.md#rqsceneonce)
+
 ### rq.chara.edit
 
 ```lua
 rq.chara.edit(who, patch)
 ```
 
-`since 0.4.0` `changed 1.2.1` `changed 2.71.0` `changed 2.72.0`
+`since 0.4.0` `changed 1.2.1` `changed 2.71.0` `changed 2.72.0` `changed 2.80.0`
 
 Patches a character, again at the end of every recalculation, so it covers old saves too.
 
@@ -719,6 +824,8 @@ rq.chara.edit("mymod:alice", { init = { spd = 10 }, weakness_known = true })
 > Changed in 2.71.0: 1024 patches (192 before).
 
 > Changed in 2.72.0: `face` and `portrait` take an `rq.ImageFile`.
+
+> Changed in 2.80.0: `lines` applies, as `rq.chara.lines` without `add`; with it the id must be defined first.
 
 ### rq.chara.get
 
