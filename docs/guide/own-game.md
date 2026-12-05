@@ -74,6 +74,11 @@ The game opens Rance Castle at one of its quests' clear. Under the switch it sta
 `castle = true`, which opens it from the new game on, with the rooms the game makes for a new
 game and every mod's `rq.castle.room`.
 
+### CG mode
+
+Under the switch CG mode leaves the game's 219 pictures out: it shows the mods' own entries
+alone, numbered from 1, which `rq.cgmode.add` makes (since 2.82.0, [In CG mode](pictures.md#in-cg-mode)).
+
 ### Other mods
 
 One mod at a time makes the game its own; a second mod's call names both. `rq.game.owner()` gives

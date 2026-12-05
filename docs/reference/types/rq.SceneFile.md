@@ -12,4 +12,4 @@ scene's `s` in a scene that plays already.
 
 ## Used by
 
-[`rq.CharaDef`](rq.CharaDef.md), [`rq.CharaEvent`](rq.CharaEvent.md), [`rq.chara.events`](../api/rq.chara.md#rqcharaevents), [`rq.scene.file`](../api/rq.scene.md#rqscenefile), [`rq.scene.once`](../api/rq.scene.md#rqsceneonce), [`rq.scene.play`](../api/rq.scene.md#rqsceneplay), [`rq.scene.start`](../api/rq.scene.md#rqscenestart)
+[`rq.CgModeEntry`](rq.CgModeEntry.md), [`rq.CharaDef`](rq.CharaDef.md), [`rq.CharaEvent`](rq.CharaEvent.md), [`rq.chara.events`](../api/rq.chara.md#rqcharaevents), [`rq.scene.file`](../api/rq.scene.md#rqscenefile), [`rq.scene.once`](../api/rq.scene.md#rqsceneonce), [`rq.scene.play`](../api/rq.scene.md#rqsceneplay), [`rq.scene.start`](../api/rq.scene.md#rqscenestart)

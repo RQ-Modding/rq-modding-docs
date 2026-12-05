@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.81.0.
+Loader version 2.82.0.
 
 ## Namespaces
 
@@ -11,6 +11,7 @@ Loader version 2.81.0.
 | [`rq.ain`](api/rq.ain.md) | Reaches into the game's own code (the AIN): call, hook and patch its functions, and read and write its globals. |
 | [`rq.battle`](api/rq.battle.md) | Hooks into fights: events, ally skill select, marks and buffs on the cards, faces, states, drops, and scripted fights. |
 | [`rq.castle`](api/rq.castle.md) | Reads the castle: whether it is open, its rooms and who is in them. |
+| [`rq.cgmode`](api/rq.cgmode.md) | CG mode's entries of a mod's own: pictures and recollections the player unlocks, beside the game's. |
 | [`rq.chara`](api/rq.chara.md) | Reads and changes characters: their skills, stats, the skill buy list, and the roster. |
 | [`rq.chest`](api/rq.chest.md) | The chance of opening a red chest. |
 | [`rq.combat`](api/rq.combat.md) | Changes physical damage, accuracy and criticals. |
@@ -100,6 +101,9 @@ Loader version 2.81.0.
 | [`rq.CastleRoomInfo`](types/rq.CastleRoomInfo.md) | A mod's room, as `rq.castle.rooms` lists it. |
 | [`rq.CastleRoomPlace`](types/rq.CastleRoomPlace.md) | Where a mod's room is this time, from a room's `where()`. |
 | [`rq.CastleRoomSpec`](types/rq.CastleRoomSpec.md) | A mod's room in Rance Castle, for `rq.castle.room`. |
+| [`rq.CgModeEntry`](types/rq.CgModeEntry.md) | An entry of `rq.cgmode.add`. |
+| [`rq.CgModeInfo`](types/rq.CgModeInfo.md) | An entry from `rq.cgmode.entries`. |
+| [`rq.CgModeReplayCtx`](types/rq.CgModeReplayCtx.md) | What a recollection's function gets after its scene. |
 | [`rq.CharaDef`](types/rq.CharaDef.md) | A character template for `rq.chara.define`. |
 | [`rq.CharaEdit`](types/rq.CharaEdit.md) | A patch for `rq.chara.edit`. `level`, `level_max` and `skills` do not apply. |
 | [`rq.CharaEvent`](types/rq.CharaEvent.md) | A character's event on a quest's map, in `rq.chara.events` and `rq.CharaDef.events`. |

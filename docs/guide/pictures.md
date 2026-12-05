@@ -105,6 +105,73 @@ To change the motion itself, or to make an animation of your own from frames, se
 [Animations](./animations): since loader 2.63.0 a mod can put a whole Flash file of its own in place
 of the game's, or play one anywhere.
 
+## In CG mode
+
+The game's CG mode (SYSTEM, CG MODE) shows the pictures of its scenes, each a tile that stays dark
+until a scene has shown its picture, some with a REPLAY that plays the scene again. Since loader
+2.82.0 `rq.cgmode.add` puts entries of your own there, beside the game's 219:
+
+```lua
+local NIGHT = rq.image.add("mymod:harbour-night", "pictures/harbour-night.png")
+
+rq.cgmode.add({
+  id = "harbour-night",
+  cg = NIGHT,                                  -- its picture
+  extra = { "pictures/harbour-night-2.png" },  -- more pictures, shown after it
+  scene = "scenes/harbour-night.json",         -- what its REPLAY plays
+})
+```
+
+`cg` and each `extra` are a CG number or a picture file's path in your mod's folder. Draw them at
+1024×768, as the game's scene pictures are: the viewer shows a picture at its own size from the top
+left, on black. The tile is `thumb`, 192×144, or the picture shrunk when you give none.
+
+**Where it shows.** The mods' entries come after the game's, at 220 to 300, in the order they were
+made; `at` asks for a number (`at = 250`), which another entry may not have. CG mode's count, pages
+and scroll bar follow, and the small map of every entry along the top draws its columns closer, so
+300 entries fit. In [a game of your own](./own-game) the game's entries are left out and yours start
+at 1.
+
+![CG mode's last page with 300 entries: the count 149／300 at the top right, the small map's 75 columns with its frame over the last five, the game's dark tiles 281 to 299 and a mod's tile, No. 81, at 300 marked NEW](/cgmode/page.png)
+
+**Unlocking.** An entry unlocks as the game's do, when a scene shows its picture: `s.cg(NIGHT)` in a
+scene of yours, or a scene file's `cg` step on that number. Or unlock it from your code, once the
+game runs (in a scene, a callback or a job; not while `init.lua` loads):
+
+```lua
+rq.cgmode.unlock("harbour-night")   -- with its extra pictures
+```
+
+An unlocked entry stays unlocked in CG mode's own file, for every save of that copy of the game, as
+the game's pictures do. An extra picture shows in the viewer once a scene has shown it or `unlock`
+unlocked the entry. `rq.cgmode.lock(id)` locks it again; an entry on a game CG that the game has
+shown stays unlocked, as that mark is the game's.
+
+**The recollection.** REPLAY plays the entry's `scene`: a function `function(s, ctx)`, as
+`rq.scene.play` plays one, or a scene file, which gets the value `{replay}` true. A recollection only
+shows a scene again, so it should not change the save: while it plays, `rq.cgmode.replaying()` is
+true, `rq.scene.seen` only reads, and `rq.scene.once` and a scene file's `once` play without asking
+or marking. Anything else your scene gives (money, items, a quest opened) it gives again; keep that
+out of a recollection, or skip it:
+
+```lua
+scene = function(s, ctx)
+  s.cg(NIGHT)
+  s.say(2000, "The harbour, at night.")
+  if not rq.cgmode.replaying() then rq.item.give("mymod:lantern") end
+end,
+```
+
+The music that played before it comes back after it.
+
+**What a mod can read.** `rq.cgmode.entries()` lists the mods' entries with their numbers now,
+whether each is unlocked, whether the player has seen it (its tile no longer marked NEW) and how many
+times it was viewed. The seen marks and views are kept by RQ MOD in the profile, not in a save.
+Nothing of the entries goes into a save: CG mode's lists are written as it opens and put back as it
+closes, so a save loads the same without your mod.
+
+![CG mode in a game of a mod's own: the count 004／258, the mod's entries from 1, four of them unlocked (a picture of the mod's at 002 and three plain tiles marked No. 2, No. 3 and No. 4)](/cgmode/own.png)
+
 ## Things to know
 
 - **A moving picture is still** where the game copies part of the picture or draws on it, such as
