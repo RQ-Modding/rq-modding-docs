@@ -12,8 +12,10 @@ moves to the [Changelog](changelog.md).
   chest contents, directions and battle results.
 - **Players' comfort.** A gamepad plays the game since 2.84.0, every screen the keys reach, a quest's
   map walked by the left stick the way it points, and the right stick as the mouse where only the
-  mouse reaches ([A gamepad](guide/install.md#a-gamepad)). Next: the game itself saying on its main
-  menu that RQ MOD or an installed mod has an update, from the same list as RQ Manager.
+  mouse reaches ([A gamepad](guide/install.md#a-gamepad)). RQ Manager 1.1.0 writes what is newer
+  into the game folder each time it reads its list ([What is newer, in the game](guide/manager.md#what-is-newer-in-the-game));
+  next: the game itself saying on its main menu and in Config that RQ MOD or an installed mod has an
+  update, from that file.
 
 ## Wanted in the API
 
@@ -65,7 +67,8 @@ When a mod asks for it, or at low priority.
   (`rqmod-ctl flashdump`). Later, if asked: a sprite sheet as `build`'s input.
 - **A program that installs RQ MOD and its mods.** Came on 2026-11-19, in its own repository:
   [RQ Manager](guide/manager.md) 1.0.0 installs and updates RQ MOD and the listed mods, turns mods off and on, removes them and puts the last version
-  back, from the same list as the [Mods](mods.md) page. Later: "update available" in the game itself.
+  back, from the same list as the [Mods](mods.md) page. 1.1.0 writes what is newer for the game to
+  show (see Players' comfort above).
 - **A browser for the game's files.** Came with 2.43.0: [Rance Browser](guide/file-browser.md) (RQ
   Browser until 2.55.1, now in its own repository) shows the game's CGs, Flash files, music, sounds,
   3D textures and the names of `rq.ids` with their pictures, gives the Lua line that replaces or

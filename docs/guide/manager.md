@@ -56,6 +56,17 @@ Each change asks first when it does more than you clicked:
 
 Restart the game after a change: mods load when the game starts.
 
+## What is newer, in the game
+
+Each time RQ Manager reads the list (when its window opens, at **Try again**, and with each
+command), it writes `rq-manager\updates.json` in the game folder (since 1.1.0): the latest RQ MOD
+and each mod of the list, installed or not, with their dates and release notes. RQ MOD reads that
+file to tell you in the game what has a newer release (from RQ MOD 2.85.0); the game itself never
+goes on the network. So the news is as fresh as the last time the Manager looked.
+
+To keep it fresh without opening the window, make a shortcut to `rq-manager.exe check` (or a task in
+Windows' Task Scheduler that runs it): it reads the list, writes the file and closes.
+
 ## What it keeps safe
 
 - **Your saves.** The Manager never writes or removes them. Before a mod that leaves things in the
@@ -100,6 +111,7 @@ In the game folder, beside `mods`:
 | `save-copies\` | The copies of the save folder |
 | `rq-manager.log` | What it did. Attach it to a bug report |
 | `busy` | Only while a Manager changes the folder (since 1.0.1); gone when it ends |
+| `updates.json` | The latest RQ MOD and mods of the list, for the game to say what is newer (since 1.1.0) |
 
 Its own settings (the game folders it was used on) are in `%LOCALAPPDATA%\RQ Manager`. To stop using
 the Manager, delete its folder `RQ Manager` and that folder; the game folder's `rq-manager` can go too
@@ -124,8 +136,9 @@ The [Discord server](https://discord.gg/maCKqfTGne) is the place to ask.
 The same work with no window, for scripts:
 
 ```text
-rq-manager [--game DIR] [--yes] [--no-save-copy] COMMAND [ID...]
+rq-manager [--game DIR] [--offline] [--yes] [--no-save-copy] COMMAND [ID...]
     status                       JSON: RQ MOD, each mod and its state
+    check                        reads the list, writes rq-manager\updates.json and prints it
     install-rqmod | update-rqmod | remove-rqmod
     install ID... | update ID... | update-all
     off ID... | on ID... | remove ID... | restore ID|rqmod | fix FOLDER
@@ -134,4 +147,5 @@ rq-manager [--game DIR] [--yes] [--no-save-copy] COMMAND [ID...]
 
 A change that would ask a question in the window ends with exit code 3 and prints the question;
 `--yes` answers yes. Exit codes: 0 done, 1 failed, 2 a wrong command line, 3 asks first.
+`--offline` shows the list read last time without asking the site (since 1.1.0).
 `rq-manager --help` lists the rest.
