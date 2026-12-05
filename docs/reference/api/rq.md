@@ -36,6 +36,7 @@ end)
 | [`rq.agent`](rq.agent.md) | Lets the test pipe (`rqmod-ctl`) see and press a mod's controls. |
 | [`rq.ain`](rq.ain.md) | Reaches into the game's own code (the AIN): call, hook and patch its functions, and read and write its globals. |
 | [`rq.battle`](rq.battle.md) | Hooks into fights: events, ally skill select, marks and buffs on the cards, faces, states, drops, and scripted fights. |
+| [`rq.camera`](rq.camera.md) | The 3D view's camera, held and moved by a mod, on a quest's map and in a fight. |
 | [`rq.castle`](rq.castle.md) | Reads the castle: whether it is open, its rooms and who is in them. |
 | [`rq.cgmode`](rq.cgmode.md) | CG mode's entries of a mod's own: pictures and recollections the player unlocks, beside the game's. |
 | [`rq.chara`](rq.chara.md) | Reads and changes characters: their skills, stats, the skill buy list, and the roster. |

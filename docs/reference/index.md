@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.82.0.
+Loader version 2.83.0.
 
 ## Namespaces
 
@@ -10,6 +10,7 @@ Loader version 2.82.0.
 | [`rq.agent`](api/rq.agent.md) | Lets the test pipe (`rqmod-ctl`) see and press a mod's controls. |
 | [`rq.ain`](api/rq.ain.md) | Reaches into the game's own code (the AIN): call, hook and patch its functions, and read and write its globals. |
 | [`rq.battle`](api/rq.battle.md) | Hooks into fights: events, ally skill select, marks and buffs on the cards, faces, states, drops, and scripted fights. |
+| [`rq.camera`](api/rq.camera.md) | The 3D view's camera, held and moved by a mod, on a quest's map and in a fight. |
 | [`rq.castle`](api/rq.castle.md) | Reads the castle: whether it is open, its rooms and who is in them. |
 | [`rq.cgmode`](api/rq.cgmode.md) | CG mode's entries of a mod's own: pictures and recollections the player unlocks, beside the game's. |
 | [`rq.chara`](api/rq.chara.md) | Reads and changes characters: their skills, stats, the skill buy list, and the roster. |
@@ -82,6 +83,8 @@ Loader version 2.82.0.
 | [`rq.BattleOrderAfterCtx`](types/rq.BattleOrderAfterCtx.md) | What `rq.battle.on_order_after` gets after the game built the turn list. |
 | [`rq.BattleOrderCtx`](types/rq.BattleOrderCtx.md) | What `rq.battle.on_order` gets before the game builds the turn list. |
 | [`rq.BattleSelectKeyCtx`](types/rq.BattleSelectKeyCtx.md) | What `rq.battle.on_select_key` gets. |
+| [`rq.BattleShownCtx`](types/rq.BattleShownCtx.md) | What `rq.battle.on_shown` gets. |
+| [`rq.BattleShownEnemy`](types/rq.BattleShownEnemy.md) | An enemy in `rq.BattleShownCtx`. |
 | [`rq.BattleSnap`](types/rq.BattleSnap.md) | What `rq.battle.snapshot` returns: a copy of the fight screen. |
 | [`rq.BattleStartCtx`](types/rq.BattleStartCtx.md) | What `rq.battle.on_start` gets. |
 | [`rq.BattleStates`](types/rq.BattleStates.md) | Every state of a character, from `rq.battle.states`. |
@@ -93,6 +96,12 @@ Loader version 2.82.0.
 | [`rq.BuffDef`](types/rq.BuffDef.md) | A mod's buff on a card, for `rq.battle.set_buff` and `set_rank_buff`. |
 | [`rq.BuffInfo`](types/rq.BuffInfo.md) | One mark a card shows, from `rq.battle.buffs`. |
 | [`rq.BuyCtx`](types/rq.BuyCtx.md) | What an `rq.shop.on_buy` callback gets. |
+| [`rq.CameraGamePose`](types/rq.CameraGamePose.md) | The game's own camera, in `rq.CameraInfo` while a mod holds the camera. |
+| [`rq.CameraInfo`](types/rq.CameraInfo.md) | What `rq.camera.get` gives. |
+| [`rq.CameraMove`](types/rq.CameraMove.md) | A move of `rq.camera.move`: a pose, or a `path` of poses, with its time. |
+| [`rq.CameraPlace`](types/rq.CameraPlace.md) | A point by a place in the view, for `rq.camera.move`: one of `cell`, `party` and `on`. |
+| [`rq.CameraPose`](types/rq.CameraPose.md) | A pose of the camera, for `rq.camera.move` and its `path`. |
+| [`rq.CameraRelease`](types/rq.CameraRelease.md) | A release of `rq.camera.release`. |
 | [`rq.CanBuyCtx`](types/rq.CanBuyCtx.md) | What an `rq.shop.on_can_buy` callback gets. |
 | [`rq.CanEquipCtx`](types/rq.CanEquipCtx.md) | What `rq.item.on_can_equip` gets for one item and one character. |
 | [`rq.CapCtx`](types/rq.CapCtx.md) | What `rq.combat.on_cap` gets for one hit. |
@@ -350,6 +359,7 @@ Loader version 2.82.0.
 | --- | --- |
 | `rq.QuestArrival` | `"start"\|"N"\|"S"\|"E"\|"W"\|{x: integer, z: integer, face?: "north"\|"east"\|"south"\|"west"}` |
 | `rq.ImageFit` | `"stretch"\|"contain"\|"cover"\|"none"` |
+| `rq.CameraPoint` | `number[]\|rq.CameraPlace` |
 | `rq.GameButtonState` | `"button"\|"row"\|"aside"\|"hidden"` |
 | `rq.StatusPageMode` | `"party"\|"party-edit"\|"party-store"\|"battle-result"` |
 

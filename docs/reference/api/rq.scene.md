@@ -232,7 +232,7 @@ Returns whether a mod scene plays, or `rq.scene.start` waits to play one.
 rq.scene.file(path, opts) -> rq.SceneFile
 ```
 
-`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1` `changed 2.79.0` `changed 2.82.0`
+`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1` `changed 2.79.0` `changed 2.82.0` `changed 2.83.0`
 
 Returns a scene file of the mod: a scene written as JSON, for `rq.scene.play`, `once` and `start`.
 
@@ -244,7 +244,8 @@ step key, with its options beside it, such as `{ "say": "pluepet", "text": "\"He
 (`say`, `think`, `narrate`, with a list of pages and a `voice`), pictures, music and sounds, the
 screen's effects, `world_map` (the game's map at a place, as a quest's start shows it,
 `rq.scene.world_map`), `credits` (`rq.scene.credits`), `fight` (`rq.scene.fight`), `item` (an item
-given and shown, `rq.item.give` and `rq.scene.item`), `choice`, `if`, `flag`, `unflag`, `call` (a
+given and shown, `rq.item.give` and `rq.scene.item`), `camera` (`rq.camera`'s hold, move or
+release, given back at the file's end), `choice`, `if`, `flag`, `unflag`, `call` (a
 function the mod names with `rq.scene.functions`), `label`, `goto`, `end` and `cmd`. `{name}` in a
 line takes a variable: one set by `into` (a choice's pick, a call's result, a fight's result, an
 item's instance) or given in `opts.vars`.
@@ -303,6 +304,8 @@ end })
 > Changed in 2.79.0: The `credits` step.
 
 > Changed in 2.82.0: The `fight` and `item` steps, and a line's `voice`.
+
+> Changed in 2.83.0: The `camera` step.
 
 See also: [`rq.scene.check`](rq.scene.md#rqscenecheck), [`rq.scene.functions`](rq.scene.md#rqscenefunctions)
 

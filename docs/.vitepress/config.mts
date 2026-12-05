@@ -77,6 +77,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'Quests of your own', link: '/guide/new-quests' },
       { text: 'Places and the hub', link: '/guide/places' },
       { text: 'Scenes', link: '/guide/scenes' },
+      { text: 'The camera', link: '/guide/camera' },
       { text: 'The scene editor', link: '/guide/scene-editor' },
       { text: 'A game of your own', link: '/guide/own-game' },
       { text: "Buttons in the game's menus", link: '/guide/game-menus' },

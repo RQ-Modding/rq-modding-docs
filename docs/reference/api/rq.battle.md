@@ -57,6 +57,7 @@ end)
 | [`rq.battle.effects`](#rqbattleeffects) | Lists the mods' 3D effects (`rq.battle.effect`), in the order they were first made. |
 | [`rq.battle.play_effect`](#rqbattleplay_effect) | Plays a mod's 3D effect (`rq.battle.effect`) in the fight: on an enemy and its bones, or at a point of the fight. |
 | [`rq.battle.bones`](#rqbattlebones) | Lists the bones of the enemy at a place, by the names an effect's places and `rq.battle.play_effect`'s `bone` take. |
+| [`rq.battle.motion`](#rqbattlemotion) | Plays one of an enemy's motions as the fight plays them: its idle, attack, big attack or damage. |
 | [`rq.battle.force_hit`](#rqbattleforce_hit) | Decides every accuracy check, of allies and enemies, until `force_hit(nil)`. |
 | [`rq.battle.time`](#rqbattletime) | Returns the actions left in this fight, the number on the TIME REMAINING panel. |
 | [`rq.battle.set_time`](#rqbattleset_time) | Sets the actions left in this fight. |
@@ -1088,6 +1089,39 @@ if bones then rq.log(table.concat(bones, ", ")) end
 | --- | --- | --- |
 | `bones` | `string[]\|nil` | Its bones, in its model's order. |
 
+### rq.battle.motion
+
+```lua
+rq.battle.motion(on, motion, opts) -> true|nil, string?
+```
+
+`since 2.83.0`
+
+Plays one of an enemy's motions as the fight plays them: its idle, attack, big attack or damage.
+
+For a boss's entrance, with `rq.battle.on_shown`, the camera and `rq.battle.play_effect`. An attack,
+a big attack or a damage plays once, then the enemy goes back to its idle; the idle goes on. The
+game's next motion for the enemy (its turn, a hit) takes the place of one that plays. A model with
+no big attack plays its attack, as in its turn. Asked for the motion it plays, it goes on with it.
+
+Raises an error for a place that is not 1 to 5, a motion it does not know, an option it does not
+know, or `wait` straight from `rq.on_frame`.
+
+```lua
+rq.battle.motion(2, "attack")
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `on` | `integer` | The enemy's place, 1 to 5. |
+| `motion` | `"idle"\|"attack"\|"big_attack"\|"damage"` | The motion. |
+| `opts` *(optional)* | `{wait?: boolean}` | `wait`: return when it has played and the enemy is back in its idle. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `played` | `true\|nil` | true when it plays (with `wait`, when it has). |
+| `why` | `string?` | Why not: `"not in a fight"`, `"no monster at place 3"`, `"the monster at place 3 is not shown"`, `"the monster at place 3 is changing its motion"` (for the 100 ms the game blends one motion into the next, when it takes none) or `"the monster at place 3 has no motion damage"`. |
+
 ### rq.battle.force_hit
 
 ```lua
@@ -1176,6 +1210,7 @@ Returns a copy of what the fight screen shows.
 | [`rq.battle.on_study`](#rqbattleon_study) | Calls `fn` for each of Athena 2.0's Studies that fired after a fight, to change its gain. |
 | [`rq.battle.on_choose`](#rqbattleon_choose) | Calls `fn` on each turn of an enemy or the familiar, after the game chose a skill and a target and before it acts, to change them. |
 | [`rq.battle.on_hp`](#rqbattleon_hp) | Calls `fn` in a fight each time a character's HP changes. |
+| [`rq.battle.on_shown`](#rqbattleon_shown) | Calls `fn` once per fight, when its 3D view has shown and before its first turn. |
 
 ### rq.battle.on_select_key
 
@@ -1757,6 +1792,41 @@ callbacks.
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `fn` | `fun(ev:` [`rq.HpEvent`](../types/rq.HpEvent.md) `)` | Gets the change. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `remove` | `fun()` | Removes this callback. |
+
+### rq.battle.on_shown
+
+```lua
+rq.battle.on_shown(fn) -> fun()
+```
+
+`since 2.83.0`
+
+Calls `fn` once per fight, when its 3D view has shown and before its first turn.
+
+`rq.battle.on_start` runs before the fight's view is made; this runs after it shows with the enemies
+standing in it, after the game's notice of an ambush. The fight waits for the callback, so a boss's
+entrance plays here: `rq.camera.move` and `rq.battle.motion` with `wait`, and
+`rq.battle.play_effect`, the player's input held meanwhile. An error is logged, and the fight goes on.
+
+```lua
+rq.battle.on_shown(function(ctx)
+  local boss = ctx.enemies[1]
+  if boss and boss.monster == rq.monster.no("mymod:king") then
+    rq.camera.move({ to = { 1.2, 0.6, -1.4 }, look = { on = boss.on, up = 0.5 }, ms = 1200, wait = true })
+    rq.battle.play_effect("mymod:roar", { on = boss.on })
+    rq.battle.motion(boss.on, "big_attack", { wait = true })
+    rq.camera.release({ ms = 800, wait = true })
+  end
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `fn` | `fun(ctx:` [`rq.BattleShownCtx`](../types/rq.BattleShownCtx.md) `)` | Gets the enemies shown. |
 
 | Returns | Type | Description |
 | --- | --- | --- |

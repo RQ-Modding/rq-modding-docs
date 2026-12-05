@@ -287,6 +287,7 @@
         { "$ref": "#/$defs/step_bare" },
         { "$ref": "#/$defs/step_world_map" },
         { "$ref": "#/$defs/step_credits" },
+        { "$ref": "#/$defs/step_camera" },
         { "$ref": "#/$defs/step_fight" },
         { "$ref": "#/$defs/step_item" },
         { "$ref": "#/$defs/step_choice" },
@@ -478,6 +479,103 @@
           ]
         }
       }
+    },
+    "cameraPoint": {
+      "description": "A point: [x, y, z] in metres as the game gives them, y up, or a place in the view, each with up, metres above it.",
+      "oneOf": [
+        {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": { "type": "number", "minimum": -2000, "maximum": 2000 }
+        },
+        {
+          "type": "object", "required": ["cell"], "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "type": "array", "minItems": 2, "maxItems": 2,
+              "items": { "type": "integer", "minimum": 0, "maximum": 49 },
+              "description": "On a quest's map: a cell [x, z], its middle on its floor."
+            },
+            "up": { "$ref": "#/$defs/cameraUp" }
+          }
+        },
+        {
+          "type": "object", "required": ["party"], "additionalProperties": false,
+          "properties": {
+            "party": { "const": true, "description": "On a quest's map: the party's figure at its feet, where it stands at the step." },
+            "up": { "$ref": "#/$defs/cameraUp" }
+          }
+        },
+        {
+          "type": "object", "required": ["on"], "additionalProperties": false,
+          "properties": {
+            "on": { "type": "integer", "minimum": 1, "maximum": 5, "description": "In a fight: the enemy at that place, at its feet." },
+            "up": { "$ref": "#/$defs/cameraUp" }
+          }
+        }
+      ]
+    },
+    "cameraUp": { "type": "number", "minimum": -100, "maximum": 100, "description": "Metres above the place. Default 0." },
+    "cameraPoseFields": {
+      "type": "object",
+      "properties": {
+        "to": { "$ref": "#/$defs/cameraPoint", "description": "Where the camera stands." },
+        "look": { "$ref": "#/$defs/cameraPoint", "description": "A point it looks at, in the place of pitch and yaw." },
+        "pitch": { "type": "number", "minimum": -89, "maximum": 89, "description": "Degrees up; below 0 looks down." },
+        "yaw": { "type": "number", "minimum": -720, "maximum": 720, "description": "Degrees: 0 looks along +z, 90 along -x. A move turns by the shorter way." },
+        "roll": { "type": "number", "minimum": -180, "maximum": 180, "description": "Degrees of tilt." },
+        "fov": {
+          "anyOf": [{ "type": "number", "minimum": 5, "maximum": 150 }, { "const": false }],
+          "description": "The field of view in degrees across, or false for the game's again."
+        }
+      },
+      "not": { "anyOf": [{ "required": ["look", "pitch"] }, { "required": ["look", "yaw"] }] }
+    },
+    "cameraPose": {
+      "description": "A pose of the camera: a field left out keeps the pose before it.",
+      "allOf": [{ "$ref": "#/$defs/cameraPoseFields" }],
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "enum": ["to", "look", "pitch", "yaw", "roll", "fov"] }
+    },
+    "cameraMs": { "type": "integer", "minimum": 0, "maximum": 600000 },
+    "cameraEase": {
+      "enum": ["linear", "in", "out", "in_out"],
+      "description": "How the move goes over its time: evenly, starting slowly, ending slowly, or both. Default \"in_out\"."
+    },
+    "step_camera": {
+      "description": "The 3D view's camera, on a quest's map or in a fight (rq.camera; RQ MOD 2.83.0): \"hold\" holds it where it is, a move eases it to a pose or through a path of poses, \"release\" eases it back to the game's camera. A file that held the camera gives it back at its end. Away from a quest's map and a fight the step is passed by, logged.",
+      "type": "object", "required": ["camera"], "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "oneOf": [
+            { "enum": ["hold", "release"] },
+            {
+              "description": "A move: a pose, or a path of poses, with its time.",
+              "allOf": [{ "$ref": "#/$defs/cameraPoseFields" }],
+              "type": "object", "minProperties": 1,
+              "propertyNames": { "enum": ["to", "look", "pitch", "yaw", "roll", "fov", "path", "ms", "ease"] },
+              "properties": {
+                "path": {
+                  "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/cameraPose" },
+                  "description": "Poses passed through in turn, each an equal share of the time, in the place of one pose's fields."
+                },
+                "ms": { "$ref": "#/$defs/cameraMs", "description": "The move's time in milliseconds. Default 1000; 0 is at once." },
+                "ease": { "$ref": "#/$defs/cameraEase" }
+              },
+              "not": {
+                "required": ["path"],
+                "anyOf": [
+                  { "required": ["to"] }, { "required": ["look"] }, { "required": ["pitch"] },
+                  { "required": ["yaw"] }, { "required": ["roll"] }, { "required": ["fov"] }
+                ]
+              }
+            }
+          ]
+        },
+        "ms": { "$ref": "#/$defs/cameraMs", "description": "With \"release\": the way back's time in milliseconds. Default 500." },
+        "wait": { "type": "boolean", "description": "false goes on with the next step while the camera moves. Default true: the scene waits, the player's input with it." }
+      },
+      "if": { "properties": { "camera": { "const": "release" } } },
+      "else": { "not": { "required": ["ms"] } }
     },
     "step_credits": {
       "description": "A roll of credits of the mod's own, in the look and the time of the game's staff roll; it waits until the roll ends (rq.scene.credits; RQ MOD 2.79.0).",

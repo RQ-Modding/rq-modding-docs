@@ -42,8 +42,8 @@ Open `models/fight-starter.blend`. It holds:
 
 ## 2. The fight's camera and the five places
 
-A fight is drawn by the game's fight camera, and RQ MOD cannot move it. In Blender (Z up, in
-metres):
+A fight is drawn by the game's fight camera, so make the background for it: a mod may move the
+camera for a moment ([The camera](camera.md)), and gives it back. In Blender (Z up, in metres):
 
 - it stands 0.7 m up and 3.4 m south of the middle place (X 0, Y -3.4), looking north (+Y) and 4.8
   degrees down;

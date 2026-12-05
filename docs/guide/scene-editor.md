@@ -95,7 +95,10 @@ it as the line's first page begins. In the game it plays on the Voice mixer, whi
 tab sets in its Voices row ([Voices](scenes.md#voices)). A fight's **Into** gets its result
 (`won`, `lost` or `other`) for an `if` after it, and an item's its instance for a `call`. The step
 `credits` has its own row with **Into**; the roll itself is written in its JSON under the fields
-([Credits](own-game.md#credits)).
+([Credits](own-game.md#credits)). The step **CAMERA** (since RQ MOD 2.83.0) holds the 3D view's
+camera, moves it or gives it back, with the way back's time and **Wait for its end**; a move's pose
+or path is written in its JSON ([The camera](camera.md#in-a-scene-file)). Play from here passes it
+by, as the camera moves only in the game.
 
 A line makes the game's little sounds as its letters come in, as in the game: each face of the
 game has its own pair, and a picture of the mod's gets the game's default pair, unless its cast
