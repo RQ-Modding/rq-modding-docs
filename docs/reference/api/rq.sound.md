@@ -60,10 +60,10 @@ See also: [`rq.sound.stop`](rq.sound.md#rqsoundstop)
 ### rq.sound.add
 
 ```lua
-rq.sound.add(path) -> integer
+rq.sound.add(path, opts) -> integer
 ```
 
-`since 2.78.0`
+`since 2.78.0` `changed 2.82.0`
 
 Gives a sound file of the mod's folder a sound number the game plays as its own.
 
@@ -74,23 +74,32 @@ FLAC, Opus or MP3, up to 64 MB), then read at each play as `rq.sound.play` reads
 memory after the first. The same file gives the same number while the game runs; the numbers are
 made again at each start, so a save keeps none (call it from `init.lua`).
 
+With `mixer = "voice"` the file plays on the game's Voice mixer, which Config's sound tab sets
+in its Voices row, as a voice (`rq.SceneTextOpts.voice`): the game's voice channel, the backlog's
+replay and its mute follow it. The same file gives one number on each mixer.
+
 Raises an error for a missing file, a path out of the mod folder, a file that is not a sound the
-game can read, or past 4096 files.
+game can read, past 4096 files, or a `mixer` other than `"voice"` or `"sound"`.
 
 Costs: one comparison more for each sound the game asks for by number.
 
 ```lua
 local tick = rq.sound.add("sounds/tick.wav")
 rq.scene.sound(tick)
+local hello = rq.sound.add("voice/hello.ogg", { mixer = "voice" })
+rq.scene.start(function(s) s.say(2020, "Hello.", { voice = hello }) end)
 ```
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `path` | `string` | A path in the mod folder. |
+| `opts` *(optional)* | `{mixer?: "sound"\|"voice"}` | `mixer`: the mixer it plays on. Default `"sound"`, the sound effects'. |
 
 | Returns | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The sound number. |
+
+> Changed in 2.82.0: `opts.mixer`.
 
 ### rq.sound.play_flash
 

@@ -150,9 +150,10 @@ shown stays unlocked, as that mark is the game's.
 **The recollection.** REPLAY plays the entry's `scene`: a function `function(s, ctx)`, as
 `rq.scene.play` plays one, or a scene file, which gets the value `{replay}` true. A recollection only
 shows a scene again, so it should not change the save: while it plays, `rq.cgmode.replaying()` is
-true, `rq.scene.seen` only reads, and `rq.scene.once` and a scene file's `once` play without asking
-or marking. Anything else your scene gives (money, items, a quest opened) it gives again; keep that
-out of a recollection, or skip it:
+true, `rq.scene.seen` only reads, `rq.scene.once` and a scene file's `once` play without asking or
+marking, and a scene file's steps `fight` and `item` are passed by (since 2.82.0, nothing fought or
+given). Anything else your scene gives (money, items, a fight from Lua, a quest opened) it gives
+again; keep that out of a recollection, or skip it:
 
 ```lua
 scene = function(s, ctx)

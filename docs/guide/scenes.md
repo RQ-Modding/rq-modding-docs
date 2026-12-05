@@ -63,6 +63,55 @@ scenes too, so a voice pack is a list of these calls in `init.lua`; `nil` gives 
 own again. One line can have its own with `{ beeps = ... }` in its options, and a scene file's cast
 entry with its `beeps` ([The cast](#the-cast)).
 
+### Voices
+
+Rance Quest voices none of its lines, but its engine has a voice channel, and since loader 2.82.0 a
+line can have a voice: `{ voice = ... }` in the options of `s.say`, `s.think` or `s.narrate`, a sound
+file of the mod's by its path or a sound by its number.
+
+```lua
+rq.scene.play(function(s)
+  s.say(2310, "\"Which way?\"", { voice = "voice/magic-which-way.ogg" })
+  s.narrate("A bell rings far away.", { voice = 903 })   -- a sound of the game's
+end)
+```
+
+The voice plays as the line's first letter shows. A file plays on the game's Voice mixer, which a
+row of its own in Config's sound tab sets (**Voices**, under Beep Voices: its volume, Default and
+Mute), so a player can turn the voices down or off and keep the other sounds. The backlog (Page Up
+while a line waits) shows a voiced line in its own colour, and a click on it plays
+its voice again.
+
+![Config's sound tab with its rows Master, BGM, SFX, Jingles, Beep Voices and, under them, Voices, each with Low to High, Default and Mute](/voices/config-voices.png)
+
+`rq.sound.add(path, { mixer = "voice" })` gives the file's number on the Voice mixer, for a mod that
+gives its numbers out once in `init.lua`; a path in `voice` does the same. A voice and its line's
+beeps both play: a mod that voices a face may give it `beeps = false` ([Beeps](#beeps)).
+
+### Fights and items
+
+`s.fight(opts)` plays a fight in the middle of a scene (since loader 2.82.0): it takes
+`rq.battle.start`'s options and gives its two values, then shows the scene's pictures again as
+they were, with a fade, and plays its track again, so the scene goes on over its own background.
+
+```lua
+rq.scene.play(function(s)
+  s.background(5280)
+  s.say(2000, "\"Something moves under the bed.\"")
+  local how = s.fight({ enemies = { 0, rq.ids.monster.COCKROACH, 0 } })
+  if how == "won" then
+    s.say(2000, "\"Ha! Nothing to it.\"")
+  else
+    s.say(2000, "\"...That never happened.\"")
+  end
+end)
+```
+
+A lost fight does not end the game here: the scene goes on with the party as the fight left it,
+and what a loss means is the scene's to say. `s.item(ii)` shows an item the party got, as the game
+shows an item a scene hands over: its jingle, then its window, which waits for a click. Give the
+item first, with `rq.item.give`.
+
 ## A scene as a file
 
 Set `loader` to `2.60.0` in `mod.json`. A scene file goes in the mod's folder, by convention
@@ -112,8 +161,8 @@ beside it. One step per object.
 
 | Step | Example | What it does |
 | --- | --- | --- |
-| `say`, `think` | `{ "say": 2310, "text": "\"Hey.\"" }` | A character's line, or thought. The face is a CG number, a [cast](#the-cast) name or a picture path. Options: `name` (the name plate), `hide_face`, `page` (the game's E frame), `wait` (false: no click, as above a choice). |
-| `narrate` | `{ "narrate": "The bathhouse is quiet." }` | Narration. Options: `paper` (the paper frame), `page`, `wait`. |
+| `say`, `think` | `{ "say": 2310, "text": "\"Hey.\"" }` | A character's line, or thought. The face is a CG number, a [cast](#the-cast) name or a picture path. Options: `name` (the name plate), `hide_face`, `page` (the game's E frame), `wait` (false: no click, as above a choice), `voice` (a sound number or a sound file's path, played with the line's first page; since RQ MOD 2.82.0, see [Voices](#voices)). |
+| `narrate` | `{ "narrate": "The bathhouse is quiet." }` | Narration. Options: `paper` (the paper frame), `page`, `wait`, `voice`. |
 | `clear_text` | `{ "clear_text": true }` | Clears the message window. |
 | `speed` | `{ "speed": 0 }` | The text speed, in milliseconds per character. |
 | `background`, `wallpaper`, `mask_wallpaper`, `portrait`, `mini`, `cg` | `{ "background": 5280, "effect": 1, "time": 500 }` | A picture on that layer: a CG number or a picture path. `effect` is the game's transition, `time` its length in milliseconds. |
@@ -125,6 +174,8 @@ beside it. One step per object.
 | `wait_click` | `{ "wait_click": true }` | Waits for a click. |
 | `world_map` | `{ "world_map": 1 }` | The game's world map with a place's tag, as a quest's start shows it: a place of the game's (1 to 40; 1 is Cidade), a place a mod made with `rq.world.place` by its id, `"edo:harbour"` (since RQ MOD 2.81.0; see [Places and the hub](places.md)), or a point of the mod's own, `{ "x": 640, "y": 300, "name": "Our Camp" }`. A click goes on, and the pictures and the message window are cleared after it. Since RQ MOD 2.62.0. |
 | `credits` | `{ "credits": { "sections": [ { "title": "Story", "names": ["Mira"] } ] }, "into": "watched" }` | A roll of credits of the mod's own, in the look and the time of the game's staff roll, with the fields of `rq.scene.credits`; `into` gets true when it played to its end. A cast entry's `face` may be a [cast](#the-cast) name. See [Credits](own-game.md#credits). Since RQ MOD 2.79.0. |
+| `fight` | `{ "fight": { "enemies": [0, "Cockroach", 0] }, "into": "how" }` | A fight, as `s.fight`: `enemies` by rank (a monster's number, its name as RQ MOD names it, a mod's monster's id, or 0 for none) and their `names`, or a mod's enemy `group`, with `background`, `music` (a number or a path), `boss`, `strong`, `double_hp`, `escape`, `gold` and `exp` as `rq.battle.start` takes them; `into` gets `"won"`, `"lost"` or `"other"`. See [Fights and items](#fights-and-items). Since RQ MOD 2.82.0. |
+| `item` | `{ "item": "Leather Armor", "into": "armor" }` | Gives the party an item (its name, number or a mod's item's id), in the vault or, with `"place": "quest"`, the quest's storage, and shows it in the game's item window with its `fanfare` (the jingle, 1008 by default: a sound's number or path, or false); `into` gets its instance. Since RQ MOD 2.82.0. |
 | `choice` | [Choices](#choices) | The game's choice menu. |
 | `if` | [Conditions](#conditions) | Steps that play when a condition holds (`then`), or else (`else`). |
 | `flag`, `unflag` | `{ "flag": "mymod:met_mira" }` | Sets or clears an event flag, as `rq.scene.seen`. |

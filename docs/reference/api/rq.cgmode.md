@@ -25,9 +25,11 @@ An unlocked entry clicked shows its picture, then each of its extra pictures the
 `unlock` unlocked, a click between them, as the game's viewer shows a scene's variations. Its REPLAY
 plays its `scene` as the mod: a function, as `rq.scene.play` plays one, or a scene file, whose
 `{replay}` is true. While it plays, `rq.cgmode.replaying()` is true, `rq.scene.seen` reads and does
-not write, and `rq.scene.once` and a scene file's `once` play without asking or marking, so the
-save's flags stay as they were; the scene should change nothing else of the save (money, items,
-quests), as a recollection only shows. The music before it comes back after it.
+not write, `rq.scene.once` and a scene file's `once` play without asking or marking, so the
+save's flags stay as they were, and a scene file's steps `fight` and `item` are passed by, nothing
+fought or given (their `into` gets nothing); a function's own code should change nothing else of
+the save (money, items, quests), as a recollection only shows. The music before it comes back
+after it.
 
 ```lua
 rq.cgmode.add({
@@ -164,8 +166,9 @@ rq.cgmode.replaying() -> boolean
 
 Whether a recollection of one of the mods' entries plays now, from CG mode's REPLAY.
 
-While it is true, `rq.scene.seen` reads and does not write, and `rq.scene.once` and a scene file's
-`once` play without asking or marking: the save's flags stay as they were.
+While it is true, `rq.scene.seen` reads and does not write, `rq.scene.once` and a scene file's
+`once` play without asking or marking, and a scene file's `fight` and `item` are passed by: the
+save stays as it was. A function's own fights, gold and items are its to guard with it.
 
 ```lua
 if not rq.cgmode.replaying() then rq.game.add_gold(500) end

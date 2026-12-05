@@ -259,7 +259,9 @@ The game's own roll, at its endings, stays the game's: a game of a mod's own nev
 
 - The title screen and its START, CONTINUE and the rest; the opening before the title.
 - The hub, the vault, the shop, Rance Castle's own rooms, the party screen, Config.
-- The fights and their rules, the result screen after a quest.
+- The fights and their rules, the result screen after a quest. A scene can play a fight in its
+  middle and go on after it, and voice its lines (since 2.82.0: [Fights and items](scenes.md#fights-and-items),
+  [Voices](scenes.md#voices)).
 - The game's characters, items and monsters, which the mod uses or leaves alone; a mod's own come
   from [`rq.chara.define`](../reference/api/rq.chara.md), [`rq.item.define`](../reference/api/rq.item.md)
   and [Monsters and enemy groups](monsters.md). Their lines in a fight, after it and on a quest's

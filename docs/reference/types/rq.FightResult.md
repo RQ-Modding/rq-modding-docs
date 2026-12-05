@@ -15,4 +15,4 @@ How a fight from `rq.battle.start` ended, its second value.
 
 ## Used by
 
-[`rq.battle.start`](../api/rq.battle.md#rqbattlestart)
+[`rq.battle.start`](../api/rq.battle.md#rqbattlestart), [`rq.scene.fight`](../api/rq.scene.md#rqscenefight)

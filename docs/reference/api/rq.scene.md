@@ -99,6 +99,7 @@ end)
 | [`rq.scene.register_face`](#rqsceneregister_face) | Sets the name plate for one of the game's face numbers (`顔登録`). |
 | [`rq.scene.choice`](#rqscenechoice) | Shows a list of choices and waits until the player picks one. |
 | [`rq.scene.item`](#rqsceneitem) | Shows an item as the game does when a scene hands one over, and waits for a click. |
+| [`rq.scene.fight`](#rqscenefight) | Plays a fight inside a scene and goes on with the scene after its result screens. |
 | [`rq.scene.before`](#rqscenebefore) | Runs `fn` before a game scene or command. |
 | [`rq.scene.after`](#rqsceneafter) | Runs `fn` after a game scene or command. |
 | [`rq.scene.replace`](#rqscenereplace) | Replaces a game scene or command: the game's function does not run. |
@@ -231,7 +232,7 @@ Returns whether a mod scene plays, or `rq.scene.start` waits to play one.
 rq.scene.file(path, opts) -> rq.SceneFile
 ```
 
-`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1`
+`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1` `changed 2.79.0` `changed 2.82.0`
 
 Returns a scene file of the mod: a scene written as JSON, for `rq.scene.play`, `once` and `start`.
 
@@ -240,11 +241,13 @@ site's `schemas/scene.schema.json` (point the file's `$schema` at it, and VS Cod
 completes it): `format` (1), `steps`, and optionally `once` (an event flag: the scene plays once per
 save) and `cast` (names for faces, with their name plates). Each step is an object named by its one
 step key, with its options beside it, such as `{ "say": "pluepet", "text": "\"Hello!\"" }`: lines
-(`say`, `think`, `narrate`, with a list of pages), pictures, music and sounds, the screen's effects,
-`world_map` (the game's map at a place, as a quest's start shows it, `rq.scene.world_map`),
-`choice`, `if`, `flag`, `unflag`, `call` (a function the mod names with `rq.scene.functions`),
-`label`, `goto`, `end` and `cmd`. `{name}` in a line takes a variable: one set by `into` (a
-choice's pick, a call's result) or given in `opts.vars`.
+(`say`, `think`, `narrate`, with a list of pages and a `voice`), pictures, music and sounds, the
+screen's effects, `world_map` (the game's map at a place, as a quest's start shows it,
+`rq.scene.world_map`), `credits` (`rq.scene.credits`), `fight` (`rq.scene.fight`), `item` (an item
+given and shown, `rq.item.give` and `rq.scene.item`), `choice`, `if`, `flag`, `unflag`, `call` (a
+function the mod names with `rq.scene.functions`), `label`, `goto`, `end` and `cmd`. `{name}` in a
+line takes a variable: one set by `into` (a choice's pick, a call's result, a fight's result, an
+item's instance) or given in `opts.vars`.
 
 Nothing is read here: the file is read and checked each time it plays, so an edit shows at the next
 play. A file with problems does not play; they are logged, each with its place
@@ -296,6 +299,10 @@ end })
 > Changed in 2.62.0: The `world_map` step.
 
 > Changed in 2.62.1: `rqmod-ctl playscene` takes a value in single quotes as a text.
+
+> Changed in 2.79.0: The `credits` step.
+
+> Changed in 2.82.0: The `fight` and `item` steps, and a line's `voice`.
 
 See also: [`rq.scene.check`](rq.scene.md#rqscenecheck), [`rq.scene.functions`](rq.scene.md#rqscenefunctions)
 
@@ -393,17 +400,21 @@ The game's own scene names work too.
 rq.scene.say(face, text, opts)
 ```
 
-`since 0.18.0`
+`since 0.18.0` `changed 2.82.0`
 
 Shows a character's line and waits for a click.
 
 A newline in `text` breaks the line.
 
+Raises an error for a `voice` that is not a sound the game has or a sound file it can read.
+
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `face` | `integer` | The face CG number. |
 | `text` | `string` | The line. |
-| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Name plate, frame and wait. |
+| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Name plate, frame, wait, beeps and voice. |
+
+> Changed in 2.82.0: `opts.voice`.
 
 ### rq.scene.think
 
@@ -411,7 +422,7 @@ A newline in `text` breaks the line.
 rq.scene.think(face, text, opts)
 ```
 
-`since 0.18.0`
+`since 0.18.0` `changed 2.82.0`
 
 Shows a character's thought and waits for a click.
 
@@ -419,7 +430,9 @@ Shows a character's thought and waits for a click.
 | --- | --- | --- |
 | `face` | `integer` | The face CG number. |
 | `text` | `string` | The thought. |
-| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Name plate, frame and wait. |
+| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Name plate, frame, wait, beeps and voice. |
+
+> Changed in 2.82.0: `opts.voice`.
 
 ### rq.scene.narrate
 
@@ -427,14 +440,16 @@ Shows a character's thought and waits for a click.
 rq.scene.narrate(text, opts)
 ```
 
-`since 0.18.0`
+`since 0.18.0` `changed 2.82.0`
 
 Shows narration and waits for a click.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `text` | `string` | The narration. |
-| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Frame and wait. |
+| `opts` *(optional)* | [`rq.SceneTextOpts`](../types/rq.SceneTextOpts.md) | Frame, wait and voice. |
+
+> Changed in 2.82.0: `opts.voice`.
 
 ### rq.scene.text
 
@@ -1071,7 +1086,8 @@ Shows an item as the game does when a scene hands one over, and waits for a clic
 It plays the game's jingle (1008 by default) and opens the game's item window with the item's
 icon, name, level and effects (`Ｒ８どこかからアイテム`, as for an event's reward or the dice's
 prize). It only shows the item: put it where it goes with `rq.item.give`, `rq.item.set` or
-`rq.item.store` first.
+`rq.item.store` first. A scene file's step `item` gives the item and shows it (since 2.82.0), its
+jingle under the key `fanfare`.
 
 Raises an error when `ii` is not a whole number or not an item instance, when `o` is not a table,
 or when `jingle` is neither a number nor false.
@@ -1088,6 +1104,51 @@ end)
 | --- | --- | --- |
 | `ii` | `integer` | The item instance. |
 | `o` *(optional)* | `{jingle?: integer\|false}` | `jingle`: the jingle number, or false for none. Default 1008. |
+
+### rq.scene.fight
+
+```lua
+rq.scene.fight(opts) -> "won"|"lost"|"other", rq.FightResult
+```
+
+`since 2.82.0`
+
+Plays a fight inside a scene and goes on with the scene after its result screens.
+
+It takes `rq.battle.start`'s options and gives its two values. Before the fight it clears the
+message window; after it, it shows the scene's pictures again (its wallpaper, background, CG,
+mini picture and portrait, as the scene left them) with a fade, and plays the track the scene
+played. Call it from a scene: `rq.scene.play`, `start`, `once` or a scene file (its step `fight`).
+
+A lost fight goes on as `rq.battle.start` leaves it: the scene goes on, with the party as the
+fight left it; what a loss does is the scene's to say.
+
+Raises an error outside a scene and for what `rq.battle.start` refuses, its message starting
+with `rq.scene.fight:`.
+
+Costs: nothing until it is called; six of the game's calls before the fight and up to six after.
+
+```lua
+rq.scene.start(function(s)
+  s.background(5280)
+  s.say(2020, "Something moves in the dark.")
+  local how = s.fight({ enemies = { 0, rq.ids.monster.COCKROACH, 0 }, background = 1 })
+  if how == "won" then
+    s.say(2020, "That was close.")
+  else
+    s.say(2020, "We have to fall back.")
+  end
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `opts` | [`rq.FightOpts`](../types/rq.FightOpts.md) | The fight, as `rq.battle.start` takes it. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `result` | `"won"\|"lost"\|"other"` | As `rq.battle.start`'s. |
+| `info` | [`rq.FightResult`](../types/rq.FightResult.md) | As `rq.battle.start`'s. |
 
 ### rq.scene.before
 

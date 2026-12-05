@@ -20,4 +20,4 @@ What `rq.battle.start` takes. Only `enemies` is needed.
 
 ## Used by
 
-[`rq.battle.start`](../api/rq.battle.md#rqbattlestart)
+[`rq.battle.start`](../api/rq.battle.md#rqbattlestart), [`rq.scene.fight`](../api/rq.scene.md#rqscenefight)

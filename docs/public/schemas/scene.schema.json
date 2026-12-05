@@ -51,6 +51,13 @@
         { "$ref": "#/$defs/soundPath" }
       ]
     },
+    "voice": {
+      "description": "The line's voice, played as its first letter shows on the game's voice channel and kept with the line in the backlog, which plays it again when the line is clicked there (RQ MOD 2.82.0).",
+      "anyOf": [
+        { "type": "integer", "minimum": 1, "description": "A sound number of the game, or one from rq.sound.add." },
+        { "$ref": "#/$defs/soundPath", "description": "A sound file of the mod's, played on the game's Voice mixer, which Config's sound tab sets in its Voices row (rq.sound.add with mixer \"voice\")." }
+      ]
+    },
     "beeps": {
       "description": "A face's beeps, the sounds the game plays in turn while a line's letters come in: a game face's number (that face's beeps), false (none), or two sounds and their waits.",
       "anyOf": [
@@ -162,7 +169,8 @@
         "name": { "type": "string", "description": "The name plate. Default: the cast's, or the game's for that face." },
         "hide_face": { "type": "boolean", "description": "true shows the name plate with no face. Default false." },
         "page": { "type": "boolean", "description": "The game's E frame. Default false." },
-        "wait": { "type": "boolean", "description": "false shows the last page without waiting, as for a question above a choice. Default true." }
+        "wait": { "type": "boolean", "description": "false shows the last page without waiting, as for a question above a choice. Default true." },
+        "voice": { "$ref": "#/$defs/voice" }
       }
     },
     "condition": {
@@ -279,6 +287,8 @@
         { "$ref": "#/$defs/step_bare" },
         { "$ref": "#/$defs/step_world_map" },
         { "$ref": "#/$defs/step_credits" },
+        { "$ref": "#/$defs/step_fight" },
+        { "$ref": "#/$defs/step_item" },
         { "$ref": "#/$defs/step_choice" },
         { "$ref": "#/$defs/step_if" },
         { "$ref": "#/$defs/step_flag" },
@@ -296,7 +306,7 @@
       "type": "object", "required": ["say", "text"], "additionalProperties": false,
       "properties": {
         "say": { "$ref": "#/$defs/face" },
-        "text": true, "name": true, "hide_face": true, "page": true, "wait": true
+        "text": true, "name": true, "hide_face": true, "page": true, "wait": true, "voice": true
       },
       "allOf": [{ "$ref": "#/$defs/line" }]
     },
@@ -305,7 +315,7 @@
       "type": "object", "required": ["think", "text"], "additionalProperties": false,
       "properties": {
         "think": { "$ref": "#/$defs/face" },
-        "text": true, "name": true, "hide_face": true, "page": true, "wait": true
+        "text": true, "name": true, "hide_face": true, "page": true, "wait": true, "voice": true
       },
       "allOf": [{ "$ref": "#/$defs/line" }]
     },
@@ -316,7 +326,8 @@
         "narrate": { "$ref": "#/$defs/text" },
         "paper": { "type": "boolean", "description": "The paper frame. Default false." },
         "page": { "type": "boolean", "description": "The game's E frame. Default false." },
-        "wait": { "type": "boolean", "description": "false shows the last page without waiting. Default true." }
+        "wait": { "type": "boolean", "description": "false shows the last page without waiting. Default true." },
+        "voice": { "$ref": "#/$defs/voice" }
       }
     },
     "step_clear_text": {
@@ -524,6 +535,66 @@
           }
         },
         "into": { "$ref": "#/$defs/name", "description": "A variable set to true when the roll played to its end, false when the player stopped it." }
+      }
+    },
+    "step_fight": {
+      "description": "A fight, then the scene goes on after its result screens with its pictures and music back (rq.scene.fight; RQ MOD 2.82.0). The party fights as it is; a lost fight goes on too, and what a loss does is the file's to say: into gets \"won\", \"lost\" or \"other\".",
+      "type": "object", "required": ["fight"], "additionalProperties": false,
+      "properties": {
+        "fight": {
+          "type": "object", "additionalProperties": false,
+          "oneOf": [{ "required": ["enemies"] }, { "required": ["group"] }],
+          "properties": {
+            "enemies": {
+              "type": "array", "minItems": 1, "maxItems": 5,
+              "description": "The line-up's five ranks from the left, as the game lays them: a monster's number, its rq.ids name or a mod's monster id; 0 or null an empty rank. One monster at least.",
+              "items": {
+                "anyOf": [
+                  { "type": "integer", "minimum": 0 },
+                  { "type": "string", "minLength": 1 },
+                  { "type": "null" }
+                ]
+              }
+            },
+            "group": {
+              "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "string", "minLength": 1 }],
+              "description": "A mod's enemy group (rq.monster.group), by its number or its id, in the place of enemies."
+            },
+            "background": {
+              "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "string", "minLength": 1 }],
+              "description": "The fight's background: a number or a name of the game's (rq.battle.backgrounds), or a mod's background id. Default: the game's."
+            },
+            "music": {
+              "anyOf": [{ "type": "integer", "minimum": 1 }, { "$ref": "#/$defs/soundPath" }],
+              "description": "The fight's track: a game track, or a sound file of the mod's played as a track of its own. Default: the game's."
+            },
+            "boss": { "type": "boolean", "description": "The game's boss fight: no escape, no ambush, no capture, the boss music. Default false." },
+            "strong": { "type": "boolean", "description": "With boss: the game's stronger boss. Default false." },
+            "double_hp": { "type": "boolean", "description": "With boss: each enemy's HP twice (four times in world 3). Default false." },
+            "escape": { "type": "integer", "minimum": 0, "maximum": 100, "description": "The escape's chance in percent, in a boss fight too. Default: the game's." },
+            "gold": { "type": "integer", "minimum": 0, "description": "The gold the fight gives. Default: the game's." },
+            "exp": { "type": "integer", "minimum": 0, "description": "The EXP for the win. Default 0, or the group's." },
+            "names": {
+              "type": "array", "maxItems": 5,
+              "description": "A name of the file's own for the enemy of each rank, null or empty the monster's.",
+              "items": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+            }
+          }
+        },
+        "into": { "$ref": "#/$defs/name", "description": "A variable set to \"won\", \"lost\" or \"other\"." }
+      }
+    },
+    "step_item": {
+      "description": "Gives the party an item and shows it as the game shows an item a scene hands over, with its jingle (rq.item.give and rq.scene.item; RQ MOD 2.82.0).",
+      "type": "object", "required": ["item"], "additionalProperties": false,
+      "properties": {
+        "item": { "$ref": "#/$defs/item" },
+        "place": { "enum": ["vault", "quest"], "description": "Where it goes: the vault, or the quest's storage. Default \"vault\"." },
+        "fanfare": {
+          "anyOf": [{ "$ref": "#/$defs/sound" }, { "const": false }],
+          "description": "The jingle as the item is handed over (rq.scene.item's jingle; a key of its own, as \"jingle\" names a step): a sound number or a sound file of the mod's, or false for none. Default 1008, the game's."
+        },
+        "into": { "$ref": "#/$defs/name", "description": "A variable set to the new item's instance number." }
       }
     },
     "step_choice": {

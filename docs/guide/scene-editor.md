@@ -70,7 +70,8 @@ scene or to rewrite it into your own. A mod you share holds your own words.
 rows puts one there. Drag a row to move it, also into a branch or out of one. Each kind has fields
 of its own: a line's speaker and pages, a picture's number with **Pick...**, an effect or a shake
 by its name, a place of the world map (one of the game's, a mod's place by its id or a point of
-the mod's own). What you type shows in the list and on the stage at once,
+the mod's own), a fight's monsters by rank or a mod's enemy group, an item and where it goes, a
+line's voice (since RQ MOD 2.82.0). What you type shows in the list and on the stage at once,
 and one Ctrl+Z takes back a field's whole change. An optional field left empty is taken out of the
 file, so the game's default applies. **JSON**, under the fields, shows the step as the file holds
 it and takes a change by hand.
@@ -85,7 +86,16 @@ has no accented letters), and a `{name}` that nothing sets.
 in, shakes, the flash, the letters coming in at the text speed, the world map's tag. **Play from
 here**, under the stage, plays the scene on from the selected step without the game: a click or
 Space shows the next page, a choice waits for a click on a row, an `if` asks which way it goes,
-music and sounds play. A mod's function is passed by and named under the stage. Escape stops it.
+music and sounds play. A mod's function is passed by and named under the stage, and so are a
+fight and a roll of credits, which play only in the game; an item plays its fanfare and waits for a
+click, as the game's item window does. Escape stops it.
+
+A line's **Voice** is a sound by its number or a file of the mod's by its path; Play from here plays
+it as the line's first page begins. In the game it plays on the Voice mixer, which Config's sound
+tab sets in its Voices row ([Voices](scenes.md#voices)). A fight's **Into** gets its result
+(`won`, `lost` or `other`) for an `if` after it, and an item's its instance for a `call`. The step
+`credits` has its own row with **Into**; the roll itself is written in its JSON under the fields
+([Credits](own-game.md#credits)).
 
 A line makes the game's little sounds as its letters come in, as in the game: each face of the
 game has its own pair, and a picture of the mod's gets the game's default pair, unless its cast
