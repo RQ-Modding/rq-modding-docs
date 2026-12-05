@@ -181,6 +181,10 @@ length. Key presses from `rq.input.set_key` make no typed text, so this is how a
 types a name: `rqmod-ctl type` does the same while a text input is on. The editing keys (Backspace,
 Delete, the arrows, Home, End, Ctrl+V) work from `set_key`.
 
+While no text input of RQ MOD's is on and the game's own is open (a name in the character
+creator, since 2.84.0), the text goes to the game's, as a keyboard's typed text goes there, and
+the count is of its characters.
+
 Raises an error for a text that is neither a string nor a number.
 
 ```lua

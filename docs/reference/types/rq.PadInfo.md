@@ -14,6 +14,7 @@ What `rq.pad.info` gives.
 | `kind` *(optional)* | `"xbox"\|"playstation"\|"switch"\|"other"` | The pad's kind while connected, for a mod that shows button names. |
 | `last` *(optional)* | `"pad"\|"keys"\|"mouse"` | What the player used last; nil until one is used. |
 | `agent` | `boolean` | The agent's pad stands in for the real one (`rq.pad.set` or `rqmod-ctl pad`). |
+| `cursor` | `boolean` | The right stick moved the mouse last: A presses the left button and B the right one, until an arrow (the D-pad or the left stick) gives them back to Enter and Space. |
 
 ## Used by
 

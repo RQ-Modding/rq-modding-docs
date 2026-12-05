@@ -12,6 +12,10 @@ by the game itself, instead of a HUD button over the screen. The places so far:
 - Config's **Mods tab** (1.8.0): a page of the mod's own, and since 2.35.0 a page of settings built
   from a list.
 
+Where this page says "the keys", a gamepad reaches the same (since 2.84.0): its D-pad and left
+stick press the arrows, A Enter and B Space, so a button the keys reach is a button the pad
+reaches, with nothing for the mod to do ([A gamepad](install.md#a-gamepad)).
+
 ## An entry in the SYSTEM menu
 
 ```lua

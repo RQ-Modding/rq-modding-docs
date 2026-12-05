@@ -144,7 +144,7 @@ reach:
 
 | Button | What it does | The key it presses |
 | --- | --- | --- |
-| D-pad, left stick | Moves the cursor in menus and lists, the backlog a line, the party on a quest's map | The arrows |
+| D-pad, left stick | Moves the cursor in menus and lists, the backlog a line, the party on a quest's map (the left stick the way it points) | The arrows |
 | A | OK: the next line, the button under the cursor | Enter |
 | B | Cancel: closes a menu, the backlog, the back scene or Config (a Yes or No question waits for one of the two); in a scene it hides the message window | Space |
 | X | Hides the message window (A shows it again) | Z |
@@ -153,13 +153,15 @@ reach:
 | RB | A page down in the backlog | Page Down |
 | Back (View) | Opens the back scene, the pages before | Home |
 | Start (Menu) | Config in a scene, and what Esc does elsewhere | Esc |
-| LT, RT | The mouse wheel, up and down | |
+| LT, RT | The mouse wheel, up and down: a list's scroll, the camera's distance on a quest's map, the backlog | |
+| Right stick | Moves the mouse; while it moved the mouse last, A and B are the mouse's left and right buttons, until the next arrow | The mouse |
 
 The left stick moves past half its way and lets go under a third, so a stick at rest never moves the
 cursor; it presses one arrow, or two on the diagonals. In the game's menus the first arrow shows the
 cursor and the next moves it, as with the keys. The names are an Xbox pad's: on a PlayStation
 pad A is the cross, B the circle, X the square and Y the triangle; on a Nintendo pad A and B are the
-buttons labelled so. Where the game takes only the mouse, use the mouse.
+buttons labelled so. Where the game takes only the mouse, the right stick is the mouse: move it onto
+the button and press A, its left button.
 
 The setting is **Gamepad** in Config, **Other 2** (Enabled by default): Disabled, the game reads no
 pad at all, for a pad that another program already turns into keys. `rqmod.log` names the pad it found
@@ -176,6 +178,25 @@ pad at all, for a pad that another program already turns into keys. `rqmod.log` 
   and start the game again. The community's file at
   [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) has lines for thousands of
   pads; `rqmod.log` says how many lines it read.
+
+### The screens by pad
+
+| Screen | By pad |
+| --- | --- |
+| The hub, the menus, Config | The D-pad to a place or a button, A; B goes back. The tabs at the top of a screen too. |
+| The quest list | LT and RT scroll it. A on a row chooses its quest and moves the cursor to Take; A takes it. |
+| The Party screen | A on a character picks it up, the D-pad to a place in the party and A puts it there, as the mouse drags it. A character's STATUS button, which the keys reach only by S: the right stick and A. On the status page RB and LB go through the characters. |
+| Frostbuy, the vault | A on an item picks it up, the D-pad to a character or the vault and A drops it there; a purchase asks first. Selling and donating, which the keys reach only by a letter: the right stick and A on their buttons. |
+| A quest's map | The left stick walks the party the way it points, the D-pad in its eight ways. B turns the map panel's keys on and off (while on, the arrows move its cursor). LT and RT bring the camera in and out. |
+| A fight | The D-pad to a skill and a target, A on each; Y held hurries the fight. With **Display all actions** off the first arrow turns the selection to the keys' way, as Q does. |
+| Scenes | A, the next line; the D-pad and A for a choice; X, Y, LB, Back and Start as above. |
+| The title, CG mode, Music mode, Trivia | The D-pad and A. |
+| The gal monster room's 3D view | The right stick moves the cursor into the view, A held there and the right stick turn the model; the next arrow gives A back to Enter. |
+| The character creator | Its questions by the D-pad and A. Its NEXT, BACK and QUIT take only the mouse, for the keys too: the right stick and A. |
+
+A name or a line in the character creator, and any text field of a mod, takes letters from a keyboard
+alone, as the game has no letters to pick with a pad. Without a keyboard, a keyboard on the screen
+types there as one does: Windows' touch keyboard, or Steam's when the game is added to Steam.
 
 Mods can read the pad too: see [`rq.pad`](../reference/api/rq.pad.md).
 

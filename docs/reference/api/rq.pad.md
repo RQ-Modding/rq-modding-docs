@@ -8,8 +8,13 @@ A gamepad plays the game as its keys do: each button holds the key that does tha
 game's screens (A Enter, B Space, X Z, Y Ctrl, LB Page Up, RB Page Down, Back Home, Start Esc,
 the D-pad and the left stick the arrows, the triggers the mouse wheel), and answers the game's own
 pad codes in its backlog, back scene and unread skip. So a mod's widgets that take the keys
-(`rq.uikit.keys`) take the pad too, and `rq.input.key` sees the keys it holds. Config's Other 2
-turns the gamepad on and off (on by default); while it is off nothing here reads a button.
+(`rq.uikit.keys`) take the pad too, and `rq.input.key` sees the keys it holds. On a quest's map the
+left stick walks the party the way it points, not only in the arrows' eight ways. In a fight whose
+selection shows the mouse's way ("Display all actions" off, which reads no arrow), the pad's first
+arrow turns it the keys' way, as Q does, and the game keeps that choice. The right stick
+moves the mouse; while it moved the mouse last, A is the left button and B the right one, until
+the next arrow (`rq.PadInfo.cursor`). Config's Other 2 turns the gamepad on and off (on by
+default); while it is off nothing here reads a button.
 
 SDL's names are used for every pad: on a PlayStation pad A is Cross and B is Circle, on a Nintendo
 pad A and B are the buttons so labelled. The first pad connected is the player's.

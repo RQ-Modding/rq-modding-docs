@@ -10,6 +10,10 @@ moves to the [Changelog](changelog.md).
   music tracks, and 2.24.0 map kinds. Still to come: map layouts (many layouts carry several areas'
   names, so a quest and an area are the stable key), and, when the API takes their numbers, traps,
   chest contents, directions and battle results.
+- **Players' comfort.** A gamepad plays the game since 2.84.0, every screen the keys reach, a quest's
+  map walked by the left stick the way it points, and the right stick as the mouse where only the
+  mouse reaches ([A gamepad](guide/install.md#a-gamepad)). Next: the game itself saying on its main
+  menu that RQ MOD or an installed mod has an update, from the same list as RQ Manager.
 
 ## Wanted in the API
 
