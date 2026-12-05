@@ -88,7 +88,7 @@ end)
 | [`rq.scene.shake`](#rqsceneshake) | Shakes the whole screen (`全画面揺れ`). |
 | [`rq.scene.shake_face`](#rqsceneshake_face) | Shakes the face in the message frame (`顔揺れ`). |
 | [`rq.scene.shake_portrait`](#rqsceneshake_portrait) | Shakes the standing picture (`立ち絵揺れ`). |
-| [`rq.scene.music`](#rqscenemusic) | Plays a game music track (`音楽`). |
+| [`rq.scene.music`](#rqscenemusic) | Plays a music track (`音楽`): a game track by its number, or a sound file of the mod's own by its path. |
 | [`rq.scene.sound`](#rqscenesound) | Plays a game sound effect by number (`効果音`). |
 | [`rq.scene.jingle`](#rqscenejingle) | Plays a jingle (`Ｒ８ジングル`). |
 | [`rq.scene.world_map`](#rqsceneworld_map) | Shows the game's world map with a place's tag, as a quest's start does (`地図点滅`). |
@@ -786,20 +786,26 @@ Shakes the standing picture (`立ち絵揺れ`).
 rq.scene.music(no, effect, time)
 ```
 
-`since 0.18.0` `changed 2.62.2`
+`since 0.18.0` `changed 2.62.2` `changed 2.82.0`
 
-Plays a game music track (`音楽`).
+Plays a music track (`音楽`): a game track by its number, or a sound file of the mod's own by its
+path.
 
-In a scene (`rq.scene.play`), the track lasts until the scene ends; then the one that played
-before it comes back.
+A path is added as `rq.music.add` adds one, its number kept for the file, and played by that
+number. In a scene (`rq.scene.play`), the track lasts until the scene ends; then the one that
+played before it comes back.
+
+Raises an error for a path `rq.music.add` refuses.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `no` | `integer` | The music number. |
+| `no` | `integer\|string` | The music number, or a path in the mod's folder (`.wav`, `.ogg`, `.flac`, `.opus` or `.mp3`). |
 | `effect` *(optional)* | `integer` | The fade type; -1 is the game's default. Default -1. |
 | `time` *(optional)* | `integer` | The fade time; -1 is the game's default. Default -1. |
 
 > Changed in 2.62.2: In a scene, the track ends with the scene.
+
+> Changed in 2.82.0: A path in the mod's folder.
 
 ### rq.scene.sound
 

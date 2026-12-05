@@ -46,6 +46,7 @@ rq.music.replace(rq.ids.music.INDOOR_CRAWL_R8, "music/indoor.ogg", { loop_start 
 | --- | --- |
 | [`rq.music.replace`](#rqmusicreplace) | Plays a file wherever the game plays one of its tracks. |
 | [`rq.music.restore`](#rqmusicrestore) | Undoes the calling mod's `rq.music.replace` on a track. |
+| [`rq.music.add`](#rqmusicadd) | Adds a track of the mod's own, under a number the game has not, that plays as the game's own do. |
 | [`rq.music.info`](#rqmusicinfo) | Returns what is known of a track: its name, and the mod's file when one replaces it. |
 | [`rq.music.current`](#rqmusiccurrent) | Returns the track that plays now. |
 | [`rq.music.play`](#rqmusicplay) | Plays a game track, as the game does: with its crossfade, and a mod's file when one replaces it. |
@@ -112,6 +113,51 @@ earlier in load order plays again.
 
 > Changed in 2.27.0: The replacement of the mod below in load order comes back (it was the game's).
 
+### rq.music.add
+
+```lua
+rq.music.add(path, opts) -> integer
+```
+
+`since 2.82.0`
+
+Adds a track of the mod's own, under a number the game has not, that plays as the game's own do.
+
+It plays wherever a music number is taken: `rq.music.play`, `rq.scene.music`, a scene file's
+`music`, `rq.battle.start`'s and a town's `music`, and the game's own `音楽` and the numbers its
+save holds. The extras' music room lists it after the game's tracks, with its name, once it has
+played, as it lists a game track.
+
+The number is the first free one above the game's highest track, up to 200 (the music room lists 1
+to 200), then a free one under it. It is kept for good by the mod's id and the path, in the game's
+folder: the same file has the same number at every start, so the music room keeps it unlocked and a
+save may hold it; a new file never takes the number of a track whose mod is not installed. When the
+game asks for such a number, nothing plays and `rqmod.log` says whose track it was.
+
+The same path again gives the same number, with its new options. The file is checked as in
+`rq.music.replace`, and a file that replaces the number (`rq.music.replace`) plays over it. It
+works at the top level of `init.lua`.
+
+Raises an error for a path out of the mod folder, a missing file, a file that is not a sound with
+1 or 2 channels, an option it does not know or of the wrong type or range, a name that is not a
+text of 1 to 64 characters, or when no number is free up to 200.
+
+```lua
+local THEME = rq.music.add("music/theme.ogg", { name = "Harbour Theme", loop_start = 4.5 })
+rq.music.play(THEME)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | A path inside the mod's folder. |
+| `opts` *(optional)* | [`rq.MusicOpts`](../types/rq.MusicOpts.md) | Loop points, volume, and the name, by default the file's name without its extension. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `no` | `integer` | The track's number. |
+
+See also: [`rq.music.replace`](rq.music.md#rqmusicreplace)
+
 ### rq.music.info
 
 ```lua
@@ -152,18 +198,20 @@ Returns the track that plays now.
 rq.music.play(no, opts)
 ```
 
-`since 2.4.0`
+`since 2.4.0` `changed 2.82.0`
 
 Plays a game track, as the game does: with its crossfade, and a mod's file when one replaces it.
 
 When it already plays, nothing changes, unless `restart` is set or another file should play now.
 
-Raises an error for a number the game has not.
+Raises an error for a number the game has not and no mod added.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The track number. |
 | `opts` *(optional)* | `{restart?: boolean, once?: boolean}` | `restart`: from the start when it already plays. `once`: play it once, not in a loop. |
+
+> Changed in 2.82.0: A mod's own track (`rq.music.add`).
 
 ### rq.music.stop
 

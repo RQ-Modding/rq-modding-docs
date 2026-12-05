@@ -76,6 +76,7 @@ end)
 | [`rq.statuspage`](rq.statuspage.md) | A character's status page, for mods. |
 | [`rq.store`](rq.store.md) | Small key and value storage for each mod and each save profile. |
 | [`rq.town`](rq.town.md) | A hub of a mod's own: a town with its picture, its music and its places, in the game's hub's place. |
+| [`rq.trivia`](rq.trivia.md) | Trivia's entries of a mod's own: pages the player unlocks and reads, beside the game's. |
 | [`rq.ui`](rq.ui.md) | Reads what is on the screen and saves screenshots. |
 | [`rq.uikit`](rq.uikit.md) | Widgets in the look of the game's Config screen and, since 2.6.0, of its hub. |
 | [`rq.units`](rq.units.md) | Lists the recruited characters. |

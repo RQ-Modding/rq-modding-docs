@@ -108,7 +108,9 @@ its adult scenes among them, show only after **Show the scene CGs**. A track or 
 A sound, a jingle and a choice's row also take a sound file of the mod's: type its path in the mod's
 folder (`sounds/door.ogg`; WAV, OGG, FLAC, Opus or MP3) in the place of a number. Its length shows
 under the field and **▶** plays it; in the game RQ MOD gives it a sound number of its own as the
-scene plays (since RQ MOD 2.78.0).
+scene plays (since RQ MOD 2.78.0). A music step's track takes one too: RQ MOD plays it as a track of
+the mod's own (`rq.music.add`, since RQ MOD 2.82.0), and **Play from here** stops the game's music
+and plays the file once.
 
 The pictures, the music and the font come from your copy of the game; the editor carries none.
 

@@ -13,7 +13,8 @@ choices. A mod writes one in two ways:
 Both play the same way: over the current screen (the hub, a quest's map, the castle), taking the
 clicks, with the game's read flags (skip mode passes only lines the player has read). Faces,
 backgrounds and music are the game's CG and music numbers; [Rance Browser](file-browser.md) shows
-them with their numbers. A face can also be a picture of the mod's own ([Pictures](pictures.md)).
+them with their numbers. A face can also be a picture of the mod's own ([Pictures](pictures.md)),
+and the music a file of the mod's own ([A track of your own](music.md#a-track-of-your-own)).
 Rance Browser's Events tab also shows each of the game's own scenes as the game writes it, and
 writes one as a scene file, as the scene editor's **New from a game scene...** does: a way to learn
 how the game builds a scene, or to start one of your own.
@@ -329,3 +330,41 @@ playing mymod scenes/delivery.json steps[2].choice[0].steps[1]
 
 `rqmod-ctl scenefunctions MOD` gives `ok`, then the names the mod gave `rq.scene.functions`, one per
 line (since 2.61.0).
+
+## Trivia
+
+The game's Trivia (TRIVIA on the system bar) keeps what its scenes teach the player: pages of text
+over a picture, unlocked as the story goes, listed with the unread first. `rq.trivia` (since loader
+2.82.0) adds entries of the mod's own beside the game's:
+
+```lua
+rq.trivia.add({
+  id = "harbour", title = "The Harbour", kind = "information",
+  text = "Ships from JAPAN dock here.$The fish market opens at dawn.",
+  below = "Seen from the castle, the lights look like a second sky.",
+})
+```
+
+- `text` is the page's text, `$` a line break as in the game's entries; `below` the lower part,
+  under the picture's band; `cg` the picture, 700 by 700 (a CG number or a picture file of the
+  mod's), the game's plain page by default; `kind` the filter that shows it (`"important"`,
+  `"profile"` or `"information"`); `sort` its place in the list, smaller first, 400 by default,
+  after the game's. `text` can be a function, run each time the page shows, for a page that changes
+  with the game.
+- An entry is locked until the mod unlocks it. In a scene, `rq.trivia.unlock(id, { show = true })`
+  does what the game does: it says the entry was added and asks whether to read it now.
+
+```lua
+rq.scene.play(function(s)
+  s.say(2000, "\"So that's how the harbour works.\"")
+end)
+rq.trivia.unlock("harbour", { show = true })
+```
+
+- Each entry is numbered after the game's 93, by the mod's id and the entry's id for each save, so
+  it keeps its place and whether it was read. The save keeps both, as it keeps the game's. With the
+  mod removed, its entries are hidden at the save's load and come back with it.
+- In a [game of your own](own-game.md), the game's first two entries, which a new game unlocks,
+  stay locked.
+
+![A Trivia entry of the Test Lab's, with its lower part, and the Lab's entries in the list](/trivia/trivia-page.png)

@@ -1,8 +1,9 @@
-# Replacing music
+# Music
 
-`rq.music` (loader 2.4.0, moments and the Config page 2.27.0) plays a music file from your mod where the game plays one of its own
-tracks. Use it for a soundtrack pack, a new theme for one fight, or music of your own for one
-quest's dungeon.
+`rq.music` (loader 2.4.0, moments and the Config page 2.27.0, tracks of a mod's own 2.82.0) plays a
+music file from your mod where the game plays one of its own tracks, or as a track of the mod's
+own. Use it for a soundtrack pack, a new theme for one fight, music of your own for one quest's
+dungeon, or the themes of a story of your own.
 
 ## How the game picks music
 
@@ -10,9 +11,10 @@ The game plays music by **track number**. A fight plays its fight track, a dunge
 the town and the scenes their own. The game also reads the number back. It checks it to know
 whether dungeon music plays, saves it with the game, and plays it again on load.
 
-So a mod does not add new tracks. It puts its file **behind a game track's number**. Everything
-the game does with that number goes on as before: the crossfade between tracks, Config's music
-volume, saves. Only the sound is yours.
+So a mod's music goes **behind a track number**: a game track's, which `rq.music.replace` takes
+([A soundtrack pack](#a-soundtrack-pack)), or a number of the mod's own, which `rq.music.add` gives
+([A track of your own](#a-track-of-your-own)). Everything the game does with that number goes on as
+before: the crossfade between tracks, Config's music volume, saves. Only the sound is yours.
 
 ## A soundtrack pack
 
@@ -65,6 +67,51 @@ replaces each of them.
 - **Volume:** the game's music volume and fades apply to your file. `volume` (0 to 200, default
   100) lowers a file that is louder than the game's tracks, or raises a quiet one (above 100 a
   loud file clips). Better still, make the file as loud as the game's music.
+
+## A track of your own
+
+`rq.music.add` (since 2.82.0) gives a file of the mod's a track number of its own, which the game
+has not, and the file plays as one of the game's tracks wherever a track number is taken:
+`rq.music.play`, `ctx:track`, `rq.battle.start`'s and a town's `music`, a scene's music, and the
+game's own calls and saves.
+
+```lua
+local HARBOUR = rq.music.add("music/harbour.ogg", { name = "Harbour Theme", loop_start = 4.5 })
+
+rq.music.play(HARBOUR)
+```
+
+It takes the options of `rq.music.replace` (the loop points, the volume and the name) and checks the
+file in the same way. Call it at the top level of `init.lua`, or later; the same path again gives
+the same number with its new options.
+
+- **The number** is the first free one above the game's highest track, up to 200, then a free one
+  under it. It is kept for good by the mod's id and the file's path, in the game's folder, so the
+  same file has the same number at every start. A save that holds it, such as a dungeon's music,
+  plays it again on load.
+- **The extras' music room** (SYSTEM, MUSIC MODE) lists the mods' tracks after the game's, with
+  their names, once they have played, as it lists the game's.
+- **A mod removed:** its numbers stay its own, so another file never takes the place of its track.
+  When the game asks for one, as a save made with the mod may, nothing plays and `logsqmod.log`
+  says whose track it was.
+- `rq.music.replace` on an added number puts another file behind it, as on a game track;
+  `rq.music.info(no)` says `added` for a mod's own track.
+
+![The extras' music room: the Test Lab's four tracks after the game's](/music/music-room.png)
+
+A scene can name the file itself, in Lua or in a scene file, and RQ MOD adds it as `rq.music.add`
+does:
+
+```lua
+rq.scene.play(function(s)
+  s.music("music/harbour.ogg")
+  s.narrate("The ships come in at dawn.")
+end)
+```
+
+```json
+{ "music": "music/harbour.ogg" }
+```
 
 ## Music for one quest, dungeon or fight
 

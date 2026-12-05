@@ -44,7 +44,7 @@ each moment:
 | Name | Summary |
 | --- | --- |
 | [`rq.MusicPlayCtx:file`](#rqmusicplayctxfile) | Plays a mod file for this track this time only. |
-| [`rq.MusicPlayCtx:track`](#rqmusicplayctxtrack) | Plays another game track in place of this one. |
+| [`rq.MusicPlayCtx:track`](#rqmusicplayctxtrack) | Plays another track in place of this one: a game track, or a mod's own (`rq.music.add`). |
 
 ### rq.MusicPlayCtx:file
 
@@ -80,17 +80,19 @@ end)
 rq.MusicPlayCtx:track(no)
 ```
 
-`since 2.4.0`
+`since 2.4.0` `changed 2.82.0`
 
-Plays another game track in place of this one.
+Plays another track in place of this one: a game track, or a mod's own (`rq.music.add`).
 
 The game then counts that number as the one playing.
 
-Raises an error for a number the game has not.
+Raises an error for a number the game has not and no mod added.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `no` | `integer` | The game track to play. |
+
+> Changed in 2.82.0: A mod's own track.
 
 ## Used by
 

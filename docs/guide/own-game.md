@@ -79,6 +79,13 @@ game and every mod's `rq.castle.room`.
 Under the switch CG mode leaves the game's 219 pictures out: it shows the mods' own entries
 alone, numbered from 1, which `rq.cgmode.add` makes (since 2.82.0, [In CG mode](pictures.md#in-cg-mode)).
 
+### Trivia
+
+A new game of the game's unlocks its first two Trivia entries, which tell of its story. A new game
+of the mod's own leaves them locked, so Trivia shows the entries the mod adds and unlocks, after the
+game's numbers (since 2.82.0, [Trivia](scenes.md#trivia)). The extras' music room lists the mod's
+own tracks after the game's ([A track of your own](music.md#a-track-of-your-own)).
+
 ### Other mods
 
 One mod at a time makes the game its own; a second mod's call names both. `rq.game.owner()` gives

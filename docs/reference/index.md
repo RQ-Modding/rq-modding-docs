@@ -51,6 +51,7 @@ Loader version 2.82.0.
 | [`rq.store`](api/rq.store.md) | Small key and value storage for each mod and each save profile. |
 | [`rq.store.global`](api/rq.store.global.md) | The same calls as `rq.store`, in one file for every save profile. |
 | [`rq.town`](api/rq.town.md) | A hub of a mod's own: a town with its picture, its music and its places, in the game's hub's place. |
+| [`rq.trivia`](api/rq.trivia.md) | Trivia's entries of a mod's own: pages the player unlocks and reads, beside the game's. |
 | [`rq.ui`](api/rq.ui.md) | Reads what is on the screen and saves screenshots. |
 | [`rq.uikit`](api/rq.uikit.md) | Widgets in the look of the game's Config screen and, since 2.6.0, of its hub. |
 | [`rq.units`](api/rq.units.md) | Lists the recruited characters. |
@@ -308,6 +309,9 @@ Loader version 2.82.0.
 | [`rq.TrapWeights`](types/rq.TrapWeights.md) | The weights of the trap kinds, from `rq.dungeon.traps()`: each 0 to 10. |
 | [`rq.TravelMap`](types/rq.TravelMap.md) | A travel map that `rq.uikit.travel_map` opened. |
 | [`rq.TravelMapSpec`](types/rq.TravelMapSpec.md) | What `rq.uikit.travel_map` takes. |
+| [`rq.TriviaEntry`](types/rq.TriviaEntry.md) | An entry of `rq.trivia.add`. |
+| [`rq.TriviaInfo`](types/rq.TriviaInfo.md) | An entry from `rq.trivia.entries`. |
+| [`rq.TriviaTextCtx`](types/rq.TriviaTextCtx.md) | What an entry's text function gets. |
 | [`rq.TryEquipCtx`](types/rq.TryEquipCtx.md) | What `rq.item.on_try_equip` gets. |
 | [`rq.UiAskRow`](types/rq.UiAskRow.md) | One row of `rq.ui.ask`. |
 | [`rq.UiBarOpts`](types/rq.UiBarOpts.md) | What `rq.uikit.bar` takes. |

@@ -70,7 +70,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'A dungeon from pieces', link: '/guide/map-editor' },
       { text: 'A fight background of your own', link: '/guide/fight-backgrounds' },
       { text: 'Effects in a fight', link: '/guide/fight-effects' },
-      { text: 'Replacing music', link: '/guide/music' },
+      { text: 'Music', link: '/guide/music' },
       { text: 'Battle states', link: '/guide/states' },
       { text: 'Combat rules', link: '/guide/combat' },
       { text: 'Quests and maps', link: '/guide/quests-maps' },
