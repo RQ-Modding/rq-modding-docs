@@ -61,6 +61,7 @@ end)
 | [`rq.monster`](rq.monster.md) | The game's list of monsters: read a monster's data, change it each time the game builds it, and change each enemy a fight builds. A mod's own monsters, enemy groups and models. |
 | [`rq.music`](rq.music.md) | Music from a mod's own file, in place of one of the game's tracks. |
 | [`rq.orb`](rq.orb.md) | The blue Recovery Spring on the map (`回復の泉`, object 203). |
+| [`rq.pad`](rq.pad.md) | Reads the gamepad, and drives a pad for the game. |
 | [`rq.party`](rq.party.md) | Reads and changes who is in the party. |
 | [`rq.quests`](rq.quests.md) | Lists the quests and follows them: clears, endings, quest moments and state. |
 | [`rq.random`](rq.random.md) | Controls the random number generator the game and the loader share. |

@@ -135,9 +135,49 @@ The first time the game starts, it picks the highest quality level with 16X text
 
 ## A gamepad
 
-A gamepad does nothing in RQ MOD yet: Rance Quest reads the pad through a part of the engine that is
-not written yet, so the game sees no pad. A tool that maps the pad to keys and the mouse (Steam Input,
-for one) can stand in until then.
+Rance Quest plays with a gamepad: an Xbox pad, a PlayStation pad, a Nintendo Switch Pro Controller
+and the many others the SDL library knows. Connect it before or after the game starts; the first pad
+connected plays, beside the keys and the mouse, and a second one waits until the first is gone.
+
+Each button presses the key that does that thing in the game, so a pad reaches whatever the keys
+reach:
+
+| Button | What it does | The key it presses |
+| --- | --- | --- |
+| D-pad, left stick | Moves the cursor in menus and lists, the backlog a line, the party on a quest's map | The arrows |
+| A | OK: the next line, the button under the cursor | Enter |
+| B | Cancel: closes a menu, the backlog, the back scene or Config (a Yes or No question waits for one of the two); in a scene it hides the message window | Space |
+| X | Hides the message window (A shows it again) | Z |
+| Y, held | Skips the lines, those not read yet too | Ctrl |
+| LB | Opens the backlog in a scene, and goes a page up in it | Page Up |
+| RB | A page down in the backlog | Page Down |
+| Back (View) | Opens the back scene, the pages before | Home |
+| Start (Menu) | Config in a scene, and what Esc does elsewhere | Esc |
+| LT, RT | The mouse wheel, up and down | |
+
+The left stick moves past half its way and lets go under a third, so a stick at rest never moves the
+cursor; it presses one arrow, or two on the diagonals. In the game's menus the first arrow shows the
+cursor and the next moves it, as with the keys. The names are an Xbox pad's: on a PlayStation
+pad A is the cross, B the circle, X the square and Y the triangle; on a Nintendo pad A and B are the
+buttons labelled so. Where the game takes only the mouse, use the mouse.
+
+The setting is **Gamepad** in Config, **Other 2** (Enabled by default): Disabled, the game reads no
+pad at all, for a pad that another program already turns into keys. `rqmod.log` names the pad it found
+(`gamepad: Xbox Controller connected (xbox)`).
+
+![Config's Other 2 with the Gamepad setting picked: Enabled and Disabled at the top right, what the buttons do under them](/gamepad/config.png)
+
+- **Steam Input**: Steam can turn a pad into keys and the mouse for a game added to Steam. Either turn
+  Steam Input off for Rance Quest (in Steam, the game's Properties, Controller), so RQ MOD reads the
+  pad, or turn RQ MOD's Gamepad off and let Steam's layout play: with both on, a press may be taken
+  twice. The same goes for any other program that maps a pad (DS4Windows' keyboard layouts, JoyToKey).
+- **A pad SDL does not know** (its buttons in the wrong places, or none at all): put a
+  `gamecontrollerdb.txt` with a line for it in the game's `xsystem4` folder, beside `xsystem4.exe`,
+  and start the game again. The community's file at
+  [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) has lines for thousands of
+  pads; `rqmod.log` says how many lines it read.
+
+Mods can read the pad too: see [`rq.pad`](../reference/api/rq.pad.md).
 
 ## When something goes wrong
 

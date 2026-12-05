@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.83.0.
+Loader version 2.84.0.
 
 ## Namespaces
 
@@ -35,6 +35,7 @@ Loader version 2.83.0.
 | [`rq.monster`](api/rq.monster.md) | The game's list of monsters: read a monster's data, change it each time the game builds it, and change each enemy a fight builds. A mod's own monsters, enemy groups and models. |
 | [`rq.music`](api/rq.music.md) | Music from a mod's own file, in place of one of the game's tracks. |
 | [`rq.orb`](api/rq.orb.md) | The blue Recovery Spring on the map (`回復の泉`, object 203). |
+| [`rq.pad`](api/rq.pad.md) | Reads the gamepad, and drives a pad for the game. |
 | [`rq.party`](api/rq.party.md) | Reads and changes who is in the party. |
 | [`rq.quests`](api/rq.quests.md) | Lists the quests and follows them: clears, endings, quest moments and state. |
 | [`rq.random`](api/rq.random.md) | Controls the random number generator the game and the loader share. |
@@ -227,6 +228,7 @@ Loader version 2.83.0.
 | [`rq.OrderUnit`](types/rq.OrderUnit.md) | One unit of a fight, as `rq.battle.on_order` lists it. |
 | [`rq.OwnGame`](types/rq.OwnGame.md) | What `rq.game.own` takes. |
 | [`rq.OwnGameStart`](types/rq.OwnGameStart.md) | A mod's new game, from `rq.game.own`'s `start`. |
+| [`rq.PadInfo`](types/rq.PadInfo.md) | What `rq.pad.info` gives. |
 | [`rq.PartyMember`](types/rq.PartyMember.md) | A recruited character, from `rq.party.roster`. |
 | [`rq.PhysicalCtx`](types/rq.PhysicalCtx.md) | What `rq.combat.on_physical` gets for one physical hit. |
 | [`rq.PlaceDef`](types/rq.PlaceDef.md) | What `rq.world.place` takes: a place of the mod's own on the game's world map. |
