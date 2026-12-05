@@ -400,8 +400,10 @@ instance as the value.
 
 ## A page in Config
 
-Once a mod adds a page, the game's Config screen gets a **Mods** tab after Other 2, with the pages
-in a list on the left. For settings, `rq.config.settings` (2.35.0) builds the page from a list of
+The game's Config screen has a **Mods** tab after Other 2, with the pages in a list on the left:
+RQ MOD's own page first (2.85.0: RQ MOD's version, the mods with their versions and what is newer,
+as [Updates](install.md#updates) shows; before, the tab came with the first mod's page), then the
+mods' pages. A mod's page cannot take the id `"rqmod"`. For settings, `rq.config.settings` (2.35.0) builds the page from a list of
 rows and keeps the values; the mod draws nothing:
 
 ```lua

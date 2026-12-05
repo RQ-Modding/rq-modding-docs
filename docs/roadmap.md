@@ -13,9 +13,11 @@ moves to the [Changelog](changelog.md).
 - **Players' comfort.** A gamepad plays the game since 2.84.0, every screen the keys reach, a quest's
   map walked by the left stick the way it points, and the right stick as the mouse where only the
   mouse reaches ([A gamepad](guide/install.md#a-gamepad)). RQ Manager 1.1.0 writes what is newer
-  into the game folder each time it reads its list ([What is newer, in the game](guide/manager.md#what-is-newer-in-the-game));
-  next: the game itself saying on its main menu and in Config that RQ MOD or an installed mod has an
-  update, from that file.
+  into the game folder each time it reads its list, and since 2.85.0 the game says so: "Update
+  available" on its main menu, and Config's Mods tab's RQ MOD page with the newer RQ MOD, your mods
+  with their newer versions and why one did not load, and a button that opens RQ Manager
+  ([Updates](guide/install.md#updates)). Later, if asked: buttons of your own for the pad, a
+  second player's pad.
 
 ## Wanted in the API
 

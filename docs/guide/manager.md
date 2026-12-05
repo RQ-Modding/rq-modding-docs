@@ -67,6 +67,15 @@ goes on the network. So the news is as fresh as the last time the Manager looked
 To keep it fresh without opening the window, make a shortcut to `rq-manager.exe check` (or a task in
 Windows' Task Scheduler that runs it): it reads the list, writes the file and closes.
 
+The game reads the file when it starts, and again when Config's **Mods** tab opens on its **RQ MOD**
+page or the main menu first shows, if the file changed. The main menu then shows **Update
+available** while something is newer, and the RQ MOD page lists RQ MOD's newer version and your mods
+with theirs, as [Install](install.md#updates) shows. The page's **Open RQ Manager** asks first, then
+starts the `rq-manager.exe` that wrote the file on this game folder (`--game`); close the game before
+you update. A file that is not RQ Manager's, or one a newer RQ Manager wrote in a format this RQ MOD
+does not read, is not taken: the page says so, and `logs\rqmod.log` once. Mods read the same with
+`rq.mod.info` and `rq.mod.updates`.
+
 ## What it keeps safe
 
 - **Your saves.** The Manager never writes or removes them. Before a mod that leaves things in the

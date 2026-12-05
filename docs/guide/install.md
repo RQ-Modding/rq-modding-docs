@@ -52,13 +52,38 @@ first).
   `mods/camera-zoom/camera-zoom/mod.json`).
 - **Remove:** delete the folder.
 - **Check:** `logs\rqmod.log` has a `Loading <id>` line for each mod that loaded, and a line that says
-  why for each one that did not, such as `skip some-mod: missing dependency other-mod`. Mods with
-  settings add a page to the Mods tab in the game's Config screen.
+  why for each one that did not, such as `skip some-mod: missing dependency other-mod`; the
+  [RQ MOD page](#updates) in the Mods tab of the game's Config screen lists each mod with its
+  version, and in red why one did not load. Mods with settings add a page of their own there.
 
 Mods load when the game starts, so restart the game after you add or remove one.
 
 The [Mods](../mods.md) page lists the mods we checked, each with its download and whether it leaves
 anything in your save. Other mods are shared by their authors.
+
+## Updates
+
+The game never goes on the network to look for updates. [RQ Manager](manager.md) does: each time
+it reads its list of releases, it writes what it found in `rq-manager\updates.json` in the game
+folder, and the game reads that file (since RQ MOD 2.85.0). So the game knows what was newer the
+last time RQ Manager looked.
+
+- While a newer RQ MOD, or a newer version of one of your mods, is out, the main menu shows
+  **Update available** beside RQ MOD's version, at the bottom left. Point at it to see what.
+- Config's **Mods** tab opens on the **RQ MOD** page: RQ MOD's version, a newer one with the address
+  of its release notes, and each mod in your `mods` folder with its version. A mod with a newer
+  version is shown in yellow-green at the top, with the day it came out; a mod that did not load is
+  shown in red with the reason, such as `it needs RQ MOD 2.90.0` or the first line of its error.
+  Point at a mod for its author, what it does and its release notes.
+- At the foot of the page: when RQ Manager last looked, and **Open RQ Manager**. The game asks
+  first, then starts the RQ Manager that wrote the file on this game folder. Close the game before
+  you update: RQ Manager waits while the game runs.
+
+![Config's Mods tab on the RQ MOD page: a newer RQ MOD, the mods with a newer version in yellow-green, the rest of the mods, when RQ Manager looked and Open RQ Manager](/updates/page.png)
+
+To keep the news fresh without opening RQ Manager, run `rq-manager.exe check` from a shortcut or
+from Windows' Task Scheduler: it reads the list, writes the file and closes. Without RQ Manager the
+page still lists your mods and says why one did not load.
 
 ## Saves
 

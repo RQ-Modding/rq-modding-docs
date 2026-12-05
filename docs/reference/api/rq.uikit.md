@@ -470,7 +470,7 @@ Raises an error without `w` and `h`.
 rq.uikit.list(items, index, opts) -> integer|nil, boolean
 ```
 
-`since 1.7.0` `changed 2.5.0` `changed 2.6.0` `changed 2.68.0`
+`since 1.7.0` `changed 2.5.0` `changed 2.6.0` `changed 2.68.0` `changed 2.85.0`
 
 Draws rows on a dark block that scroll by the wheel.
 
@@ -496,7 +496,7 @@ local i, changed = rq.uikit.list({ { text = "Fast", id = "fast" }, { text = "Slo
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `items` | `(string\|{text: string, disabled?: boolean, tip?: string\|` [`rq.UiTip`](../types/rq.UiTip.md) `, id?: string\|integer})[]` | The rows; `tip` since 2.13.0; `id` (2.68.0) names the row for agents instead of its text. |
+| `items` | `(string\|{text: string, disabled?: boolean, tip?: string\|` [`rq.UiTip`](../types/rq.UiTip.md) `, id?: string\|integer, color?: {r: integer, g: integer, b: integer}\|integer[]})[]` | The rows; `tip` since 2.13.0; `id` (2.68.0) names the row for agents instead of its text; `color` (2.85.0) the row's own text color, `{ r, g, b }` or `{ 255, 140, 120 }`, over the chosen and the hovered rows' (a disabled row stays grey). |
 | `index` *(optional)* | `integer` | The chosen row; nil for none. |
 | `opts` | [`rq.UiPlace`](../types/rq.UiPlace.md) `\|{row_h?: integer, block?: boolean, bar?: boolean, inset?: integer}` | `w` and `h` are needed. `row_h` (default 30), `block = false` leaves out the dark block, `bar = false` (2.68.0) draws no bar under the chosen and the hovered rows (the theme's `list_current` and `list_hover` show them), `inset` (2.68.0) the text's left inset inside a row in pixels (default 10). |
 
@@ -510,6 +510,8 @@ local i, changed = rq.uikit.list({ { text = "Fast", id = "fast" }, { text = "Slo
 > Changed in 2.6.0: The game's scroll bar with a theme that has `scroll`.
 
 > Changed in 2.68.0: Added a row's `id`, `opts.bar` and `opts.inset`, the theme's `list_hover`, and `list_current` as a whole style.
+
+> Changed in 2.85.0: Added a row's `color`.
 
 ### rq.uikit.menu
 

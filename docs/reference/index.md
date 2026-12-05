@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.84.0.
+Loader version 2.85.0.
 
 ## Namespaces
 
@@ -202,6 +202,7 @@ Loader version 2.84.0.
 | [`rq.ModelEffects`](types/rq.ModelEffects.md) | A model's own attack effects (`rq.monster.model`'s `effects`): for each attack, the Flash file the game plays as the monster starts it, by its name in the game's folder of monsters' effects, `Data/Flash/Monster/<name>.swf`. It is one of the game's 96 (Rance Browser's Flash tab lists them under Monster, and its 3D tab names a game model's), or a file of the mod's own added under that name with `rq.image.add_flash` before the call. |
 | [`rq.ModelInfo`](types/rq.ModelInfo.md) | A model in the game's model table, as `rq.monster.models` lists it. |
 | [`rq.ModelMotions`](types/rq.ModelMotions.md) | The animations a model of a mod's own file plays in a fight (`rq.monster.model`'s `motions`), each by its name in the file. Each plays from its first frame to its last at the game's 30 frames a second: the idle round and round, the others once. With `animations`, none is needed: a moment with no animation plays the base's own motion. |
+| [`rq.ModInfo`](types/rq.ModInfo.md) | What `rq.mod.info` gives about a mod found in the mods folder, and each entry of `rq.Updates.mods`. |
 | [`rq.Monster`](types/rq.Monster.md) | A monster's data, as `rq.monster.get` returns it. The names are `rq.chara.get`'s. |
 | [`rq.MonsterCapture`](types/rq.MonsterCapture.md) | A mod's monster's capture (`rq.MonsterDef.capture`): what the game's capture skills (the two Capture skills, 166 and 451, and Capture Thread, 531) give when they catch it. |
 | [`rq.MonsterCreateCtx`](types/rq.MonsterCreateCtx.md) | What `rq.monster.on_create` callbacks get. Fields marked writable change the enemy in its slot. |
@@ -352,6 +353,8 @@ Loader version 2.84.0.
 | [`rq.UiWindow`](types/rq.UiWindow.md) | What `rq.ui.window` returns. |
 | [`rq.UnequipCtx`](types/rq.UnequipCtx.md) | What `rq.item.on_unequip` gets. |
 | [`rq.Unit`](types/rq.Unit.md) | A recruited character, from `rq.units()`. |
+| [`rq.Updates`](types/rq.Updates.md) | What `rq.mod.updates` gives: what RQ Manager's list had that is newer for this game. |
+| [`rq.UpdatesRqmod`](types/rq.UpdatesRqmod.md) | A newer RQ MOD in `rq.Updates`. |
 | [`rq.VanillaSave`](types/rq.VanillaSave.md) | What `rq.saves.vanilla` returns. |
 | [`rq.WorldSetOpts`](types/rq.WorldSetOpts.md) | Options of `rq.world.set`. |
 

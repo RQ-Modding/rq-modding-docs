@@ -1,6 +1,6 @@
 # rq.config
 
-`since 1.8.0` `changed 2.35.0`
+`since 1.8.0` `changed 2.35.0` `changed 2.85.0`
 
 A Mods tab in the game's Config screen.
 
@@ -12,6 +12,10 @@ click work as in the game. The tab has no key (F1 to F7 are the other tabs). Kee
 
 For a page of settings, `rq.config.settings` builds it from a list of rows and keeps the values;
 `page` with a `draw` of its own is for a page that is more than settings.
+
+RQ MOD's own page, `"rqmod"`, is the list's first, so the tab is there with no mod's page too: RQ
+MOD's version, each mod in the mods folder with its version and why one did not load, and what
+RQ Manager found newer (`rq.mod.updates`), with a button that opens RQ Manager.
 
 ```lua
 if rq.config then
@@ -50,6 +54,8 @@ rq.config.page(page) -> string
 
 Adds a page, or replaces the one with the same id.
 
+Raises an error for the id `"rqmod"`, RQ MOD's own page (2.85.0).
+
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `page` | [`rq.ConfigPage`](../types/rq.ConfigPage.md) | The page. |
@@ -85,7 +91,7 @@ Returns the page shown and every page's id.
 | Returns | Type | Description |
 | --- | --- | --- |
 | `current` | `string\|nil` | The id of the page shown, or nil. |
-| `ids` | `string[]` | Every page's id, in the list's order. |
+| `ids` | `string[]` | Every page's id, in the list's order: `"rqmod"`, RQ MOD's own page, first (2.85.0). |
 
 ### rq.config.show
 

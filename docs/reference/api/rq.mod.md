@@ -31,6 +31,8 @@ ui.title("Hello")
 | [`rq.mod.get`](#rqmodget) | Returns what a loaded mod's `init.lua` returned. |
 | [`rq.mod.id`](#rqmodid) | Returns the id of the mod whose code calls it. |
 | [`rq.mod.list`](#rqmodlist) | Returns the ids of the mods that finished loading, in load order. |
+| [`rq.mod.info`](#rqmodinfo) | Returns what is known of a mod found in the mods folder: its `mod.json`, whether it loaded and why not, and its newer version when RQ Manager's list has one. |
+| [`rq.mod.updates`](#rqmodupdates) | Returns what RQ Manager last found newer for this game: a newer RQ MOD and the mods in the mods folder that have a newer version. |
 
 ### rq.mod.get
 
@@ -110,3 +112,73 @@ for _, id in ipairs(rq.mod.list()) do rq.log(id) end
 | `ids` | `string[]` | The mods' `id`s, in the order they loaded. |
 
 See also: [`rq.mod.get`](rq.mod.md#rqmodget)
+
+### rq.mod.info
+
+```lua
+rq.mod.info(id) -> rq.ModInfo|nil
+```
+
+`since 2.85.0`
+
+Returns what is known of a mod found in the mods folder: its `mod.json`, whether it loaded and
+why not, and its newer version when RQ Manager's list has one.
+
+Every folder of the mods folder is found, also one whose mod did not load (it needs a newer
+RQ MOD or another mod, it conflicts, its `init.lua` raised an error), which `rq.mod.list` leaves
+out. The newer version comes from the file RQ Manager writes each time it reads its list
+(`rq-manager\updates.json` in the game folder): RQ MOD reads it at the start, and again when
+Config's RQ MOD page opens or the title first shows if it changed. Only a version newer than the
+installed one is given.
+
+```lua
+local m = rq.mod.info("binoculars")
+if m and m.latest then
+  rq.log(m.name .. " " .. m.latest .. " is out")
+elseif m and not m.loaded and m.why then
+  rq.log(m.name .. " did not load: " .. m.why)
+end
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The mod's `id` in its `mod.json`. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `info` | [`rq.ModInfo`](../types/rq.ModInfo.md) `\|nil` | A new table; nil when no folder of the mods folder has that id. |
+
+See also: [`rq.mod.updates`](rq.mod.md#rqmodupdates)
+
+### rq.mod.updates
+
+```lua
+rq.mod.updates() -> rq.Updates|nil
+```
+
+`since 2.85.0`
+
+Returns what RQ Manager last found newer for this game: a newer RQ MOD and the mods in the mods
+folder that have a newer version.
+
+RQ Manager writes `rq-manager\updates.json` in the game folder each time it reads its list (when
+it opens, and `rq-manager check`). RQ MOD reads it at the start, and again when Config's RQ MOD
+page opens or the title first shows if it changed. A file RQ Manager did not write, or one of a
+newer format, is noted once in `rqmod.log` and not taken. Config's Mods tab shows the same on its
+RQ MOD page, and the title shows "Update available" while something is newer.
+
+```lua
+local up = rq.mod.updates()
+if up and up.rqmod then
+  rq.log("RQ MOD " .. up.rqmod.latest .. " is out")
+end
+for _, m in ipairs(up and up.mods or {}) do
+  rq.log(m.name .. " " .. m.latest .. " is out")
+end
+```
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `updates` | [`rq.Updates`](../types/rq.Updates.md) `\|nil` | A new table; nil when there is no such file, or it is not taken. |
+
+See also: [`rq.mod.info`](rq.mod.md#rqmodinfo)
