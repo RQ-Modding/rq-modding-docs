@@ -31,7 +31,7 @@ Reads what is on the screen and saves screenshots.
 rq.ui.get() -> table|nil
 ```
 
-`since 0.20.0` `changed 0.21.0` `changed 2.11.0` `changed 2.12.0` `changed 2.19.0` `changed 2.20.0` `changed 2.20.1` `changed 2.22.1` `changed 2.28.0` `changed 2.31.0` `changed 2.41.0` `changed 2.47.0` `changed 2.56.0` `changed 2.59.1`
+`since 0.20.0` `changed 0.21.0` `changed 2.11.0` `changed 2.12.0` `changed 2.19.0` `changed 2.20.0` `changed 2.20.1` `changed 2.22.1` `changed 2.28.0` `changed 2.31.0` `changed 2.41.0` `changed 2.47.0` `changed 2.56.0` `changed 2.59.1` `changed 2.85.1`
 
 Returns what is on the screen.
 
@@ -72,6 +72,11 @@ After a quest's success, the appraisal of the quest storage's items is the scree
 `finish` (the Finish button, bottom right) and `close`, in section `appraisal`. Its questions (an
 item not identified is lost) are `select`. The items' own buttons are not listed.
 
+A quest's map is the screen `dungeon` while the map's panel shows: its buttons (`area-show` or
+`area-hide`, `abandon`, `storage`, `party`, `walk-fast` or `walk-slow`) are listed while they show,
+and a HUD that hides them and draws its own lists those with `rq.agent.control`; the map keeps its
+name without any of them.
+
 The Quest Storage window over a quest's map is the screen `quest-storage`: `close`, or `yes` and
 `no` for Give Up, and its tiles `item-1` to `item-15` in the window's order, with the item
 instance as the value (see `rq.ui.quest_storage`).
@@ -100,6 +105,7 @@ and the town tabs; the town tabs on `quests`; the SYSTEM menu over Quests or the
 chosen (they were, and gave no hover).
 `store-drop`, `grid-drop`, `storeUnits` and `storeState` (it was not listed).
 `close` (it was not listed).
+then guessed as an unknown screen, `other` or a wrong name).
 
 ```lua
 local s = rq.ui.get()
@@ -136,6 +142,8 @@ if s and s.screen == "dungeon" and not s.busy then rq.log("the map is the player
 > Changed in 2.56.0: `busy`: a quest's event (`"event"`) or the wait after a fight (`"fight-end"`).
 
 > Changed in 2.59.1: `status.noLimit` is the ∞ the game draws (it was always false, Rance's too).
+
+> Changed in 2.85.1: A quest's map is `dungeon` also when a mod hides every button of its panel (it was
 
 See also: [`rq.ui.aim`](rq.ui.md#rquiaim)
 

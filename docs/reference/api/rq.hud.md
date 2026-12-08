@@ -41,6 +41,7 @@ end
 | [`rq.hud.block_game_input`](#rqhudblock_game_input) | Hides the mouse buttons from the game, so a click on the HUD does not also click the game. |
 | [`rq.hud.block_keys`](#rqhudblock_keys) | Hides the keyboard, or some keys, from the game for this update. |
 | [`rq.hud.capture_mouse`](#rqhudcapture_mouse) | Hides the whole mouse from the game for this update: where it is, its buttons and the wheel. |
+| [`rq.hud.captured`](#rqhudcaptured) | Returns whether another mod's page held the mouse on the last whole update, and which mod. |
 | [`rq.hud.text_begin`](#rqhudtext_begin) | Starts reading typed text. |
 | [`rq.hud.text_value`](#rqhudtext_value) | Returns the typed text, whether reading is on, and where the caret is. |
 | [`rq.hud.text_end`](#rqhudtext_end) | Stops reading typed text. |
@@ -480,6 +481,44 @@ end)
 ```
 
 > Changed in 2.7.0: Does nothing while the game's choice menu shows.
+
+See also: [`rq.hud.captured`](rq.hud.md#rqhudcaptured)
+
+### rq.hud.captured
+
+```lua
+rq.hud.captured() -> boolean, string|nil
+```
+
+`since 2.86.0`
+
+Returns whether another mod's page held the mouse on the last whole update, and which mod.
+
+A page that holds the screen calls `rq.hud.capture_mouse` on every update it shows, as
+`rq.uikit.page`, `rq.uikit.item_window` and the kit's other pages do. A HUD of a mod's own reads
+the mouse and the keys through `rq.input`, which a page leaves as they are, so it sees them under
+another mod's page all the same; with this call it can step aside while one shows (hide, and take
+no hover, click or key), as it would under one of the game's dialogs. The calling mod's own calls
+do not count, so its own pages never hide its HUD. RQ MOD's own Lua outside a mod counts as
+`"rqmod"`.
+
+It answers for the last whole update: true from the update after a page's first call, false from
+the update after its last. While the game's choice menu shows, a page does not hold the mouse
+(`rq.hud.capture_mouse` does nothing then; `rq.ui.choosing` says the menu shows).
+
+```lua
+rq.on_frame(function()
+  if rq.hud.captured() then
+    return -- another mod's page holds the screen: draw nothing, take no click
+  end
+  rq.hud.rect(8, 8, 120, 32, 28, 36, 64, 225)
+end)
+```
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `captured` | `boolean` | true when a mod other than the caller called `rq.hud.capture_mouse` on the last whole update. |
+| `by` | `string\|nil` | That mod's id (the first that did), `"rqmod"` for RQ MOD's own Lua; nil when none did. |
 
 ### rq.hud.text_begin
 
