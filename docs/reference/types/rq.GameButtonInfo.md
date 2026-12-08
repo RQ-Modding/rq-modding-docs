@@ -16,7 +16,8 @@ An entry, as `rq.gamebutton.groups` lists it.
 | `x` *(optional)* | `integer` | "skill-window", "status" and "map": its cell's left edge, in game pixels; "status", a row of the MODS list: the row's left edge (since 2.59.0); "town": 0 for the column, else its button's left edge (since 2.81.0). Since 2.17.0. |
 | `y` *(optional)* | `integer` | "skill-window", "status" and "map": its cell's top edge, in game pixels; "status", a row of the MODS list: the row's top edge (since 2.59.0); "town": 0 for the column, else its button's top edge (since 2.81.0). Since 2.17.0. |
 | `spot` *(optional)* | `"title"\|"left"` | "status": where it goes, as added. Since 2.58.0. |
-| `icon` *(optional)* | `integer` | "status": the CG it shows on the last draw, nil when it has no cell or row (or a row without an icon). Since 2.58.0. |
+| `icon` *(optional)* | `integer` | "status": the CG it shows on the last draw, nil when it has no cell or row (or a row without an icon). Since 2.58.0. "map": its icon's CG, as added or set (since 2.88.0). |
+| `tip` *(optional)* | `string` | "map": its tip now (`tip` asked, when it is a function), nil when it has none. Since 2.88.0. |
 | `state` *(optional)* | `rq.GameButtonState` | "status": where it is on the last draw. Since 2.59.0. |
 | `list` *(optional)* | `boolean` | "status": its `list`, as added. Since 2.59.0. |
 | `row` *(optional)* | `integer` | "status": its row in the MODS list on the last draw, from 1 at the top; nil when it is not a row. Since 2.59.0. |

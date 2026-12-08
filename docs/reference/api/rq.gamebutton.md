@@ -59,6 +59,9 @@ With `spot = "left"` (2.58.0), a `"status"` entry is an icon, not a button: it s
 the character shown, as a mark. The left spot is the page's top left, at the left end of the LV row
 under the class icon: two cells, x 20 and 56, y 90, 32 × 26 each, in the order those entries were
 added, apart from the title row's two (a third shown left entry is not placed, and the log says so).
+On the page a fight's result opens for a level up (mode `"battle-result"`), which has no column at
+its left, only x 56 is inside the window: the first shown left entry goes there and the others are
+not placed (since 2.88.0; before, the first was drawn outside the window).
 An icon has no `on_click`: no press, no sound, and the keys pass it by. Under the mouse it lights up
 as the title buttons do, and its tip shows with the label as its title; `enabled` false darkens
 it; `shown` false gives its cell to the next left entry. A mark that changes with the character
@@ -80,7 +83,9 @@ the first tab not greyed; from a tab Up and Down go to the next one, Right back 
 and Enter presses it. `on_click` runs with the map still there; to show a window of your own, draw
 it from `rq.on_frame` (`rq.uikit.item_window` is the game's Quest Storage window). Agents see each
 tab as the control `<mod id>.<id>` with its `button`, while the map takes input (not while the
-Quest Storage screen shows over the panel, which stays drawn under it).
+Quest Storage screen shows over the panel, which stays drawn under it). A mod that draws the map's
+screen its own way can hide the tabs (`rq.gamebutton.hide`) and draw the entries itself from
+`rq.gamebutton.groups()`, which gives each one's icon and tip.
 
 `"town"` (2.81.0): a place of the mod's own in the town, on the hub's first column, Rance Castle's.
 Before the story opens the castle, that column is its greyed picture. Then the first entry shown
@@ -152,6 +157,7 @@ end)
 | --- | --- |
 | [`rq.gamebutton.add`](#rqgamebuttonadd) | Adds an entry to a game menu. |
 | [`rq.gamebutton.groups`](#rqgamebuttongroups) | Lists the groups and their entries. |
+| [`rq.gamebutton.hide`](#rqgamebuttonhide) | Hides a group's buttons on the game's screen, for a mod that shows them its own way. |
 
 ### rq.gamebutton.add
 
@@ -194,7 +200,7 @@ a `picture` outside `"town"` or not a CG number, or an id the mod already has.
 rq.gamebutton.groups() -> rq.GameButtonGroup[]
 ```
 
-`since 2.16.0` `changed 2.69.0` `changed 2.81.0`
+`since 2.16.0` `changed 2.69.0` `changed 2.81.0` `changed 2.88.0`
 
 Lists the groups and their entries.
 
@@ -205,3 +211,46 @@ Lists the groups and their entries.
 > Changed in 2.69.0: The `"system-menu"` group lists its entries again (from 2.59.0 it listed none and its `row` was false).
 
 > Changed in 2.81.0: The group `"town"`, with its `castle`.
+
+> Changed in 2.88.0: `"map"`'s entries with their `icon` and `tip`, and the group's `hidden`.
+
+### rq.gamebutton.hide
+
+```lua
+rq.gamebutton.hide(group, hidden)
+```
+
+`since 2.88.0`
+
+Hides a group's buttons on the game's screen, for a mod that shows them its own way.
+
+Only `"map"`: the tabs on a quest's map are still made as buttons of the map's panel, with their
+ids (`button` in `rq.gamebutton.groups`), but not drawn, so they take no mouse; the left arrow
+from AREA DISPLAY does not move onto them in the map's key mode, and the map still runs a tab's id
+as its click when its loop is given one, calling the entry's `on_click` as before. They are not
+agent controls while hidden.
+`rq.gamebutton.groups()` gives the entries with their icon, tip, `shown` and `enabled`, for the
+mod to draw them itself.
+
+Each mod has one ask: true hides the tabs, false takes the calling mod's ask away. They are hidden
+while any mod asks, at once and for every map after.
+
+Raises an error for a group other than `"map"`, or `hidden` not a boolean.
+
+```lua
+rq.gamebutton.hide("map", true)
+for _, g in ipairs(rq.gamebutton.groups()) do
+  if g.name == "map" then
+    for _, e in ipairs(g.entries) do
+      if e.shown then rq.log(e.label, e.icon, e.tip or "") end
+    end
+  end
+end
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `group` | `"map"` | The group. |
+| `hidden` | `boolean` | true to hide its buttons, false to let go of the calling mod's ask. |
+
+See also: [`rq.gamebutton.groups`](rq.gamebutton.md#rqgamebuttongroups)

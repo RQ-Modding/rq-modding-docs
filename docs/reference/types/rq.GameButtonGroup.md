@@ -12,6 +12,7 @@ A group, from `rq.gamebutton.groups`.
 | `row` *(optional)* | `boolean` | "system-menu": the loader's row is in it (some entry exists). |
 | `entries` | [`rq.GameButtonInfo`](rq.GameButtonInfo.md) `[]` | The entries, in the order they were added. |
 | `list` *(optional)* | [`rq.GameButtonList`](rq.GameButtonList.md) | "status": the MODS button and its list. Since 2.59.0. |
+| `hidden` *(optional)* | `boolean` | "map": a mod hides the tabs (`rq.gamebutton.hide`): made, but not drawn. Since 2.88.0. |
 
 ## Used by
 

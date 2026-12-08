@@ -357,6 +357,14 @@ game keeps the panel drawn under its Quest Storage screen, so the tabs show ther
 not see them and a click does nothing.
 Loot Preview's Item Previews tab is made this way.
 
+A mod that draws the map's screen its own way can take the tabs in too. `rq.gamebutton.hide("map",
+true)` keeps them made as the panel's buttons, with their ids, but not drawn and not agent controls.
+`rq.gamebutton.groups()` gives each `"map"` entry with its `icon`, `tip`, `shown`, `enabled` and
+`button`, for the mod to draw it. A click on the mod's own button gives the entry's `button` to the
+map's loop as its answer (an after hook on `T_Map@checkKey` setting the result), and RQ MOD runs the
+entry's `on_click` with the click sound, or the deny sound when it is greyed. `hide("map", false)`
+shows them again.
+
 ### The game's Quest Storage window
 
 The map panel's Quest Storage button opens the game's own window of the quest's items.

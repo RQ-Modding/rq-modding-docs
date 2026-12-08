@@ -90,7 +90,10 @@ these draw in them:
   game's whole width, such as a colour laid over the 3D.
 
 The game's other sprites are cut at the picture's edges, so a screen the mod does not draw for shows
-black bands. Every coordinate of the game stays in its 1024 by 768 pixels: the mouse reads x below 0
+black bands. Since 2.88.0 the ask's `free` names game sprites, by number, drawn through the whole
+frame where they are, as a mod's own sprites are. A mod that moves one of the game's pieces past the
+picture's edge (with `rq.ain`) names it there, so it shows in the band instead of being cut. Up to 64
+an ask. Every coordinate of the game stays in its 1024 by 768 pixels: the mouse reads x below 0
 and past 1024 over the bands, and a click on a quest map's floor in a band walks there.
 
 The frame stops while a transition between screens is drawn, and when the mod lets go: its bands fade

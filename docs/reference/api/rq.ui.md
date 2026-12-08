@@ -331,7 +331,7 @@ See also: [`rq.ui.window`](rq.ui.md#rquiwindow)
 rq.ui.set_wide(on, opts)
 ```
 
-`since 2.87.0`
+`since 2.87.0` `changed 2.88.0`
 
 Asks for the wide frame, or lets go: on a window wider than 4 by 3, the frame drawn across the
 window's whole width with the game's picture in its middle.
@@ -340,9 +340,10 @@ The game draws a 1024 by 768 picture, shown between black bars in a wider window
 frame the bars become bands of the frame, `left` and `right` game units wide (`rq.ui.wide`), and
 these draw across them: a 3D view across the game's whole width (a quest's map, a fight's field),
 which sees past the sides of the game's view with nothing in the middle changed; the mods' sprites
-(`rq.sprite`); the HUD (`rq.hud`), at x below 0 and past 1024; and the game's sprites `stretch`
-names, widened to the frame when they lie across the game's whole width at x 0. The game's other
-sprites are cut at the picture's edges, as before. `rq.hud.screen` stays 1024 by 768: the left
+(`rq.sprite`); the HUD (`rq.hud`), at x below 0 and past 1024; the game's sprites `stretch`
+names, widened to the frame when they lie across the game's whole width at x 0; and the game's
+sprites `free` names, drawn where they are as a mod's sprites are, so one a mod moves past the
+picture's edge shows in a band. The game's other sprites are cut at the picture's edges, as before. `rq.hud.screen` stays 1024 by 768: the left
 band is at x from `-left` to 0, the right one from 1024 to `1024 + right`. The mouse reads x
 below 0 and past 1024 over the bands (`rq.input.mouse`), and a click on a quest map's floor in a
 band walks there. The game's own picture (`rq.ui.shot` without `window`, the save thumbnails) is
@@ -358,7 +359,7 @@ is drawn on the game's picture in the middle while the bands fade to black; when
 
 Each mod has one ask: a call with true sets the calling mod's, false takes it away. The asks of
 several mods are joined: the smallest `max_aspect`, the longest `fade` and every sprite a
-`stretch` names. An ask is taken at the end of the update it is made in, so the next update's
+`stretch` or a `free` names. An ask is taken at the end of the update it is made in, so the next update's
 frame shows it; until then `rq.ui.wide` still says the frame before. `rq.ui.window` says what the
 last frame showed.
 
@@ -367,8 +368,8 @@ is at the frame's size, wider than the game's view by its bands, and the 3D view
 by the same share.
 
 Raises an error when `on` is not a boolean, `opts` not a table, `fade` not a whole number from 0
-to 2000, `max_aspect` not a number from 1.34 to 3, `stretch` not a list of up to 64 sprite
-numbers, or when a 33rd mod asks.
+to 2000, `max_aspect` not a number from 1.34 to 3, `stretch` or `free` not a list of up to 64
+sprite numbers, or when a 33rd mod asks.
 
 ```lua
 rq.ui.set_wide(true, { fade = 250 })
@@ -385,6 +386,8 @@ end)
 | --- | --- | --- |
 | `on` | `boolean` | true to ask for the wide frame, false to let go of the calling mod's ask. |
 | `opts` *(optional)* | [`rq.UiWideOpts`](../types/rq.UiWideOpts.md) | How the frame is drawn. Default: no sprite stretched, a fade of 150 ms, at most 2.4 times as wide as high. |
+
+> Changed in 2.88.0: `free`: the game's sprites drawn through the whole frame where they are.
 
 See also: [`rq.ui.wide`](rq.ui.md#rquiwide), [`rq.ui.window`](rq.ui.md#rquiwindow)
 
