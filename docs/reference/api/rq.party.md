@@ -47,9 +47,13 @@ See also: [`rq.party.set`](rq.party.md#rqpartyset)
 rq.party.set(ranks)
 ```
 
-`since 0.22.0`
+`since 0.22.0` `changed 2.86.1`
 
 Replaces the whole party.
+
+A character that stays in the party keeps its status and HP, a downed one too, whatever rank it
+moves to; a character the list takes out leaves the party as the game's own removal takes it
+out: in place 3 (`rq.ids.party_state`), its status cured and an HP of 0 raised to 1.
 
 Raises an error, and changes nothing, during a battle, for a character that is not recruited,
 for a character listed twice, or for more than five ranks. A screen that is already open, such
@@ -64,6 +68,8 @@ rq.party.set(ranks)
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `ranks` | `(integer\|false)[]` | Up to five character ids in rank order; 0 or false leaves a rank empty. |
+
+> Changed in 2.86.1: A character that stays in the party keeps its status and HP (before, every member left and came back through the game's removal, so a change of ranks cured the party and raised the downed).
 
 See also: [`rq.party.get`](rq.party.md#rqpartyget)
 

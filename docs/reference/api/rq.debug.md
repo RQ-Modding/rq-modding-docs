@@ -59,7 +59,7 @@ rq.debug.action("my-toggle")  -- remove it again
 rq.debug.stats() -> rq.DebugStats
 ```
 
-`since 2.69.0` `changed 2.71.0` `changed 2.72.0` `changed 2.73.0`
+`since 2.69.0` `changed 2.71.0` `changed 2.72.0` `changed 2.73.0` `changed 2.87.0`
 
 Returns the game's frame and CPU times, and the GPU and monitor it draws for.
 
@@ -91,3 +91,5 @@ end)
 > Changed in 2.72.0: `hd`, `hd_ms`, `hd_frames`, `hd_fallbacks`, `hd_texts`, `hd_text_mb`, `hd_pictures` and `hd_picture_mb`.
 
 > Changed in 2.73.0: `models` and `model_mb`.
+
+> Changed in 2.87.0: `wide`, `wide_frames`, `wide_fallbacks` and `wide_why`; F3's Rendering Stats shows the wide frame's size and bands, or why it is off, while a mod asks for it.

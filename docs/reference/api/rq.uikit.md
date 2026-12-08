@@ -1234,7 +1234,7 @@ its second one opens the sort menu each time.
 rq.uikit.page(opts, fn) -> boolean
 ```
 
-`since 2.6.0` `changed 2.7.0` `changed 2.12.0` `changed 2.22.0` `changed 2.29.0` `changed 2.32.0`
+`since 2.6.0` `changed 2.7.0` `changed 2.12.0` `changed 2.22.0` `changed 2.29.0` `changed 2.32.0` `changed 2.87.0`
 
 Draws a page of a mod's own over the hub and runs `fn` in a column inside it.
 
@@ -1297,6 +1297,8 @@ end)
 > Changed in 2.29.0: The same for a text field's. With a title, the box starts at the tab's bottom edge,
 
 > Changed in 2.32.0: `style = "parchment"`.
+
+> Changed in 2.87.0: In the wide frame (`rq.ui.set_wide`) a page across the game's whole width darkens the bands beside it too.
 
 ### rq.uikit.item_window
 

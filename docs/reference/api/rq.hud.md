@@ -56,6 +56,9 @@ rq.hud.screen() -> integer, integer
 
 Returns the size of the game screen.
 
+In the wide frame (`rq.ui.set_wide`) the screen is still the game's picture: the HUD draws in the
+bands beside it at x below 0 and from `w` on (`rq.ui.wide`).
+
 | Returns | Type | Description |
 | --- | --- | --- |
 | `w` | `integer` | Width in pixels, usually 1024. |

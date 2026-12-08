@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.86.0.
+Loader version 2.87.0.
 
 ## Namespaces
 
@@ -350,6 +350,8 @@ Loader version 2.86.0.
 | [`rq.UiTabsStyle`](types/rq.UiTabsStyle.md) | A tabs style of the hub theme. |
 | [`rq.UiTheme`](types/rq.UiTheme.md) | A look for the kit: pieces, text styles, colors and sounds. |
 | [`rq.UiTip`](types/rq.UiTip.md) | A widget's tip: what `rq.uikit.comment` shows, and where. |
+| [`rq.UiWide`](types/rq.UiWide.md) | What `rq.ui.wide` returns. |
+| [`rq.UiWideOpts`](types/rq.UiWideOpts.md) | Options of `rq.ui.set_wide`. |
 | [`rq.UiWindow`](types/rq.UiWindow.md) | What `rq.ui.window` returns. |
 | [`rq.UnequipCtx`](types/rq.UnequipCtx.md) | What `rq.item.on_unequip` gets. |
 | [`rq.Unit`](types/rq.Unit.md) | A recruited character, from `rq.units()`. |

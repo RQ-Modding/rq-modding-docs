@@ -29,13 +29,17 @@ with `rq.hud.text_begin`.
 rq.input.mouse() -> integer, integer, boolean, boolean, boolean, boolean
 ```
 
-`since 0.2.0` `changed 1.6.0`
+`since 0.2.0` `changed 1.6.0` `changed 2.87.0`
 
 Returns the mouse position and buttons on this update.
 
 The buttons are the real ones, also while the game's input is blocked. `pressed` and `released`
 are true only on the update the left button went down or came up, as a slider needs to start and
 end a drag.
+
+Over the bars beside the game's picture x reads below 0 or from 1024 on, and y below 0 or from 768
+on, counted down to the pixel: a point a fraction left of the picture reads -1. In the wide frame
+(`rq.ui.set_wide`) those are its bands.
 
 ```lua
 local x, y, left, right, pressed = rq.input.mouse()
@@ -52,6 +56,8 @@ if pressed then rq.log("click at", x, y) end
 | `released` | `boolean` | The left button came up on this update. |
 
 > Changed in 1.6.0: Added the `pressed` and `released` results.
+
+> Changed in 2.87.0: A point left of or above the picture by less than a game pixel reads -1 (it read 0).
 
 See also: [`rq.hud.clicked`](rq.hud.md#rqhudclicked)
 

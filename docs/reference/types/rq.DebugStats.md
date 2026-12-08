@@ -45,6 +45,10 @@ start and end of a stretch to average it exactly.
 | `hd_text_mb` | `number` | Their pixels, in MB: at most 64 (past that a new picture's text stays at 1x). Since 2.72.0. |
 | `hd_pictures` | `integer` | The pictures on screen that HD mode draws from a mod's file at twice their size (`rq.image`'s `scale = 2`). Since 2.72.0. |
 | `hd_picture_mb` | `number` | Their pixels at twice the size, in MB: at most 128 (past that a new one is drawn at 1x). Since 2.72.0. |
+| `wide` | `boolean` | The last frame showed the wide frame (`rq.ui.set_wide`). Since 2.87.0. |
+| `wide_frames` | `integer` | Frames drawn as the wide frame since the game started. Since 2.87.0. |
+| `wide_fallbacks` | `integer` | Frames shown without the wide frame while a mod asked for it, since the game started: a transition, a window not wider than 4 by 3, the setting not at Everything, right after the window's size changed. Since 2.87.0. |
+| `wide_why` *(optional)* | `string` | Why the last frame did not show the wide frame (`rq.ui.wide`'s `why`); nil when it showed. Since 2.87.0. |
 
 ## Used by
 

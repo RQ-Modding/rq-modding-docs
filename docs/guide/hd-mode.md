@@ -72,3 +72,42 @@ before. What a mod can read:
 A picture of text a mod draws itself (a PNG with words in it) stays at its own size; text drawn with
 `rq.hud`, `rq.sprite`'s `text` or the kit is sharp. To give a picture HD detail, ship it at twice the
 size with `scale = 2`.
+
+## The wide frame
+
+On a window wider than 4 by 3 (16:9, 21:9) the game's picture stands between black bars. Since loader
+2.87.0 a mod can ask for the **wide frame** with `rq.ui.set_wide(true)`: while HD mode shows, the
+frame is drawn across the window's whole width, up to 2.4 times as wide as it is high by default,
+with the game's 1024 by 768 picture in its middle as before. The bars become bands of the frame, and
+these draw in them:
+
+- a 3D view across the game's whole width (a quest's map drawn over the whole screen, a fight's
+  field), drawn wider: it sees past the sides of the game's view, and its middle is the same pixels;
+- the mod's own sprites (`rq.sprite`) and the HUD (`rq.hud`), placed at x below 0 and past 1024: the
+  left band runs from x `-left` to 0 and the right one from 1024 to `1024 + right`, as
+  `rq.ui.wide()` gives them in game units;
+- a game sprite the ask names in `stretch`, widened across the frame when it lies across the
+  game's whole width, such as a colour laid over the 3D.
+
+The game's other sprites are cut at the picture's edges, so a screen the mod does not draw for shows
+black bands. Every coordinate of the game stays in its 1024 by 768 pixels: the mouse reads x below 0
+and past 1024 over the bands, and a click on a quest map's floor in a band walks there.
+
+The frame stops while a transition between screens is drawn, and when the mod lets go: its bands fade
+to black over `fade` ms. Ask only where the mod draws for the bands, and let go elsewhere:
+
+```lua
+local asked = false
+rq.on_frame(function()
+  local want = rq.dungeon.exploring()
+  if want ~= asked then
+    rq.ui.set_wide(want, { fade = 250 })
+    asked = want
+  end
+end)
+```
+
+It costs nothing while no mod asks. While it shows, the second drawing is as wide as the frame: on a
+quest's map with VSync off, 1.49 ms a frame without it and 1.72 ms with it at 1920 by 1080, 1.48 and
+2.03 ms at 2560 by 1080; a fight at 1920 by 1080, 1.08 and 1.21 ms. A still screen draws no frame
+either way.

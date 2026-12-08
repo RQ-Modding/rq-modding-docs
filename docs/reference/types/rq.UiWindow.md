@@ -21,9 +21,15 @@ What `rq.ui.window` returns.
 | `sharp_3d_h` *(optional)* | `integer` | Its height. |
 | `hd` | `boolean` | The setting is at Everything: HD mode (and it works on this computer). Since 2.72.0. |
 | `hd_shown` | `boolean` | The last frame showed the HD frame, the whole frame drawn at the window's size. Since 2.72.0. |
-| `hd_w` *(optional)* | `integer` | The HD frame's width then, in pixels (`view.w`); nil when not shown. Since 2.72.0. |
+| `hd_w` *(optional)* | `integer` | The HD frame's width then, in pixels (`view.w`, or the wide frame's whole width); nil when not shown. Since 2.72.0. |
 | `hd_h` *(optional)* | `integer` | Its height (`view.h`). Since 2.72.0. |
 | `name` | `string` | The name the window's title shows before RQ MOD's version: a mod's (`rq.ui.set_window_name`), or the game's. Since 2.79.0. |
+| `wide` | `boolean` | The last frame showed the wide frame (`rq.ui.set_wide`). Since 2.87.0. |
+| `wide_asked` | `boolean` | A mod asks for the wide frame. Since 2.87.0. |
+| `wide_why` *(optional)* | `string` | Why the last frame did not show the wide frame, as `rq.ui.wide`'s `why` says it; nil when it showed. Since 2.87.0. |
+| `left` | `number` | The wide frame's left band in the last frame, in game units (game pixels at the view's scale); 0 when it did not show. Since 2.87.0. |
+| `right` | `number` | Its right band, in game units; 0 when it did not show. Since 2.87.0. |
+| `frame` | `{x: number, y: number, w: number, h: number}` | The whole frame in game units: `x` is `-left`, `w` is 1024 plus both bands, `y` 0 and `h` 768; the game's picture alone when the wide frame did not show. Since 2.87.0. |
 
 ## Used by
 

@@ -16,6 +16,8 @@ Reads what is on the screen and saves screenshots.
 | [`rq.ui.window`](#rquiwindow) | Returns the window's size, the game's picture in it, and what is drawn at the window's size. |
 | [`rq.ui.set_window_size`](#rquiset_window_size) | Sets the window's inside size, in points, out of full screen. |
 | [`rq.ui.set_window_name`](#rquiset_window_name) | Sets the window's name: its title shows it in the place of the game's, RQ MOD's version still after it. |
+| [`rq.ui.set_wide`](#rquiset_wide) | Asks for the wide frame, or lets go: on a window wider than 4 by 3, the frame drawn across the window's whole width with the game's picture in its middle. |
+| [`rq.ui.wide`](#rquiwide) | Returns the wide frame this update draws: whether it shows and its bands, or why not. |
 | [`rq.ui.shot_result`](#rquishot_result) | Returns how the last `rq.ui.shot` ended, once. |
 | [`rq.ui.choose`](#rquichoose) | Opens the game's own choice menu outside a scene, on the hub or any of the game's screens, and calls `fn` with the row the player picks. |
 | [`rq.ui.choosing`](#rquichoosing) | Says whether the game's choice menu shows: one of the game's own, `rq.scene.choice` or `rq.ui.choose`. |
@@ -179,7 +181,7 @@ away from the kit's widgets over it. It builds the list when nothing did during 
 rq.ui.shot(path, opts)
 ```
 
-`since 0.21.0` `changed 2.67.0` `changed 2.72.0`
+`since 0.21.0` `changed 2.67.0` `changed 2.72.0` `changed 2.87.0`
 
 Saves what the game draws as a PNG at the next drawn frame.
 
@@ -189,9 +191,10 @@ in the path must already exist.
 By default the shot is the game's picture, 1024 by 768, whatever the window's size. With
 `window = true` it is the window as shown, at its own pixels: the picture enlarged by the chosen
 filter, or with the setting "Drawn at the Window's Size" the 3D or the whole frame drawn at the
-window's size (`rq.ui.window`), without the bars around it in full screen. `game` saves the game's
-picture of the same frame beside it, to compare the two. While the game is paused from the pipe the
-window shot is the frame on screen.
+window's size (`rq.ui.window`), without the bars around it in full screen. While the wide frame
+shows (`rq.ui.set_wide`), or its bands fade, the window shot is the whole frame with its bands,
+wider than the game's picture. `game` saves the game's picture of the same frame beside it, to
+compare the two. While the game is paused from the pipe the window shot is the frame on screen.
 
 Raises an error before the game runs, when a path leaves the mod's folder, for `game` without
 `window`, or while another shot is still waiting.
@@ -213,6 +216,8 @@ end)
 
 > Changed in 2.72.0: `opts.game`; the window as HD mode draws it.
 
+> Changed in 2.87.0: With `window`, the whole wide frame and its bands while it shows.
+
 See also: [`rq.ui.shot_result`](rq.ui.md#rquishot_result), [`rq.ui.window`](rq.ui.md#rquiwindow)
 
 ### rq.ui.window
@@ -221,7 +226,7 @@ See also: [`rq.ui.shot_result`](rq.ui.md#rquishot_result), [`rq.ui.window`](rq.u
 rq.ui.window() -> rq.UiWindow
 ```
 
-`since 2.67.0` `changed 2.72.0` `changed 2.79.0`
+`since 2.67.0` `changed 2.72.0` `changed 2.79.0` `changed 2.87.0`
 
 Returns the window's size, the game's picture in it, and what is drawn at the window's size.
 
@@ -238,6 +243,10 @@ Window's Size" (Config's Other 2 and the title bar's menu) draws more at the win
   thumbnails, `rq.ui.shot`). `hd_shown` says whether the last frame showed the HD frame; it does
   not while the window is no larger than the game's picture or right after its size changed.
 
+While a mod asks for the wide frame (`rq.ui.set_wide`), `wide` says whether the last frame showed
+it, `left` and `right` how wide its bands were and `frame` where the whole frame is, in game units
+(the game's picture still 0 to 1024 across inside it); `wide_why` says why it did not show.
+
 ```lua
 local w = rq.ui.window()
 rq.log(("window %dx%d, scale %.2f, sharp 3D %s"):format(w.pixels_w, w.pixels_h, w.scale,
@@ -252,6 +261,8 @@ if w.hd_shown then rq.log(("HD mode at %dx%d"):format(w.hd_w, w.hd_h)) end
 > Changed in 2.72.0: The setting's three values; `hd`, `hd_shown`, `hd_w` and `hd_h`.
 
 > Changed in 2.79.0: `name`.
+
+> Changed in 2.87.0: `wide`, `wide_asked`, `wide_why`, `left`, `right` and `frame`.
 
 See also: [`rq.ui.set_window_size`](rq.ui.md#rquiset_window_size)
 
@@ -313,6 +324,94 @@ rq.log(rq.ui.window().name)  -- Edo Quest
 | `name` | `string\|nil` | The name, or nil for the game's. |
 
 See also: [`rq.ui.window`](rq.ui.md#rquiwindow)
+
+### rq.ui.set_wide
+
+```lua
+rq.ui.set_wide(on, opts)
+```
+
+`since 2.87.0`
+
+Asks for the wide frame, or lets go: on a window wider than 4 by 3, the frame drawn across the
+window's whole width with the game's picture in its middle.
+
+The game draws a 1024 by 768 picture, shown between black bars in a wider window. In the wide
+frame the bars become bands of the frame, `left` and `right` game units wide (`rq.ui.wide`), and
+these draw across them: a 3D view across the game's whole width (a quest's map, a fight's field),
+which sees past the sides of the game's view with nothing in the middle changed; the mods' sprites
+(`rq.sprite`); the HUD (`rq.hud`), at x below 0 and past 1024; and the game's sprites `stretch`
+names, widened to the frame when they lie across the game's whole width at x 0. The game's other
+sprites are cut at the picture's edges, as before. `rq.hud.screen` stays 1024 by 768: the left
+band is at x from `-left` to 0, the right one from 1024 to `1024 + right`. The mouse reads x
+below 0 and past 1024 over the bands (`rq.input.mouse`), and a click on a quest map's floor in a
+band walks there. The game's own picture (`rq.ui.shot` without `window`, the save thumbnails) is
+as before.
+
+It shows while any mod asks, the setting "Drawn at the Window's Size" is at Everything, the
+window is wider than 4 by 3, and no transition is drawn; at any window size, also one no larger
+than the game's picture, where HD mode's second drawing of the frame is otherwise skipped. The
+frame is at most `max_aspect` times as wide as it is high, centred, black beyond it. A transition
+is drawn on the game's picture in the middle while the bands fade to black; when the frame stops
+(a mod lets go, the window gets narrower, the setting changes) its bands fade to black over
+`fade` ms.
+
+Each mod has one ask: a call with true sets the calling mod's, false takes it away. The asks of
+several mods are joined: the smallest `max_aspect`, the longest `fade` and every sprite a
+`stretch` names. An ask is taken at the end of the update it is made in, so the next update's
+frame shows it; until then `rq.ui.wide` still says the frame before. `rq.ui.window` says what the
+last frame showed.
+
+Costs nothing while no mod asks. While the frame shows, HD mode's second drawing of each frame
+is at the frame's size, wider than the game's view by its bands, and the 3D view is drawn wider
+by the same share.
+
+Raises an error when `on` is not a boolean, `opts` not a table, `fade` not a whole number from 0
+to 2000, `max_aspect` not a number from 1.34 to 3, `stretch` not a list of up to 64 sprite
+numbers, or when a 33rd mod asks.
+
+```lua
+rq.ui.set_wide(true, { fade = 250 })
+rq.on_frame(function()
+  local w = rq.ui.wide()
+  if w.shown then
+    -- A strip along the top of the left band.
+    rq.hud.rect(-w.left, 0, w.left, 40, 0, 0, 0, 160)
+  end
+end)
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `on` | `boolean` | true to ask for the wide frame, false to let go of the calling mod's ask. |
+| `opts` *(optional)* | [`rq.UiWideOpts`](../types/rq.UiWideOpts.md) | How the frame is drawn. Default: no sprite stretched, a fade of 150 ms, at most 2.4 times as wide as high. |
+
+See also: [`rq.ui.wide`](rq.ui.md#rquiwide), [`rq.ui.window`](rq.ui.md#rquiwindow)
+
+### rq.ui.wide
+
+```lua
+rq.ui.wide() -> rq.UiWide
+```
+
+`since 2.87.0`
+
+Returns the wide frame this update draws: whether it shows and its bands, or why not.
+
+The frame this update draws, from the asks taken at the last update's end, the window and the
+setting "Drawn at the Window's Size" now: a HUD drawn in this update uses it to place things in
+the bands. `rq.ui.window` says what the last frame showed.
+
+```lua
+local w = rq.ui.wide()
+if not w.shown then rq.log("no wide frame: " .. w.why) end
+```
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `wide` | [`rq.UiWide`](../types/rq.UiWide.md) | The frame now. |
+
+See also: [`rq.ui.set_wide`](rq.ui.md#rquiset_wide)
 
 ### rq.ui.shot_result
 
