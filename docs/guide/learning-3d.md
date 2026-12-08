@@ -89,12 +89,14 @@ The **rest pose**, or bind pose, is where the bones stand when the weights are g
 it was modelled. An animation moves each bone away from its rest, and the points follow by their
 weights.
 
-- **In the game:** in the POL, each bone's place at rest. The game's bones only move and turn;
-  none grows or shrinks.
+- **In the game:** in the POL, each bone's place at rest. The game's own bones only move and
+  turn; none grows or shrinks.
 - **In Blender:** the armature's **Object Data** tab (the running figure) switches between **Pose
   Position** and **Rest Position**; **Edit Mode** on the armature moves the bones' rest.
 - **In a mod:** keep the armature's scale the same on its three axes (**Ctrl+A**, **Scale**,
-  applies it), and give no animation a bone's size: RQ MOD refuses a file that sizes a bone.
+  applies it). Since RQ MOD 2.89.0 an animation may grow or shrink a bone, the same on its three
+  axes (**S** alone, not **S** and an axis), and the bones under it with it: a head drawn larger, a
+  fist that swells. RQ MOD refuses a bone sized along one axis.
 
 ## Animation and keyframes
 

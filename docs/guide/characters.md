@@ -112,6 +112,17 @@ has no walk, so it walks with its idle. It has the model's own size unless `scal
 monster's is its size in a fight, which can look small on the map. When the mod makes its model
 again, with other pictures, the figure follows.
 
+A walk of the mod's own (since 2.89.0): export the game model with Rance Browser, animate a walk on
+its bones in Blender, name it `aruki` and export the animations
+([A model of your own](mod-models.md)); `rq.monster.model`'s `animations` gives the model that walk,
+and the figure made from it walks with it. The mod ships its animations file alone: the game's
+meshes and pictures stay in the player's copy.
+
+```lua
+rq.monster.model({ id = "mymod:roach-walk", base = 100122, animations = "models/roach-walk.glb" })
+rq.dungeon.figure({ id = "mymod:roach-figure", model = "mymod:roach-walk", scale = 2 })
+```
+
 ![On a quest's map the party's figure is a Cockroach in the Lab's magenta](/characters/figure.png)
 
 ## Familiars

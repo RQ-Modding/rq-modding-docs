@@ -690,7 +690,7 @@ end)
 rq.dungeon.figure(def) -> integer|nil
 ```
 
-`since 2.73.0` `changed 2.80.0`
+`since 2.73.0` `changed 2.80.0` `changed 2.89.0`
 
 Draws the party's figure on a quest's map from a 3D model of the mod's own, whoever leads the
 party.
@@ -706,7 +706,9 @@ In the place of a file, `model` takes a model of the game's model table: a game 
 number, such as the figures some story quests show or a monster's, or a monster's model a mod made
 with `rq.monster.model`, drawn with its textures, its file or its animations and shown again when
 that model is made again. It plays its idle while it stands and its walk while it walks, its idle
-when it has no walk, and has its own size unless `scale` gives another.
+when it has no walk, and has its own size unless `scale` gives another. A mod's model walks with
+its `motions`' `walk`: a game model with no walk, such as a character's fight model, given a walk
+of the mod's own in an animations file.
 
 It shows from the next map that loads; on a map, as soon as the figure stands still (a step it is
 taking ends first), and a call again with another file shows the new file the same way. A
@@ -749,6 +751,8 @@ rq.dungeon.figure(nil) -- the game's figure again
 | `model` | `integer\|nil` | The figure's model number (`rq.monster.models`), or nil for nil. |
 
 > Changed in 2.80.0: `model`.
+
+> Changed in 2.89.0: a mod's model's walk; a file's bones may grow or shrink.
 
 See also: [`rq.chara.figure`](rq.chara.md#rqcharafigure)
 

@@ -66,7 +66,8 @@ bring yours in. What the game draws:
   per bone, as the creature does (select the mesh, then the armature, **Ctrl+P**, **With Automatic
   Weights**). A point follows at most 4 bones, which is what Blender exports by default, and a model
   has at most 308 bones. Keep the armature's scale the same on X, Y and Z (**Ctrl+A**, **Scale**,
-  applies it): the game's bones only move and turn.
+  applies it). An animation may grow or shrink a bone (since 2.89.0), the same on X, Y and Z: scale
+  it with **S** alone.
 - **No bones.** A model with no armature is drawn too: still, or its objects moved by animations of
   their own (a crystal that spins).
 - **The size.** A monster is drawn at its file's size: the Sizes boxes show the Cockroach's and the
@@ -202,8 +203,12 @@ local DANCER = rq.monster.model({ id = "mymod:dancer", base = 100122,
 
 - A moment with no animation of its name in the file plays the game's own; one moment at least
   plays the file's.
-- Bones only move and turn: an animation that changes a bone's size is refused. A bone the file
-  lacks keeps its place from its parent (a note).
+- Bones move, turn and, since 2.89.0, grow or shrink the same on their three axes; a bone sized
+  along one axis is refused. A bone the file lacks keeps its place from its parent (a note).
+- `motions`' `walk` (since 2.89.0) is no moment of a fight: it is the walk a figure made from the
+  model plays on a quest's map. A game model with no walk, a character's or a monster's, can walk
+  there with an animation named `aruki` (or one `motions.walk` names); see
+  [Characters](characters.md#the-figure-on-the-map).
 - Blender's importer turns the bones' rest another way; that changes nothing. A joint moved more
   than a millimetre from the game's bends the mesh about the new place (a note).
 
@@ -215,7 +220,8 @@ A file is refused, with the reason, for:
 - no mesh to draw;
 - more than 200,000 triangles, more than 308 bones, a point that follows more than 4 bones, or a
   second armature;
-- a bone sized unevenly, or an animation that changes a bone's size;
+- a bone sized unevenly at rest, or an animation that sizes a bone along one axis (or more than a
+  hundred times);
 - a picture that is not PNG or JPEG, or over 4096 pixels a side;
 - more than 64 MB, or a file or picture outside the mod's folder.
 

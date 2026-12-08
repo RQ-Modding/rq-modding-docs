@@ -293,7 +293,7 @@ for _, m in ipairs(rq.monster.models()) do rq.log(m.model, m.name, m.scale) end
 rq.monster.model(def) -> integer
 ```
 
-`since 2.40.0` `changed 2.64.0` `changed 2.73.0` `changed 2.76.0`
+`since 2.40.0` `changed 2.64.0` `changed 2.73.0` `changed 2.76.0` `changed 2.89.0`
 
 Makes a model for a monster's `model` field: a game model at another size, place or look, a game
 model with animations of the mod's own, or a 3D model of the mod's own file.
@@ -317,6 +317,8 @@ writes glTF), read and checked when this is called, drawn by the game's renderer
 outline and lights, its pictures and animations the file's. Its size and place default to 1 and 0,
 as the base's fit the base's model; its shadow is the base's kind. The animations play the moments
 of a fight by their names (`motions`, `rq.ModelMotions`): an idle, an attack and a damage are needed.
+Its bones move, turn and grow or shrink by one size on every axis (in Blender, S alone), each
+bone's children with it; a bone sized along one axis is refused.
 The file's problems are worded for its maker: the error names the first ones, and `logs\rqmod.log`
 lists every one with the notes (what the game leaves out, such as shape keys) and the animation
 each moment plays. Rance Browser opens the same file, draws it beside a game monster and gives the
@@ -332,10 +334,16 @@ node with its `rq_bone_id` (as the export writes it); a bone the file lacks keep
 its parent bone, and the file's meshes and pictures are left out, each a note in
 `logs\rqmod.log`. The file may rest its bones turned another way than the game's (Blender's bone
 directions); a joint at another place bends the base's mesh about the file's place (a note). Bones
-only move and turn: an animation that changes a bone's size is refused. The moments of a fight
-play the file's animations by their names (`motions`), the others the base's own motions; at least
-one moment must play the file's. Its size and place default to the base's, and `textures` may be
-given beside it. A call with another file changes the model at its next load.
+move, turn and grow or shrink by one size on every axis, as in a file of the mod's own; a bone
+sized along one axis is refused. The moments of a fight and the walk play the file's animations by
+their names (`motions`), the others the base's own motions; at least one moment must play the
+file's. Its size and place default to the base's, and `textures` may be given beside it. A call
+with another file changes the model at its next load.
+
+`motions`' `walk` is no moment of a fight: it is the walk a figure made from this model plays on a
+quest's map (`rq.dungeon.figure` and `rq.chara.figure` with `model`), so a game model with no walk,
+such as a monster's or a character's fight model, can walk there with an animation of the mod's
+own, made on the model as Rance Browser exports it.
 
 A mod's model, with textures, a file, animations or neither, plays its base's attack effects and waits for its
 hits as its base does: the game's tables of both know the game's model numbers only. With
@@ -356,8 +364,9 @@ call's id; for a `file` that is not a text, outside the mod's folder, missing or
 without it or naming an animation the file lacks, a needed moment with no animation, and a `hit`
 that is not a whole number from 0 to 100; for `animations` that are not a text, beside `file`,
 outside the mod's folder, missing or larger than 64 MB, or that the base's model cannot play (no
-animation, no node that is one of its bones, a bone that changes its size, with the file's
-problems), and animations of which none plays a moment of a fight; for `effects` that are not a
+animation, no node that is one of its bones, a bone sized along one axis or more than 100 times,
+with the file's problems), and animations of which none plays a moment of a fight or the walk; for
+`effects` that are not a
 table, a moment other than `attack` and `big_attack`, an effect that is not a name or
 `{ name, screen = true }`, a name with a folder or an extension, past 80 bytes or naming no Flash
 file (neither the game's nor one added with `rq.image.add_flash`), and a `screen` that is not a
@@ -388,6 +397,10 @@ local DANCER = rq.monster.model({ id = "mymod:dancer", base = ROACH_MODEL,
 rq.image.add_flash("Data/Flash/Monster/mymod_bite.swf", "effects/bite.aff")
 rq.monster.model({ id = "mymod:slime", base = ROACH_MODEL, file = "models/slime.glb",
   effects = { attack = "mymod_bite", big_attack = { "レッサードラゴン・大", screen = true } } })
+-- A game model with a walk of the mod's own, made on its export, as the party's figure on the map.
+rq.monster.model({ id = "mymod:roach-walk", base = ROACH_MODEL, animations = "models/roach-walk.glb",
+  motions = { walk = "walk" } })
+rq.dungeon.figure({ id = "mymod:roach-figure", model = "mymod:roach-walk", scale = 2 })
 ```
 
 | Parameter | Type | Description |
@@ -403,6 +416,8 @@ rq.monster.model({ id = "mymod:slime", base = ROACH_MODEL, file = "models/slime.
 > Changed in 2.73.0: `file`, `animations`, `motions` and `hit`.
 
 > Changed in 2.76.0: `effects`.
+
+> Changed in 2.89.0: `motions`' `walk`; a bone's size in `file` and `animations`.
 
 ## Events
 

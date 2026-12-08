@@ -13,6 +13,7 @@ with no animation plays the base's own motion.
 | `attack` *(optional)* | `string` | Its attack. Default: "kougeki", or ending in "_kougeki". Needed. |
 | `big_attack` *(optional)* | `string` | Its big attack. Default: "daikougeki", or ending in "_daikougeki". Without one the attack plays, as for the game's monsters. |
 | `damage` *(optional)* | `string` | When it is hit. Default: "damage", or ending in "_damage". Needed. |
+| `walk` *(optional)* | `string` | The walk a figure made from this model plays on a quest's map (`rq.FigureDef`'s `model`), round and round; no fight plays it. Default: "aruki", or ending in "_aruki". Without one the figure walks with its idle. Since 2.89.0. |
 
 ## Used by
 
