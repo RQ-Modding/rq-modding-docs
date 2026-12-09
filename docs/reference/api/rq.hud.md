@@ -91,7 +91,7 @@ Draws a filled box.
 rq.hud.text(x, y, str, style)
 ```
 
-`since 0.2.0` `changed 1.8.0` `changed 2.5.0` `changed 2.11.0`
+`since 0.2.0` `changed 1.8.0` `changed 2.5.0` `changed 2.11.0` `changed 2.90.0`
 
 Draws a line of UTF-8 text.
 
@@ -109,6 +109,8 @@ log says so once. It needs the game running: before the title it draws nothing.
 Raises an error for an unknown `align`, `valign` or `font`, a `face` other than 256 to 258, a
 `size` outside 6 to 96 with the game's font, or a bad `outline`, `shadow` (`shadow.a` outside 0 to
 255) or `spacing`.
+
+draw in both fonts; in the game's font they were "?".
 
 ```lua
 rq.hud.text(0, 40, "Centered", { size = 20, w = 1024, align = "center" })
@@ -130,6 +132,8 @@ rq.hud.text(100, 200, "My Room", { font = "game", size = 24, r = 25, g = 25, b =
 > Changed in 2.5.0: Added `font = "game"` with `face`, `outline`, `shadow`, `space` and `spacing`.
 
 > Changed in 2.11.0: `shadow.a`.
+
+> Changed in 2.90.0: The accented letters of Latin-1 and Latin Extended-A and the dashes (see `rq.ain`)
 
 See also: [`rq.hud.text_width`](rq.hud.md#rqhudtext_width)
 

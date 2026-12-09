@@ -284,7 +284,9 @@ and, when not, why. The first call of this or `replace_text` reads the game's co
 20 to 60 ms); later calls only search.
 
 Raises an error for a value that is not a text, an empty text, or a character the game's text
-cannot hold (its characters are Shift JIS: English, Japanese and the usual signs).
+cannot hold: its characters are Shift JIS's (English, Japanese and the usual signs) and, since
+2.90.0, the accented letters RQ MOD adds (Latin-1 and Latin Extended-A, such as á, ç, ñ, ü, ł,
+and the dashes – and —).
 
 ```lua
 for _, t in ipairs(rq.game.texts("Rance Quest")) do
@@ -327,7 +329,8 @@ first call reads the game's code once (about 20 to 60 ms); each call then takes 
 milliseconds, logged with its counts.
 
 Raises an error for a value that is not a text, an empty `from`, or a character the game's text
-cannot hold (its characters are Shift JIS).
+cannot hold (its characters are Shift JIS's and, since 2.90.0, the accented letters RQ MOD adds:
+Latin-1 and Latin Extended-A, and the dashes – and —).
 
 ```lua
 rq.game.replace_text("Rance Quest Magnum", "Edo Quest")

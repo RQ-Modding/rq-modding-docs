@@ -1,6 +1,6 @@
 # rq.ain
 
-`since 0.2.0`
+`since 0.2.0` `changed 2.90.0`
 
 Reaches into the game's own code (the AIN): call, hook and patch its functions, and read and write
 its globals.
@@ -8,6 +8,18 @@ its globals.
 Names are the game's own, in UTF-8, such as `Ｔ戦闘前初期化` or `T_BattleSelect@select`; find them
 with `rq.ain.find`. They can change with the game's data, so a mod that patches by number should
 check the count it gets back.
+
+Texts are UTF-8 in Lua and Shift JIS in the game, here and in every call that gives the game a text
+or reads one (a scene's line, a name, a description, a choice, the HUD's text in the game's font).
+Shift JIS has English's letters, Japanese and the usual signs; since 2.90.0 the game's text also
+holds every accented letter of Latin-1 and Latin Extended-A (U+00A0 to U+017F: á, ç, ñ, ü, ø, ł, ő,
+ş and the others) and the dashes – and —, which RQ MOD keeps in codes of Shift JIS's user area,
+draws in the game's own font from the letter and its mark and has the game measure as the plain
+letter, so its spacing and its windows' wrapping take them. A text read from the game gives them
+back in UTF-8. Any other character (an emoji, a Greek or Cyrillic letter) becomes "?". A save holds
+the codes: RQ MOD before 2.90.0, and the game without it, show such a letter as other characters.
+
+text.
 
 ## Functions
 
