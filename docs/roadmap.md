@@ -89,7 +89,9 @@ When a mod asks for it, or at low priority.
   any step, the file's values, which step plays, and the world map. Since 2.77.0 (RQ Scene Editor
   1.1.0) a scene starts from one of the game's own, as Rance Browser's Events tab shows them, and
   since 2.78.0 a face speaks with beeps of the mod's own, also from its sound files
-  ([Beeps](guide/scenes.md#beeps)).
+  ([Beeps](guide/scenes.md#beeps)). Since 2.90.0 the game's own text shows in another language from
+  a language pack ([The game in other languages](guide/languages.md)), and RQ Scene Editor 1.2.0's
+  Translate mode writes one ([Translating the game](guide/scene-editor.md#translating-the-game)).
 - **3D models in Blender (ongoing).** Worked on over time, each step with a guide
   for people new to 3D: the game's models and animations shown in the browser and exported to glTF for
   Blender; a mod's own textures on the game's models; a mod's own models and animations, read from the

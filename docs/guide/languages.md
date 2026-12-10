@@ -37,6 +37,13 @@ name in itself as Config shows it, `credits` who made it. A pack of fixes to the
 code of its own, such as `en-US`. The files are read only when the language is picked, so a pack
 costs nothing to a player who plays in another language. See `rq.lang.pack` in the reference.
 
+::: tip
+RQ Scene Editor writes this line and the pack's files for you: its **Translate** mode shows each of
+the game's scenes and texts with the English beside your translation, the page as the game will lay
+it out, and plays a scene in the game with your lines. See
+[Translating the game](scene-editor.md#translating-the-game).
+:::
+
 The folder holds JSON files, in it and in folders inside it, as you like to sort them. Each is one
 of two kinds.
 
@@ -134,7 +141,9 @@ rq.lang: pt-BR applied in 21 ms (the walk 24 ms): 88128 lines, 14270 texts; 1467
 ```
 
 While the game runs, `rqmod-ctl lang reload` reads the packs again after you change a file, and
-`rqmod-ctl lang status` gives the counts; `rq.lang.list` gives them to a mod.
+`rqmod-ctl lang status` gives the counts; `rq.lang.list` gives them to a mod. RQ Scene Editor checks a
+pack without the game (`--check --lang`), and its **Play in the game** plays one scene with your
+lines in the game in any language.
 
 Several packs of one language are read in the mods' load order, a later one's text over an earlier
 one's, so a pack of fixes can sit on top of another.

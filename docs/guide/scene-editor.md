@@ -4,12 +4,13 @@ RQ Scene Editor (`rq-scene-editor.exe`) writes a mod's [scene files](scenes.md#a
 without Lua and without typing JSON. It lists a mod's scenes and shows each one's steps with their
 branches, edits each step in fields of its own, draws the stage as the game draws it from the game's
 own pictures and font, checks the file with RQ MOD's own checker as you type, and plays it in the
-running game.
+running game. Its **Translate** mode puts the game's own text into another language, as a
+[language pack](languages.md).
 
 It came with RQ MOD 2.62.1, a program with
 [a repository of its own](https://github.com/RQ-Modding/rq-scene-editor) that RQ MOD's package
-carries. Its version (1.0.0 in 2.62.1, 1.0.1 in 2.63.0, 1.1.0 in 2.77.0) shows at the bottom left of
-its window.
+carries. Its version (1.0.0 in 2.62.1, 1.0.1 in 2.63.0, 1.1.0 in 2.77.0, 1.2.0 in 2.90.0) shows at
+the bottom left of its window.
 
 ![A line selected: the stage shows the speaker's face, the name plate and the page as the game lays them out, with the value given to {item}](/scene-editor/line.png)
 
@@ -79,8 +80,9 @@ it and takes a change by hand.
 For a line, pick the speaker from the cast or any face; each page is a field of its own, with
 **+ page**. The stage lays the page out as the game's message box does: the game's font, a long line
 broken between words, the indent after an opening quote, four lines a page. The editor warns of what
-the box cannot show: a fifth line (the game cuts it off), a letter the game's font does not have (it
-has no accented letters), and a `{name}` that nothing sets.
+the box cannot show: a fifth line (the game cuts it off), a character the game's text cannot hold
+(an emoji, a Greek or Cyrillic letter: the accented letters of the Latin alphabet it holds since
+RQ MOD 2.90.0), and a `{name}` that nothing sets.
 
 **▶** on the stage plays the selected step's motion: the game's transitions, a background sliding
 in, shakes, the flash, the letters coming in at the text speed, the world map's tag. **Play from
@@ -191,6 +193,52 @@ Play**; a text that looks like a number, true or false goes as a text from RQ MO
 What plays is the saved file, with the mod's functions and the game's commands for real: play on a
 save you can lose. Play is [`rqmod-ctl playscene`](scenes.md#playing-a-file-from-outside) from a
 window.
+
+## Translating the game
+
+RQ MOD 2.90.0 shows the game in another language from a [language pack](languages.md): a mod that
+names the language in its `init.lua` and holds the translation as JSON files. **Translate**, beside
+**Scenes** at the top, writes those files for you, with each line's key as RQ MOD makes it.
+
+Open the mod that will be the pack (a new one is a folder with a `mod.json`) and click
+**Translate**. **Make a pack...** asks for the language's code (`pt-BR`), its name in the language
+itself (`Português (Brasil)`), the folder of its files (`lang`) and the credits, writes the
+`rq.lang.pack` line into the mod's `init.lua` and makes the folder. A mod with packs lists them in
+the box beside the button.
+
+![The Translate mode: a game scene's pages with each English line over its Portuguese, and the page on the stage](/scene-editor/translate.png)
+
+- **Scenes**, on the left, lists the game's scenes by their name in its code, each with how many of
+  its lines are done. **Texts** lists what the game's code shows (item names and descriptions,
+  menus, quests, messages) by the source file it is in. The search finds a scene, a source file, an
+  English line or a translation, and **Only what is left to do** hides what is done.
+- In the middle, a scene's pages, each with its face and name plate, and each line's English with
+  its field under it. A line said again takes the first one's text, and a line with no English
+  words (`......`) stays as it is. Under a field, what RQ MOD would leave in English: a character
+  the game's text cannot hold, or format codes (`%d`, `%s`) that are not the English's.
+- On the right, the page as the game will show it in the language, how many lines it takes of the
+  box's four (three in a big frame), and the English page under it.
+- **Play in the game** plays the scene in the running game with the pack's lines, as a scene file
+  of the mod's, so nothing of your save changes. The game must run with the mod, as for
+  [Play](#playing-it-in-the-game).
+- **Save** (Ctrl+S) writes the pack's files: a scene's lines into `scenes/<scene>.json` under the
+  pack's folder, the texts into `texts/<source file>.json`. The editor also saves when it closes.
+
+![The Texts tab: the texts of a source file of the game's code, one found by the search, with its Portuguese](/scene-editor/translate-texts.png)
+
+For a large translation, the command line hands out batches and takes them back:
+
+```
+rq-scene-editor.exe --lang-batch batch.json --pack "D:\Games\Rance Quest Magnum\mods\my-pack\lang" --scenes 100..120
+rq-scene-editor.exe --lang-merge batch.json --pack "D:\Games\Rance Quest Magnum\mods\my-pack\lang"
+rq-scene-editor.exe --check --lang "D:\Games\Rance Quest Magnum\mods\my-pack\lang"
+```
+
+`--lang-batch` writes the lines still to do (or `--texts`, the code's texts) with each key, page,
+speaker, the line before it and the English, and an empty `text` to fill. `--lang-merge` takes the
+filled file back into the pack and lists what it refuses. `--check --lang` checks the pack as
+RQ MOD reads it, with the pages too long for the box. A batch holds the game's English: keep it out
+of the pack and of any repository.
 
 ## Keys
 
