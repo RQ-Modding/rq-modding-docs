@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rq-modding.github.io/rq-modding-docs/schemas/lang.schema.json",
+  "title": "RQ MOD language pack file",
+  "description": "A file of a Rance Quest Magnum language pack, in the folder a mod declares with rq.lang.pack({ code = \"pt-BR\", name = \"Português (Brasil)\", folder = \"lang\" }), or in a folder inside it. Either one of the game's scenes and its lines (scene and lines), or texts of the game's code (texts). Each key is the English text's rq.lang.key: 16 hexadecimal digits, the FNV-1a 64 hash of the English's bytes in the game, so the file holds none of the game's English. Each text is in UTF-8 with the characters the game's text can hold: Shift JIS's (English, Japanese and the usual signs) and the accented letters RQ MOD adds (Latin-1 and Latin Extended-A, and the dashes – and —); $ is a line break, as in the game's own texts, and the format codes (%d, %s) must be the English's, or the text is left in English. At most 16 MB.",
+  "type": "object",
+  "required": ["format"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": {
+      "const": 1,
+      "description": "The file's format: 1."
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The game's scene whose lines the file holds, by its name in the game's code, as rq.game.texts gives a line's where (\"アリス／１１５\"). With lines."
+    },
+    "lines": {
+      "$ref": "#/$defs/texts",
+      "description": "The scene's lines: each English line's key and its text. A line the file lacks stays English. With scene."
+    },
+    "texts": {
+      "$ref": "#/$defs/texts",
+      "description": "Texts of the game's code (menus, items, skills, quests, characters): each English text's key and its text, put wherever the code shows that text. A text the code uses as a name (a file's, a picture's, a key's) stays English. Not with scene."
+    }
+  },
+  "oneOf": [
+    { "required": ["scene", "lines"], "not": { "required": ["texts"] } },
+    { "required": ["texts"], "not": { "anyOf": [{ "required": ["scene"] }, { "required": ["lines"] }] } }
+  ],
+  "$defs": {
+    "texts": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9a-fA-F]{16}$" },
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

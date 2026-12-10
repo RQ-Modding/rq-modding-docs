@@ -30,6 +30,7 @@ Loader version 2.90.0.
 | [`rq.item`](api/rq.item.md) | Defines, gives and changes items. |
 | [`rq.items`](api/rq.items.md) | Lists the item instances the player owns. |
 | [`rq.knownskills`](api/rq.knownskills.md) | More known skills than the game's 17, shown 17 at a time on the status page and in the skill window. |
+| [`rq.lang`](api/rq.lang.md) | Language packs: the game's text in another language, picked in the game. |
 | [`rq.loot`](api/rq.loot.md) | Chest loot: what the pools roll, and the items the player will find, known in advance. |
 | [`rq.mod`](api/rq.mod.md) | Finds out about other mods, and reaches what they share. |
 | [`rq.monster`](api/rq.monster.md) | The game's list of monsters: read a monster's data, change it each time the game builds it, and change each enemy a fight builds. A mod's own monsters, enemy groups and models. |
@@ -187,6 +188,9 @@ Loader version 2.90.0.
 | [`rq.ItemEffect`](types/rq.ItemEffect.md) | One of an item's effects: the game's own code and amount. |
 | [`rq.ItemFindOpts`](types/rq.ItemFindOpts.md) | What `rq.item.find` and `rq.item.count` take. |
 | [`rq.ItemInfo`](types/rq.ItemInfo.md) | What `rq.item.info` returns: an item number's row data, as `rq.uikit.item_data` gives it for an instance, without the fields that belong to one instance (`ii`, `locked`, `place`). The kit's item lists take it as a row. |
+| [`rq.LangChange`](types/rq.LangChange.md) | What an `rq.lang.on_change` callback gets. |
+| [`rq.LangInfo`](types/rq.LangInfo.md) | A language, from `rq.lang.list`. |
+| [`rq.LangPack`](types/rq.LangPack.md) | A language pack, for `rq.lang.pack`. |
 | [`rq.LearnableRow`](types/rq.LearnableRow.md) | One row of the skill buy list, from `rq.chara.learnable`. |
 | [`rq.LearnCtx`](types/rq.LearnCtx.md) | What `rq.chara.on_learn` gets for one purchase. |
 | [`rq.LevelUpCtx`](types/rq.LevelUpCtx.md) | What `rq.chara.on_level_up` callbacks get. |

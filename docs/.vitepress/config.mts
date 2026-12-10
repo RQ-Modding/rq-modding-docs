@@ -80,6 +80,7 @@ const guide: DefaultTheme.SidebarItem[] = [
       { text: 'The camera', link: '/guide/camera' },
       { text: 'The scene editor', link: '/guide/scene-editor' },
       { text: 'A game of your own', link: '/guide/own-game' },
+      { text: 'The game in other languages', link: '/guide/languages' },
       { text: "Buttons in the game's menus", link: '/guide/game-menus' },
       { text: 'Editor setup', link: '/guide/editor-setup' },
       { text: 'Logs and debugging', link: '/guide/debugging' },
