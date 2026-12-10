@@ -92,6 +92,8 @@ When a mod asks for it, or at low priority.
   ([Beeps](guide/scenes.md#beeps)). Since 2.90.0 the game's own text shows in another language from
   a language pack ([The game in other languages](guide/languages.md)), and RQ Scene Editor 1.2.0's
   Translate mode writes one ([Translating the game](guide/scene-editor.md#translating-the-game)).
+  Since 2.91.0 a mod's own texts, its scene files and RQ MOD's own words show in it too
+  ([A mod's own texts](guide/languages.md#a-mods-own-texts)).
 - **3D models in Blender (ongoing).** Worked on over time, each step with a guide
   for people new to 3D: the game's models and animations shown in the browser and exported to glTF for
   Blender; a mod's own textures on the game's models; a mod's own models and animations, read from the

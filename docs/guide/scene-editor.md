@@ -210,8 +210,9 @@ the box beside the button.
 
 - **Scenes**, on the left, lists the game's scenes by their name in its code, each with how many of
   its lines are done. **Texts** lists what the game's code shows (item names and descriptions,
-  menus, quests, messages) by the source file it is in. The search finds a scene, a source file, an
-  English line or a translation, and **Only what is left to do** hides what is done.
+  menus, quests, messages) by the source file it is in. **Mods** lists the mods' texts (see below).
+  The search finds a scene, a source file, an English line or a translation, and **Only what is
+  left to do** hides what is done.
 - In the middle, a scene's pages, each with its face and name plate, and each line's English with
   its field under it. A line said again takes the first one's text, and a line with no English
   words (`......`) stays as it is. Under a field, what RQ MOD would leave in English: a character
@@ -222,9 +223,22 @@ the box beside the button.
   of the mod's, so nothing of your save changes. The game must run with the mod, as for
   [Play](#playing-it-in-the-game).
 - **Save** (Ctrl+S) writes the pack's files: a scene's lines into `scenes/<scene>.json` under the
-  pack's folder, the texts into `texts/<source file>.json`. The editor also saves when it closes.
+  pack's folder, the texts into `texts/<source file>.json`, a mod's texts into `mods/<mod id>.json`.
+  The editor also saves when it closes.
 
 ![The Texts tab: the texts of a source file of the game's code, one found by the search, with its Portuguese](/scene-editor/translate-texts.png)
+
+### The mods' texts
+
+**Mods** lists RQ MOD's own texts (Config's Other 2, its RQ MOD page, the title's links) and each
+mod of the game's `mods` folder that has texts to translate, with the mod you have open: the texts
+of its `lang/en.json` by name, then the texts of each of its scene files (lines, speakers' names, a
+choice's rows), as RQ MOD 2.91.0 shows them in the language (see
+[A mod's own texts](languages.md#a-mods-own-texts)). Under a field, a `{value}` the English has
+and the translation lacks, one the English does not have, and in a scene file's text a character
+the game's text cannot hold.
+
+![The Mods tab: RQ MOD's own texts, with Config's Other 2 in Portuguese](/scene-editor/translate-mods.png)
 
 For a large translation, the command line hands out batches and takes them back:
 
@@ -234,8 +248,9 @@ rq-scene-editor.exe --lang-merge batch.json --pack "D:\Games\Rance Quest Magnum\
 rq-scene-editor.exe --check --lang "D:\Games\Rance Quest Magnum\mods\my-pack\lang"
 ```
 
-`--lang-batch` writes the lines still to do (or `--texts`, the code's texts) with each key, page,
-speaker, the line before it and the English, and an empty `text` to fill. `--lang-merge` takes the
+`--lang-batch` writes the lines still to do (or `--texts`, the code's texts, or `--mods`, the
+mods' texts, `--mods rqmod` RQ MOD's alone) with each key, page, speaker, the line before it and
+the English, and an empty `text` to fill. `--lang-merge` takes the
 filled file back into the pack and lists what it refuses. `--check --lang` checks the pack as
 RQ MOD reads it, with the pages too long for the box. A batch holds the game's English: keep it out
 of the pack and of any repository.

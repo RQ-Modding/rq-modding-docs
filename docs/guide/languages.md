@@ -39,13 +39,14 @@ costs nothing to a player who plays in another language. See `rq.lang.pack` in t
 
 ::: tip
 RQ Scene Editor writes this line and the pack's files for you: its **Translate** mode shows each of
-the game's scenes and texts with the English beside your translation, the page as the game will lay
-it out, and plays a scene in the game with your lines. See
+the game's scenes and texts, and the mods' texts, with the English beside your translation, the page
+as the game will lay it out, and plays a scene in the game with your lines. See
 [Translating the game](scene-editor.md#translating-the-game).
 :::
 
 The folder holds JSON files, in it and in folders inside it, as you like to sort them. Each is one
-of two kinds.
+of three kinds: a scene's lines, texts of the game's code, and a mod's texts (see
+[A mod's own texts](#a-mods-own-texts)).
 
 **A scene's lines:**
 
@@ -79,8 +80,8 @@ text in the language.
 A text is put wherever the code shows it. A text the code uses as a name (a file's, a picture's, a
 key's) stays English, so the saves and the game's files are found as before.
 
-The [language pack schema](/schemas/lang.schema.json) describes both kinds, so an editor such as VS
-Code completes the keys and marks a mistake.
+The [language pack schema](/schemas/lang.schema.json) describes the three kinds, so an editor such
+as VS Code completes the keys and marks a mistake.
 
 ### The keys
 
@@ -148,18 +149,70 @@ lines in the game in any language.
 Several packs of one language are read in the mods' load order, a later one's text over an earlier
 one's, so a pack of fixes can sit on top of another.
 
-## For a mod's own text
+## A mod's own texts
 
-A mod's own text (its HUD, its pages, its scenes) is the mod's to translate: `rq.lang.current`
-gives the language in use, and `rq.lang.on_change` runs when the player picks another one, so the
-mod can draw its text again.
+A mod translates its own texts (its HUD, its pages, its questions) with `rq.lang.text`: each text
+gets a name, and the mod asks for it where it shows it.
 
 ```lua
-local HELLO = { en = "Hello", ["pt-BR"] = "Olá" }
-local function hello() return HELLO[rq.lang.current()] or HELLO.en end
-rq.lang.on_change(function()
-  -- draw the mod's own text again, with hello()
+rq.on_frame(function()
+  rq.hud.text(20, 20, rq.lang.text("found", "Found {n} items.", { n = #found }))
 end)
 ```
+
+The answer is the text in the language in use, else the default given, else the mod's
+`lang/en.json`, else the name. `{n}` takes the value of `n`, <code v-pre>{{</code> and <code v-pre>}}</code> are braces. Each answer is
+kept until the language changes, so asking on each frame costs a table look-up.
+
+The mod's English goes in `lang/en.json`, the list a translator works from:
+
+```json
+{
+  "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/lang.schema.json",
+  "format": 1,
+  "texts": { "found": "Found {n} items.", "title": "Loot" }
+}
+```
+
+A mod that translates itself adds `lang/<code>.json` of the same shape for each language,
+`lang/pt-BR.json` for `pt-BR`. A language is picked only when a pack of its code is installed.
+
+A language pack translates other mods in files that name the mod, anywhere in its folder
+(`mods/loot-preview.json` is a good place):
+
+```json
+{
+  "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/lang.schema.json",
+  "format": 1,
+  "mod": "loot-preview",
+  "texts": { "found": "{n} itens encontrados.", "title": "Saque" },
+  "scenes": {
+    "scenes/intro.json": { "3e5c0a9b7d214f68": "Bem-vindo à loja!" }
+  }
+}
+```
+
+A file for a mod that is not installed is left out, so a pack can carry every mod it translates. A
+mod's own `lang/<code>.json` wins over a pack's text for it.
+
+`scenes` translates the mod's scene files, each by its path in the mod as `rq.scene.file` takes it.
+Every text a scene file shows is one of its lines (a line, a speaker's name, a choice's rows and
+comments, a place's name, the credits), keyed by its English as written in the file, before its
+values: `rq.lang.key("You have {n} keys.")`.
+
+Ask for a text when it is shown: at the top level of `init.lua` the language is not in place yet,
+so the answer there is English. When the player picks another language, `rq.lang.on_change` runs:
+the time to build again what the mod made ahead with its texts, such as a picture with words in it.
+
+```lua
+rq.lang.on_change(function()
+  -- build again what holds the mod's words
+end)
+```
+
+RQ MOD's own texts (Config's Other 2, its RQ MOD page, the title's links and their questions) are
+the mod `rqmod`, their English in the game folder's `xsystem4/lang/en.json`. A pack translates them
+as any mod's. Where RQ MOD copies one of the game's own words (the dialogs' Yes and No), the pack's
+text for the game's word is used.
 
 A line or text a mod changes with `rq.game.replace_text` keeps the mod's text in every language.

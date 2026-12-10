@@ -232,7 +232,7 @@ Returns whether a mod scene plays, or `rq.scene.start` waits to play one.
 rq.scene.file(path, opts) -> rq.SceneFile
 ```
 
-`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1` `changed 2.79.0` `changed 2.82.0` `changed 2.83.0`
+`since 2.60.0` `changed 2.61.0` `changed 2.62.0` `changed 2.62.1` `changed 2.79.0` `changed 2.82.0` `changed 2.83.0` `changed 2.91.0`
 
 Returns a scene file of the mod: a scene written as JSON, for `rq.scene.play`, `once` and `start`.
 
@@ -306,6 +306,8 @@ end })
 > Changed in 2.82.0: The `fight` and `item` steps, and a line's `voice`.
 
 > Changed in 2.83.0: The `camera` step.
+
+> Changed in 2.91.0: Its lines and other texts show in the language in use (see `rq.lang`).
 
 See also: [`rq.scene.check`](rq.scene.md#rqscenecheck), [`rq.scene.functions`](rq.scene.md#rqscenefunctions)
 

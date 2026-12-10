@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://rq-modding.github.io/rq-modding-docs/schemas/lang.schema.json",
   "title": "RQ MOD language pack file",
-  "description": "A file of a Rance Quest Magnum language pack, in the folder a mod declares with rq.lang.pack({ code = \"pt-BR\", name = \"Português (Brasil)\", folder = \"lang\" }), or in a folder inside it. Either one of the game's scenes and its lines (scene and lines), or texts of the game's code (texts). Each key is the English text's rq.lang.key: 16 hexadecimal digits, the FNV-1a 64 hash of the English's bytes in the game, so the file holds none of the game's English. Each text is in UTF-8 with the characters the game's text can hold: Shift JIS's (English, Japanese and the usual signs) and the accented letters RQ MOD adds (Latin-1 and Latin Extended-A, and the dashes – and —); $ is a line break, as in the game's own texts, and the format codes (%d, %s) must be the English's, or the text is left in English. At most 16 MB.",
+  "description": "A file of a Rance Quest Magnum language pack, in the folder a mod declares with rq.lang.pack({ code = \"pt-BR\", name = \"Português (Brasil)\", folder = \"lang\" }), or in a folder inside it; or a mod's own texts, lang/en.json and lang/<code>.json. One of the game's scenes and its lines (scene and lines), texts of the game's code (texts), or a mod's texts and its scene files' lines (mod, texts and scenes; a mod's own files without mod). A key of the game's text is the English text's rq.lang.key: 16 hexadecimal digits, the FNV-1a 64 hash of the English's bytes in the game, so the file holds none of the game's English. Each text is in UTF-8 with the characters the game's text can hold: Shift JIS's (English, Japanese and the usual signs) and the accented letters RQ MOD adds (Latin-1 and Latin Extended-A, and the dashes – and —); $ is a line break, as in the game's own texts, and the format codes (%d, %s) must be the English's, or the text is left in English. At most 16 MB.",
   "type": "object",
   "required": ["format"],
   "additionalProperties": false,
@@ -18,20 +18,33 @@
       "description": "The game's scene whose lines the file holds, by its name in the game's code, as rq.game.texts gives a line's where (\"アリス／１１５\"). With lines."
     },
     "lines": {
-      "$ref": "#/$defs/texts",
+      "$ref": "#/$defs/keyed",
       "description": "The scene's lines: each English line's key and its text. A line the file lacks stays English. With scene."
     },
+    "mod": {
+      "type": "string",
+      "minLength": 1,
+      "description": "In a pack, the mod whose texts and scene files' lines the file holds, by its id: \"rqmod\" for RQ MOD's own texts. A file for a mod that is not loaded is left out, so a pack may carry every mod it translates. A mod's own lang/en.json and lang/<code>.json need not name it."
+    },
     "texts": {
-      "$ref": "#/$defs/texts",
-      "description": "Texts of the game's code (menus, items, skills, quests, characters): each English text's key and its text, put wherever the code shows that text. A text the code uses as a name (a file's, a picture's, a key's) stays English. Not with scene."
+      "type": "object",
+      "propertyNames": { "minLength": 1, "maxLength": 128, "pattern": "^[^\\u0000-\\u001f]+$" },
+      "additionalProperties": { "type": "string" },
+      "description": "Texts of the game's code (menus, items, skills, quests, characters): each English text's key and its text, put wherever the code shows that text; a text the code uses as a name (a file's, a picture's, a key's) stays English. In a mod's file, the mod's texts by the names it gives rq.lang.text (1 to 128 bytes), where {name} takes a value and {{ and }} are braces. Not with scene."
+    },
+    "scenes": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/keyed" },
+      "description": "A mod's scene files, each by its path in the mod as rq.scene.file takes it (\"scenes/intro.json\"), with its lines: each by the key of its English as written in the file, before its values ({name}). Every text the file shows is one: a line, a speaker's name, a choice's rows and comments, a place's name, the credits' texts."
     }
   },
-  "oneOf": [
-    { "required": ["scene", "lines"], "not": { "required": ["texts"] } },
-    { "required": ["texts"], "not": { "anyOf": [{ "required": ["scene"] }, { "required": ["lines"] }] } }
+  "anyOf": [
+    { "required": ["scene", "lines"], "not": { "anyOf": [{ "required": ["texts"] }, { "required": ["mod"] }, { "required": ["scenes"] }] } },
+    { "required": ["texts"], "not": { "anyOf": [{ "required": ["scene"] }, { "required": ["lines"] }] } },
+    { "required": ["scenes"], "not": { "anyOf": [{ "required": ["scene"] }, { "required": ["lines"] }] } }
   ],
   "$defs": {
-    "texts": {
+    "keyed": {
       "type": "object",
       "propertyNames": { "pattern": "^[0-9a-fA-F]{16}$" },
       "additionalProperties": { "type": "string" }

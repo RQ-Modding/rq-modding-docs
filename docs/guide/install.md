@@ -228,7 +228,8 @@ Mods can read the pad too: see [`rq.pad`](../reference/api/rq.pad.md).
 ## Another language
 
 A language pack, a mod, puts the game's text in another language: its scenes, menus, items,
-skills, quests and characters (words drawn into its pictures stay English). After you install one,
+skills, quests and characters (words drawn into its pictures stay English), and the texts of
+RQ MOD and of the mods it translates. After you install one,
 the title asks once whether to play in it; you can change the language any time in Config, **Other
 2**, **Language**, which lists English and each language installed. The game starts in the language
 you picked, and your saves stay the same in every language. See
