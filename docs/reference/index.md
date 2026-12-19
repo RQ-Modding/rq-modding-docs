@@ -1,6 +1,6 @@
 # API reference
 
-Loader version 2.91.0.
+Loader version 2.91.1.
 
 ## Namespaces
 
