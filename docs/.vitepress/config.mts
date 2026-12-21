@@ -186,7 +186,7 @@ export default defineConfig({
       text: 'Edit this page on GitHub',
     },
     footer: {
-      message: `RQ MOD is a public beta. API reference generated from RQ MOD ${engine.version}${engine.commit ? ` (${engine.commit})` : ''}. RQ MOD is built on xsystem4.<br>Community: <a href="${DISCORD}">RQ MOD on Discord</a> · <a href="${COMMUNITY}">Rance &amp; Alicesoft Western Community</a> · <a href="${MORU_X}">Moru on X</a>`,
+      message: `API reference generated from RQ MOD ${engine.version}${engine.commit ? ` (${engine.commit})` : ''}. RQ MOD is built on xsystem4.<br>Community: <a href="${DISCORD}">RQ MOD on Discord</a> · <a href="${COMMUNITY}">Rance &amp; Alicesoft Western Community</a> · <a href="${MORU_X}">Moru on X</a>`,
       copyright: 'Docs text under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Code examples are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).',
     },
   },

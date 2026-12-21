@@ -5,6 +5,19 @@
 Each version is the loader version mods see as `rq.version` and declare as `loader` in `mod.json`.
 A patch version fixes or adjusts behavior, a minor version adds calls or fields, a major version removes, renames or changes the meaning of a call.
 
+## 2.91.3
+
+- **The public beta ends.** The window title, the main menu's banner and the RQ MOD page say "RQ MOD 2.91.3" with no stage after it, and the release is named "RQ MOD 2.91.3". The banner was "Xsystem4 - [RQ_Modding <version> Public Beta]"; xsystem4 stays credited in the README, CREDITS.md, the zip's readme and the docs.
+- **A mod's page panel has no dark band in its middle.** `rq.uikit.panel`'s page (the default style) is a column of Other 2's picture stretched, and since 2.68.0 RQ MOD draws the 3D tab's boxes into that picture when the game starts, over the column the panel took: each panel had a dark band from about a third of its height to four fifths. It now takes a column right of the boxes, the same color in the game's picture.
+- Costs: none.
+- Tested by the Test Lab: uikit's panel matches the game's page at its top, middle and foot; on-frame removes callbacks and takes 300 made and removed past the 256 places; the banner and the title say "RQ MOD 2.91.3".
+
+## 2.91.2
+
+- **A method called on no object stops with a message instead of a crash.** When the game's code read a member of `this` while `this` was -1 (no object), the engine read outside its heap and crashed somewhere else with an access violation. It now stops with "Member access on no object (this = -1)" and the AIN call stack, as for the engine's other script errors. Rance Quest does this when a scene that places its characters on a 3D map (such as `０２Ａイージスとルリッカ`) is played with no map loaded, as `rq.ain.call` can do from the town; played from a map, the scene runs as in the game. Upstream xsystem4 has the same read.
+- Costs: one comparison per member access of the game's code, a branch that is never taken in play; not measured.
+- Tested by the Test Lab: the scene called from the town stops with the message; called from a Lab quest's map it plays all 64 of its lines.
+
 ## 2.91.1
 
 Three fixes from upstream xsystem4: a looping track's seam, a fade-out cut short, and the game's jumps between screens.

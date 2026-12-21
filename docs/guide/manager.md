@@ -9,7 +9,7 @@ date, turns mods off and on, and puts the last version back when an update goes 
 same list as the [Mods](../mods.md) page, so it offers the mods we checked, each at its checked
 release.
 
-It is a public beta, like RQ MOD, and runs on Windows.
+It runs on Windows, like RQ MOD.
 
 ## Get it
 
