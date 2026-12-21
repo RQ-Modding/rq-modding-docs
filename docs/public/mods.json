@@ -1,30 +1,30 @@
 {
   "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/catalog.schema.json",
   "format": 1,
-  "generated": "2026-11-23",
+  "generated": "2026-12-21",
   "manager": {
-    "version": "1.0.0",
-    "tag": "v1.0.0",
-    "published": "2026-11-19",
-    "notes": "https://github.com/RQ-Modding/rq-manager/releases/tag/v1.0.0",
+    "version": "1.1.0",
+    "tag": "v1.1.0",
+    "published": "2026-12-21",
+    "notes": "https://github.com/RQ-Modding/rq-manager/releases/tag/v1.1.0",
     "zip": {
-      "name": "rq-manager-1.0.0-windows.zip",
-      "url": "https://github.com/RQ-Modding/rq-manager/releases/download/v1.0.0/rq-manager-1.0.0-windows.zip",
-      "size": 2093589,
-      "sha256": "c3746e8572550aa9ea0fecd3af86b04b1813108ab12f9c9d5fadbbf5990a861e"
+      "name": "rq-manager-1.1.0-windows.zip",
+      "url": "https://github.com/RQ-Modding/rq-manager/releases/download/v1.1.0/rq-manager-1.1.0-windows.zip",
+      "size": 2091906,
+      "sha256": "33a56baeb3b496cdfba7b120a3c5679a0d14c3617c418da878e8c39b428bcbeb"
     }
   },
   "engine": {
-    "version": "2.67.0",
-    "stage": "Public Beta",
-    "tag": "v2.67.0",
-    "published": "2026-11-23",
-    "notes": "https://github.com/RQ-Modding/RQ-Mod/releases/tag/v2.67.0",
+    "version": "2.91.3",
+    "stage": "",
+    "tag": "v2.91.3",
+    "published": "2026-12-21",
+    "notes": "https://github.com/RQ-Modding/RQ-Mod/releases/tag/v2.91.3",
     "zip": {
-      "name": "RQ-MOD-2.67.0-windows.zip",
-      "url": "https://github.com/RQ-Modding/RQ-Mod/releases/download/v2.67.0/RQ-MOD-2.67.0-windows.zip",
-      "size": 35396868,
-      "sha256": "866733328acbd7ebd3ac44481d07e4c52fc374d12fe7332f93ad09b03eac3d29"
+      "name": "RQ-MOD-2.91.3-windows.zip",
+      "url": "https://github.com/RQ-Modding/RQ-Mod/releases/download/v2.91.3/RQ-MOD-2.91.3-windows.zip",
+      "size": 40817558,
+      "sha256": "242ad513adf2fe5dc0c209cc55b06cba210509bb346a084aabf5b3d0c7a729e6"
     }
   },
   "mods": [
@@ -144,7 +144,7 @@
         "dungeons"
       ],
       "save": "stays",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "loader": "2.39.0",
       "dependencies": [],
       "loadAfter": [],
@@ -152,13 +152,13 @@
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/binoculars",
-      "tag": "v1.2.4",
-      "published": "2026-11-18",
+      "tag": "v1.2.5",
+      "published": "2026-12-21",
       "zip": {
-        "name": "binoculars-1.2.4.zip",
-        "url": "https://github.com/RQ-Modding/binoculars/releases/download/v1.2.4/binoculars-1.2.4.zip",
-        "size": 20739,
-        "sha256": "140ebf82ee1fcf6e732afc3091fdc2d7669d49aceb7c54201a68302153e4b453"
+        "name": "binoculars-1.2.5.zip",
+        "url": "https://github.com/RQ-Modding/binoculars/releases/download/v1.2.5/binoculars-1.2.5.zip",
+        "size": 20935,
+        "sha256": "213a5dc430b65b4f5cc7e4b3e2364fb96fd52272a589605ea948858babf8972a"
       }
     },
     {
@@ -197,21 +197,21 @@
         "dungeons"
       ],
       "save": "none",
-      "version": "1.0.0",
-      "loader": "0.2.0",
+      "version": "1.0.1",
+      "loader": "2.35.0",
       "dependencies": [],
       "loadAfter": [],
       "loadBefore": [],
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/chest-safe-luck",
-      "tag": "v1.0.0",
-      "published": "2026-11-18",
+      "tag": "v1.0.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "chest-safe-luck-1.0.0.zip",
-        "url": "https://github.com/RQ-Modding/chest-safe-luck/releases/download/v1.0.0/chest-safe-luck-1.0.0.zip",
-        "size": 3918,
-        "sha256": "ce2b0af5740d020a503c010fd060c34ff16ee396e6b594819d61985f0efb056c"
+        "name": "chest-safe-luck-1.0.1.zip",
+        "url": "https://github.com/RQ-Modding/chest-safe-luck/releases/download/v1.0.1/chest-safe-luck-1.0.1.zip",
+        "size": 4146,
+        "sha256": "2d955f8a00cd969c3e157916bfd6e154f4d1141b01f831641057a8e26659bde2"
       }
     },
     {
@@ -250,21 +250,21 @@
         "battle"
       ],
       "save": "none",
-      "version": "1.0.0",
-      "loader": "0.2.0",
+      "version": "1.0.1",
+      "loader": "2.35.0",
       "dependencies": [],
       "loadAfter": [],
       "loadBefore": [],
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/counter-after-guard",
-      "tag": "v1.0.0",
-      "published": "2026-11-18",
+      "tag": "v1.0.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "counter-after-guard-1.0.0.zip",
-        "url": "https://github.com/RQ-Modding/counter-after-guard/releases/download/v1.0.0/counter-after-guard-1.0.0.zip",
-        "size": 4070,
-        "sha256": "56267b45e7510b7f1469cf0895be02e7d63a0dc51d7adb7882034431d484203b"
+        "name": "counter-after-guard-1.0.1.zip",
+        "url": "https://github.com/RQ-Modding/counter-after-guard/releases/download/v1.0.1/counter-after-guard-1.0.1.zip",
+        "size": 4135,
+        "sha256": "5e71b5f436fe3096fdd9ecc34234dccd3f55a9d922c7fd109c9989dfca353a4b"
       }
     },
     {
@@ -479,6 +479,32 @@
       }
     },
     {
+      "id": "lang-pt-br",
+      "name": "Português (Brasil)",
+      "author": "Moru Zerinho6",
+      "description": "Rance Quest Magnum in Brazilian Portuguese, as a language pack: the story, the menus, the items, the skills and RQ MOD's own words. An AI Assisted translation, its review still going on.",
+      "tags": [
+        "interface"
+      ],
+      "save": "none",
+      "version": "1.0.0",
+      "loader": "2.91.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/lang-pt-br",
+      "tag": "v1.0.0",
+      "published": "2026-12-21",
+      "zip": {
+        "name": "lang-pt-br-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/lang-pt-br/releases/download/v1.0.0/lang-pt-br-1.0.0.zip",
+        "size": 3536875,
+        "sha256": "bb79b030568178bb06d3815cc38935cf28bb48432a7f6bbdc0ded7e68ec631b6"
+      }
+    },
+    {
       "id": "loadouts",
       "name": "Loadouts",
       "author": "Moru Zerinho6",
@@ -530,6 +556,33 @@
         "url": "https://github.com/RQ-Modding/loot-preview/releases/download/v1.2.0/loot-preview-1.2.0.zip",
         "size": 5733,
         "sha256": "c70faebe90b700fbd9d150befe3abfecae3be8ad5388ce052554301d0f32d577"
+      }
+    },
+    {
+      "id": "modern-ui",
+      "name": "Modern UI",
+      "author": "Moru Zerinho6",
+      "description": "A modern HUD on a quest's map: the 3D over the whole screen, with the party's cards, the area map and the other panels as lighter pieces round it, and the map across a wide window.",
+      "tags": [
+        "dungeons",
+        "interface"
+      ],
+      "save": "none",
+      "version": "1.0.0",
+      "loader": "2.88.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/modern-ui",
+      "tag": "v1.0.0",
+      "published": "2026-12-21",
+      "zip": {
+        "name": "modern-ui-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/modern-ui/releases/download/v1.0.0/modern-ui-1.0.0.zip",
+        "size": 217524,
+        "sha256": "46fd18c66545007d7b997f229e6450e02de866b692e0eb35925599eeffeaedd1"
       }
     },
     {
@@ -639,6 +692,33 @@
       }
     },
     {
+      "id": "party-figures",
+      "name": "Party Figures",
+      "author": "Moru",
+      "description": "Other playable characters walk the quest map in Rance's place, each as a small figure the size of Rance's.",
+      "tags": [
+        "characters",
+        "dungeons"
+      ],
+      "save": "none",
+      "version": "1.0.0",
+      "loader": "2.89.1",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/party-figures",
+      "tag": "v1.0.0",
+      "published": "2026-12-21",
+      "zip": {
+        "name": "party-figures-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/party-figures/releases/download/v1.0.0/party-figures-1.0.0.zip",
+        "size": 2976218,
+        "sha256": "70a4e188c6ab1373162006bd5ed666314076498172db21660781d03591f17758"
+      }
+    },
+    {
       "id": "pluepet-rare-contract",
       "name": "Pluepet Rare Contract",
       "author": "Moru Zerinho6",
@@ -675,7 +755,7 @@
         "interface"
       ],
       "save": "none",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "loader": "2.17.0",
       "dependencies": [],
       "loadAfter": [],
@@ -683,13 +763,13 @@
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/potential-skill-pages",
-      "tag": "v1.1.0",
-      "published": "2026-11-18",
+      "tag": "v1.1.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "potential-skill-pages-1.1.0.zip",
-        "url": "https://github.com/RQ-Modding/potential-skill-pages/releases/download/v1.1.0/potential-skill-pages-1.1.0.zip",
-        "size": 5416,
-        "sha256": "4f02ee834c68d609bc19939e9418646964ca42b13218fbaf86f7a67618f630ed"
+        "name": "potential-skill-pages-1.1.1.zip",
+        "url": "https://github.com/RQ-Modding/potential-skill-pages/releases/download/v1.1.1/potential-skill-pages-1.1.1.zip",
+        "size": 5736,
+        "sha256": "4348c8d1e049c8aba5ae0c9706bb0327c9e206101f2ae7a966df919e6d3fd2f1"
       }
     },
     {
@@ -727,21 +807,21 @@
         "dungeons"
       ],
       "save": "none",
-      "version": "1.0.0",
-      "loader": "0.2.0",
+      "version": "1.0.1",
+      "loader": "2.35.0",
       "dependencies": [],
       "loadAfter": [],
       "loadBefore": [],
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/recovery-orb-upgrade",
-      "tag": "v1.0.0",
-      "published": "2026-11-18",
+      "tag": "v1.0.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "recovery-orb-upgrade-1.0.0.zip",
-        "url": "https://github.com/RQ-Modding/recovery-orb-upgrade/releases/download/v1.0.0/recovery-orb-upgrade-1.0.0.zip",
-        "size": 4096,
-        "sha256": "2dfebb97bfcbde96b785cb60bec4237a402080013a3cf5384f40837682870e9e"
+        "name": "recovery-orb-upgrade-1.0.1.zip",
+        "url": "https://github.com/RQ-Modding/recovery-orb-upgrade/releases/download/v1.0.1/recovery-orb-upgrade-1.0.1.zip",
+        "size": 4276,
+        "sha256": "3a19738c08c5e599b8da4a349ef0f7380da801f6fa44ec4e008548cf1c124a55"
       }
     },
     {
@@ -807,7 +887,7 @@
         "saves"
       ],
       "save": "stays",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "loader": "2.65.0",
       "dependencies": [],
       "loadAfter": [],
@@ -815,13 +895,13 @@
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/save-profiles",
-      "tag": "v1.3.0",
-      "published": "2026-11-22",
+      "tag": "v1.3.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "save-profiles-1.3.0.zip",
-        "url": "https://github.com/RQ-Modding/save-profiles/releases/download/v1.3.0/save-profiles-1.3.0.zip",
-        "size": 14822,
-        "sha256": "9d8736dfefae2698831ab1a9b836a729aaba52afb360146b9425e4c895a97415"
+        "name": "save-profiles-1.3.1.zip",
+        "url": "https://github.com/RQ-Modding/save-profiles/releases/download/v1.3.1/save-profiles-1.3.1.zip",
+        "size": 14846,
+        "sha256": "00d61197a2376f140c91f24a5c943b3df4111101f135c38a402fefec071fdea3"
       }
     },
     {
@@ -834,21 +914,21 @@
         "skills"
       ],
       "save": "none",
-      "version": "1.0.1",
-      "loader": "1.15.0",
+      "version": "1.0.2",
+      "loader": "2.35.0",
       "dependencies": [],
       "loadAfter": [],
       "loadBefore": [],
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/skill-again-in-shop",
-      "tag": "v1.0.1",
-      "published": "2026-11-18",
+      "tag": "v1.0.2",
+      "published": "2026-12-21",
       "zip": {
-        "name": "skill-again-in-shop-1.0.1.zip",
-        "url": "https://github.com/RQ-Modding/skill-again-in-shop/releases/download/v1.0.1/skill-again-in-shop-1.0.1.zip",
-        "size": 3796,
-        "sha256": "85580db80e579f7a18b1394d0afdaab957082c34c65e80c2525fbf9270e9ed85"
+        "name": "skill-again-in-shop-1.0.2.zip",
+        "url": "https://github.com/RQ-Modding/skill-again-in-shop/releases/download/v1.0.2/skill-again-in-shop-1.0.2.zip",
+        "size": 3935,
+        "sha256": "901d6163f173929af01caf7a3c4e2a9b6b3b836f01a3f95bb6f94b988058ac48"
       }
     },
     {
@@ -913,21 +993,21 @@
         "interface"
       ],
       "save": "none",
-      "version": "1.0.1",
-      "loader": "1.15.0",
+      "version": "1.0.2",
+      "loader": "2.35.0",
       "dependencies": [],
       "loadAfter": [],
       "loadBefore": [],
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/space-standby",
-      "tag": "v1.0.1",
-      "published": "2026-11-18",
+      "tag": "v1.0.2",
+      "published": "2026-12-21",
       "zip": {
-        "name": "space-standby-1.0.1.zip",
-        "url": "https://github.com/RQ-Modding/space-standby/releases/download/v1.0.1/space-standby-1.0.1.zip",
-        "size": 4040,
-        "sha256": "90adb31d394970933f806eea0a77c82c9ae7f29e574a88b7dcee5d906d7aa918"
+        "name": "space-standby-1.0.2.zip",
+        "url": "https://github.com/RQ-Modding/space-standby/releases/download/v1.0.2/space-standby-1.0.2.zip",
+        "size": 4192,
+        "sha256": "1f7af7711af6c4341a15324ec7925224a9f2c796b7960c30060fcfd8822bd523"
       }
     },
     {
@@ -940,7 +1020,7 @@
         "skills"
       ],
       "save": "stays",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "loader": "2.66.0",
       "dependencies": [],
       "loadAfter": [],
@@ -948,13 +1028,13 @@
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/spellblade-knowledge",
-      "tag": "v1.3.0",
-      "published": "2026-11-23",
+      "tag": "v1.3.1",
+      "published": "2026-12-21",
       "zip": {
-        "name": "spellblade-knowledge-1.3.0.zip",
-        "url": "https://github.com/RQ-Modding/spellblade-knowledge/releases/download/v1.3.0/spellblade-knowledge-1.3.0.zip",
-        "size": 9300,
-        "sha256": "fa72c2ee2c30154084b1ebdb79f0748800f9d3eb11c44b13b78d51b5821c981c"
+        "name": "spellblade-knowledge-1.3.1.zip",
+        "url": "https://github.com/RQ-Modding/spellblade-knowledge/releases/download/v1.3.1/spellblade-knowledge-1.3.1.zip",
+        "size": 9354,
+        "sha256": "6b4715dd0b94850f2ecd96f1f6ded92e8548900fd5e2bc9c172db572663dc4d1"
       }
     },
     {
