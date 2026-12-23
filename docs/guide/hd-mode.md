@@ -19,6 +19,10 @@ setting's three values.
 - **A mod's picture made at twice the size**, with `scale = 2`: see
   [Pictures at twice the size](./hd-pictures).
 
+The setting can be turned off and on again at any time, to compare. The text is sharp again at once
+(since loader 2.91.6; before, it stayed soft until the game was started again). Only a screen that was
+opened while the setting was off keeps its soft text, until the game draws that screen again.
+
 ## What stays 1x art
 
 The game's own pictures were made at 1024 by 768. HD mode enlarges each one at its own place with a
