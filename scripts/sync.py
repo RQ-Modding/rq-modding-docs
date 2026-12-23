@@ -5,7 +5,8 @@
 
   docs/reference/      the API reference, generated from the engine's dist/lua/rq.lua by
                        tools/apidoc/rqdoc.py (never edit these pages by hand)
-  docs/changelog.md    the engine's CHANGELOG.md
+  docs/changelog.md    the engine's CHANGELOG.md, each version newer than the catalog's release
+                       (docs/public/mods.json) marked as not released yet
   docs/data/           tables of the game's numbers and rq.ids keys, from the engine's
                        data/ids/ids.json (made by tools/ids/gen_ids.py)
   docs/.vitepress/engine.json   the loader version and engine commit the pages came from
@@ -17,6 +18,7 @@ Standard library only.
 import filecmp
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,18 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
+
+
+def mark_unreleased(log):
+    """The engine's main can be ahead of its last release: says so under each version it has not."""
+    with open(os.path.join(DOCS, "public", "mods.json"), encoding="utf-8") as f:
+        released = tuple(int(n) for n in json.load(f)["engine"]["version"].split("."))
+
+    def mark(m):
+        if tuple(int(n) for n in m.group(1).split(".")) <= released:
+            return m.group(0)
+        return m.group(0) + "\n\n*Not released yet. It is in the source code on GitHub and comes with the next release.*"
+    return re.sub(r"^## (\d+\.\d+\.\d+)$", mark, log, flags=re.M)
 
 
 def generate(engine, out):
@@ -41,7 +55,7 @@ def generate(engine, out):
         log = f.read()
     with open(os.path.join(out, "changelog.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("<!-- Copied from the engine's CHANGELOG.md by scripts/sync.py. Edit it there. -->\n\n")
-        f.write(log.replace("\r\n", "\n"))
+        f.write(mark_unreleased(log.replace("\r\n", "\n")))
 
     subprocess.run([sys.executable, "-I", "-X", "utf8", rqdoc, "json", rq_lua, os.path.join(out, "_model.json")],
                            check=True, stdout=subprocess.DEVNULL)

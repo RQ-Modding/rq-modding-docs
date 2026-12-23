@@ -13,7 +13,7 @@ the [guides](docs/guide/) or the [API reference](docs/reference/index.md).
 | --- | --- | --- |
 | `docs/guide/`, `docs/index.md`, `docs/roadmap.md` | Written here | Here |
 | `docs/reference/` | Generated from the engine's `dist/lua/rq.lua` (LuaLS annotations) by its `tools/apidoc/rqdoc.py` | In the engine, then run `npm run sync` |
-| `docs/changelog.md` | A copy of the engine's `CHANGELOG.md` | In the engine, then run `npm run sync` |
+| `docs/changelog.md` | A copy of the engine's `CHANGELOG.md`, with each version newer than the last release in `mods.json` marked as not released yet | In the engine, then run `npm run sync`. After a release, `npm run catalog` first, then `npm run sync`, which takes the mark away |
 | `docs/public/schemas/mod.schema.json` | Written here, from the engine's manifest reader | Here, when `mod.json` gains a field |
 | `catalog/listed.json` | The mods the Mods page lists, each at its checked version ([catalog/README.md](catalog/README.md)) | Here |
 | `docs/public/mods.json` | Written by `scripts/catalog.py` from `listed.json` and GitHub; the Download and Mods pages and RQ Manager read it | Run `npm run catalog` |
