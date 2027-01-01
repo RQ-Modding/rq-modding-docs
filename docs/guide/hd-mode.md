@@ -14,6 +14,10 @@ setting's three values.
   game puts it at 1x. A mod's HUD text, `rq.sprite`'s text and the kit's pages in the game's font
   are drawn so too. The numbers the game draws from pictures of digits stay 1x art. On a
   2048 by 1536 window (twice the game's size) each letter is the font's own, one pixel to one.
+- **The small portraits:** a fight's turn order cards, the faces in Rance Castle's list, the character
+  cards and the other pictures the game makes smaller. Since loader 2.91.7 each is made from the full
+  portrait at twice the size it has on the screen, so it shows more of the face than the original
+  game can.
 - **The 3D:** a fight's field and a quest's map, at the window's pixels, as **3D Only** draws them.
 - **The game's fades and the screen's shake** are drawn at the window's size too.
 - **A mod's picture made at twice the size**, with `scale = 2`: see
@@ -21,7 +25,9 @@ setting's three values.
 
 The setting can be turned off and on again at any time, to compare. The text is sharp again at once
 (since loader 2.91.6; before, it stayed soft until the game was started again). Only a screen that was
-opened while the setting was off keeps its soft text, until the game draws that screen again.
+opened while the setting was off keeps its soft text, until the game draws that screen again. In
+the same way, a portrait made while it was off stays as the original game draws it until the game
+makes its card again.
 
 ## What stays 1x art
 
@@ -53,10 +59,10 @@ a second with each value):
 Everything costs less than 3D Only, which draws the scene twice into two layers to put the 3D at the
 window's size.
 
-The text at twice its size takes at most 64 MB of the GPU's memory (a few MB on most screens; past the
-cap a new picture's text stays at 1x) and its glyphs at most 16 MB; a mod's pictures at twice the size
-at most 128 MB. The game's speed is the same: a still screen draws no frame of its own, and the frames
-a moving screen draws take a little more of the GPU.
+The text and the small portraits at twice their size take at most 64 MB of the GPU's memory
+(a few MB on most screens; past the cap a new picture's text stays at 1x) and the text's glyphs at
+most 16 MB; a mod's pictures at twice the size at most 128 MB. The game's speed is the same: a still
+screen draws no frame of its own, and the frames a moving screen draws take a little more of the GPU.
 
 ## For a mod
 
@@ -68,8 +74,8 @@ before. What a mod can read:
   frame) and `hd_w`, `hd_h` (its size, the window's view).
 - `rq.debug.stats()`: `hd_ms` (the second drawing's CPU time), `hd_frames`, `hd_fallbacks` (frames
   that showed the 1x picture while HD mode was wanted), `hd_texts` and `hd_text_mb` (the game's
-  pictures holding their text at 2x), `hd_pictures` and `hd_picture_mb` (a mod's pictures at 2x). F3's
-  Rendering Stats shows the time and the text.
+  pictures holding their text at 2x, and its small portraits), `hd_pictures` and `hd_picture_mb` (a
+  mod's pictures at 2x). F3's Rendering Stats shows the time and the text.
 - `rq.ui.shot(path, { window = true, game = path2 })` saves the window as shown and the game's
   picture of the same frame.
 
