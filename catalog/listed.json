@@ -7,7 +7,7 @@
     { "repo": "RQ-Modding/aten-gnu-qol", "version": "1.0.0", "tags": ["characters"], "save": "stays" },
     { "repo": "RQ-Modding/athena-qol", "version": "1.1.0", "tags": ["characters", "skills"], "save": "stays" },
     { "repo": "RQ-Modding/better-elemental-knowledge", "version": "1.0.0", "tags": ["skills"], "save": "stays" },
-    { "repo": "RQ-Modding/better-explained", "version": "1.1.0", "tags": ["skills", "interface"], "save": "none" },
+    { "repo": "RQ-Modding/better-explained", "version": "1.2.0", "tags": ["skills", "interface"], "save": "none" },
     { "repo": "RQ-Modding/binoculars", "version": "1.2.5", "tags": ["items", "dungeons"], "save": "stays" },
     { "repo": "RQ-Modding/camera-zoom", "version": "1.2.0", "tags": ["dungeons", "interface"], "save": "none" },
     { "repo": "RQ-Modding/chest-safe-luck", "version": "1.0.1", "tags": ["dungeons"], "save": "none" },

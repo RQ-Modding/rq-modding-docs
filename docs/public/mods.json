@@ -144,7 +144,7 @@
         "interface"
       ],
       "save": "none",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "loader": "2.44.0",
       "dependencies": [],
       "loadAfter": [],
@@ -152,13 +152,13 @@
       "conflicts": [],
       "license": "MIT",
       "repo": "https://github.com/RQ-Modding/better-explained",
-      "tag": "v1.1.0",
-      "published": "2026-11-18",
+      "tag": "v1.2.0",
+      "published": "2027-01-01",
       "zip": {
-        "name": "better-explained-1.1.0.zip",
-        "url": "https://github.com/RQ-Modding/better-explained/releases/download/v1.1.0/better-explained-1.1.0.zip",
-        "size": 5762,
-        "sha256": "cb16585fc2e39905354df1cdfa2ffbe307473c752335681973aba1c698e00532"
+        "name": "better-explained-1.2.0.zip",
+        "url": "https://github.com/RQ-Modding/better-explained/releases/download/v1.2.0/better-explained-1.2.0.zip",
+        "size": 7072,
+        "sha256": "ca137db46261f73850f681cdd8c4a898f055b8e9e4f33c84b51bc6f052675352"
       }
     },
     {
