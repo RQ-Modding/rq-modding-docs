@@ -348,6 +348,9 @@ rq.skill.form_of(THRUST, rq.ids.skill.MELEE_ATTACK_1)
   list), so the list they read shows the forms the game and the mods pick. A try's character is
   put back after: `on_recalc` gets `preview` true there (and `on_offer`'s ctx `preview`), so a
   callback that writes anything else, such as a store or a log, skips it.
+- When the player takes the mod out, each row that holds a form is the base's again after the save
+  loads, with its uses, its purchase record and its hotbar place (loader 2.92.0). For a brawler a Melee
+  Attack is a Strike Attack.
 
 ```lua
 rq.chara.on_recalc(function(iic, preview)

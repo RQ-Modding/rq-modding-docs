@@ -22,7 +22,9 @@ sounds, data) inside the folder.
 ## Changes to a save
 
 Say in the README when the mod writes to the save: characters it recruits, items it gives, quests it
-unlocks. Those stay in the save after the mod is removed. Values in `rq.savedata` stay in a file
+unlocks. Those stay in the save after the mod is removed. A skill of the mod's stays as a line with its
+name and "(missing)", which gives its points back when it is removed
+([When the mod is taken out](./combat#when-the-mod-is-taken-out)). Values in `rq.savedata` stay in a file
 beside each save (`RanceQuestMagnum_030.rqmod.json`) and those in `rq.store` in `rqmod-store.json`
 in the save profile; the game ignores both without the mod, and the loader keeps a removed mod's
 `rq.savedata` in case it comes back.

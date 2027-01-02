@@ -13,6 +13,12 @@ A skill number belongs to the mod that defined it first (since 2.71.0): the same
 again, which replaces its definition, but another mod's `define` of it, or of a text id whose
 number it is, raises an error naming both mods. Before, the second definition overwrote the first.
 
+RQ MOD remembers the skills mods define, by number, for every save on the PC (since 2.92.0). When a
+save holds one that no mod defines any more, its row reads "Jujutsu (missing)" and names the mod,
+does nothing, and gives back every point paid for it when the player erases it. A row that was a
+form of a game attack (`form_of`) is that attack again after the save loads. With the mod back the
+skill is its own again. `get`'s `missing` tells a mod about one. A mod has nothing to do for this.
+
 Since 2.35.0 each call places the hooks it needs the first time (`rq.skill.install`): before, a
 `define` or `patch` without it was never applied, and `get` gave empty names.
 
@@ -56,7 +62,7 @@ call's error there when it cannot. Calling it still does no harm.
 rq.skill.get(id) -> rq.SkillInfo
 ```
 
-`since 0.2.0` `changed 0.5.0`
+`since 0.2.0` `changed 0.5.0` `changed 2.92.0`
 
 Returns a skill's fields.
 
@@ -69,6 +75,8 @@ Returns a skill's fields.
 | `info` | [`rq.SkillInfo`](../types/rq.SkillInfo.md) | The fields. |
 
 > Changed in 0.5.0: Every field `rq.skill.patch` takes; text ids.
+
+> Changed in 2.92.0: `missing`, for a skill whose mod is missing.
 
 ### rq.skill.define
 
@@ -167,7 +175,7 @@ It wraps `compSkill`.
 rq.skill.form_of(skill, base)
 ```
 
-`since 2.66.0`
+`since 2.66.0` `changed 2.92.0`
 
 Declares that two skills are forms of one skill: one takes the other's place in a character's
 row, keeping its uses or rank, its purchase record and its hotbar place.
@@ -188,6 +196,9 @@ The loader reads the families where a row is matched to a skill:
 
 Which form a row shows stays the recalculation's choice (the game's and the mods' `on_recalc`).
 The game's checks for a skill (`rq.chara.rank`, `max_uses`, `on_has_skill`) still go by number.
+
+When the mod is missing, a row left as its form is the base's again after a save loads (since 2.92.0),
+a Strike Attack for a brawler whose base is a Melee Attack.
 
 Raises an error for a number outside 1 to 1000, or a skill given as a form of itself. While the mods
 load the game's skill table is empty, so only the range is checked; a mod's skill is the number
@@ -210,6 +221,8 @@ end)
 | --- | --- | --- |
 | `skill` | `integer` | The skill number of the form. |
 | `base` | `integer` | The skill number whose place it takes. |
+
+> Changed in 2.92.0: The base is the attack a row goes back to when the mod is missing.
 
 See also: [`rq.skill.forms`](rq.skill.md#rqskillforms)
 

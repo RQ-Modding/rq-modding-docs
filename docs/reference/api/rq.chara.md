@@ -1641,7 +1641,7 @@ The engine then recalculates and heals the character. Up to 512 callbacks in all
 rq.chara.on_forget(fn) -> fun()
 ```
 
-`since 0.4.0` `changed 0.23.0` `changed 2.45.0` `changed 2.48.0` `changed 2.51.0` `changed 2.52.0` `changed 2.91.8`
+`since 0.4.0` `changed 0.23.0` `changed 2.45.0` `changed 2.48.0` `changed 2.51.0` `changed 2.52.0` `changed 2.91.8` `changed 2.92.0`
 
 Calls `fn` before a skill row is emptied, to give skill points back.
 
@@ -1653,6 +1653,9 @@ erasures the player chose (the skill window's ERASE, and a mod's `rq.chara.forge
 mod's own; `caller` names the AIN function, or "lua". `kept` tells a Boost whose effect the
 character keeps once it is erased (`rq.chara.boosts`), so its points were not lost. Up to 512
 callbacks in all.
+
+For a skill whose mod is missing (`rq.SkillInfo.missing`) RQ MOD gives back the whole purchase
+record itself when the player erases it: the callbacks run, and the points they return are left out.
 
 ```lua
 -- Half the points back for each erasure the player chose.
@@ -1680,6 +1683,8 @@ end)
 > Changed in 2.52.0: `n` and `preview`; `rq.chara.forget_points` calls the callbacks with `preview`.
 
 > Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
+> Changed in 2.92.0: The points returned for a skill whose mod is missing are left out.
 
 ### rq.chara.on_learn
 

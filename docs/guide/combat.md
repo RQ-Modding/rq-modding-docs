@@ -349,6 +349,23 @@ rq.skill.define({ id = "mymod:drain", kind = "special", name = "Drain", target =
 `ctx.user` and `ctx.target` are roster slots, and `ctx.side` the user's side. The skill's `ef` and
 its own Flash file are in [Animations](./animations#a-skills-own-effect).
 
+### When the mod is taken out
+
+A skill is a number in the save, and it stays there when the player takes your mod out. RQ MOD
+remembers the name of every skill a mod defines (loader 2.92.0), so the character keeps a line that
+says what it was:
+
+- The line reads "Drain (missing)", and its text names your mod. It does nothing, and a fight does not
+  offer it.
+- Removing the line in the skill window gives back every point paid for it.
+- A row your mod turned into an attack of its own is the game's attack again after the save loads, when
+  the mod said which one with [`rq.skill.form_of`](./game-state#forms-of-a-skill).
+- With the mod back, everything is as it was.
+
+Your mod has nothing to do for this, as long as its skills keep their text ids: a new id is a new
+number, and the old one is then a skill your mod no longer has. `rq.skill.get(no).missing` is the id of
+the missing mod, for a mod that lists skills.
+
 ## Not yet
 
 These are on the [Roadmap](../roadmap.md):

@@ -56,6 +56,10 @@ Each change asks first when it does more than you clicked:
 
 Restart the game after a change: mods load when the game starts.
 
+A character who learned a skill from a mod you turned off or removed keeps a line such as "Jujutsu
+(missing)" (from RQ MOD 2.92.0). It does nothing. Put the mod back and it works again, or remove the
+line in the skill window to get its skill points back.
+
 ## What is newer, in the game
 
 Each time RQ Manager reads the list (when its window opens, at **Try again**, and with each
