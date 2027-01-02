@@ -1,13 +1,13 @@
 # rq.combat
 
-`since 0.2.0`
+`since 0.2.0` `changed 2.91.8`
 
 Changes physical damage, accuracy and criticals.
 
 Physical attacks keep the game's own path: defense, variance, cap, then the usual multipliers. Lua
 can replace the attack before defense, scale the final damage, add to the hit chance at the same
 place as the game's own -5 and -10 for some skills, and force or deny a critical. The callbacks
-hold up to 16 each, and the first one places the hooks (`rq.combat.install`, needed before 2.35.0).
+hold up to 512 each, and the first one places the hooks (`rq.combat.install`, needed before 2.35.0).
 
 They also run when the game works out the battle forecast, so the forecast shows what they
 change; `ctx.forecast` is then true (since 2.26.0), and a callback that counts hits or rolls dice

@@ -95,13 +95,13 @@ Keeps a number for this session.
 rq.chest.on_attempt(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.91.8`
 
 Calls `fn` just before a red chest rolls, to set the chance.
 
 Each callback sees the percent the one before left in `info.pct`; nil keeps it. With no callback the
 chance is `info.base_pct`, not 100. The chance is written to `成功確率` and to the "(N% chance to
-disarm)" line before that choice shows. Up to 16 callbacks. The first call patches the roll.
+disarm)" line before that choice shows. Up to 512 callbacks. The first call patches the roll.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -117,17 +117,19 @@ disarm)" line before that choice shows. Up to 16 callbacks. The first call patch
 
 > Changed in 2.35.0: Patches the roll itself; before, it needed `rq.chest.install`.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 ### rq.chest.on_result
 
 ```lua
 rq.chest.on_result(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.91.8`
 
 Calls `fn` after a red chest rolled.
 
-Up to 16 callbacks. The first call patches the roll.
+Up to 512 callbacks. The first call patches the roll.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -142,3 +144,5 @@ Up to 16 callbacks. The first call patches the roll.
 > Changed in 0.23.0: Returns a remover.
 
 > Changed in 2.35.0: Patches the roll itself; before, it needed `rq.chest.install`.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.

@@ -619,14 +619,14 @@ See also: [`rq.quests.run`](rq.quests.md#rqquestsrun)
 rq.quests.on_clear(fn) -> fun()
 ```
 
-`since 0.7.0` `changed 0.23.0` `changed 2.41.0`
+`since 0.7.0` `changed 0.23.0` `changed 2.41.0` `changed 2.91.8`
 
 Registers a function that runs when a quest is cleared.
 
 It runs only for a clean clear, not for an abandon, an escape or a defeat, at the end of the game's
 `クエスト終了処理／クリアフラグ` (wrapped the first time this is used). Characters recruited with
 `rq.chara.recruit` and quests opened with `rq.quests.unlock` in the callback join the game's "new
-this run" lists, so the victory screen shows them. Up to 16 callbacks; an error in one is written to
+this run" lists, so the victory screen shows them. Up to 512 callbacks; an error in one is written to
 the log.
 
 | Parameter | Type | Description |
@@ -641,6 +641,8 @@ the log.
 
 > Changed in 2.41.0: The ctx has `id` for a mod's quest.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 See also: [`rq.quests.on_end`](rq.quests.md#rqquestson_end)
 
 ### rq.quests.on_end
@@ -649,11 +651,11 @@ See also: [`rq.quests.on_end`](rq.quests.md#rqquestson_end)
 rq.quests.on_end(fn) -> fun()
 ```
 
-`since 0.9.0` `changed 0.23.0` `changed 2.41.0`
+`since 0.9.0` `changed 0.23.0` `changed 2.41.0` `changed 2.91.8`
 
 Registers a function that runs when a quest ends, however it ends.
 
-It runs at the start of the game's `クエスト終了処理` (wrapped the first time this is used). Up to 16
+It runs at the start of the game's `クエスト終了処理` (wrapped the first time this is used). Up to 512
 callbacks; an error in one is written to the log.
 
 ```lua
@@ -673,6 +675,8 @@ end)
 > Changed in 0.23.0: Returns a remover.
 
 > Changed in 2.41.0: The ctx has `id` for a mod's quest.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
 
 See also: [`rq.quests.on_clear`](rq.quests.md#rqquestson_clear)
 

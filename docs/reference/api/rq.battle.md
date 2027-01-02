@@ -1,11 +1,11 @@
 # rq.battle
 
-`since 0.2.0`
+`since 0.2.0` `changed 2.91.8`
 
 Hooks into fights: events, ally skill select, marks and buffs on the cards, faces, states, drops,
 and scripted fights.
 
-Each call places the hooks it needs the first time; most events hold up to 16 callbacks. Only
+Each call places the hooks it needs the first time; most events hold up to 512 callbacks. Only
 `set_state` needs a call first, `rq.battle.install_states`, since it changes the game's rules.
 
 A card goes by battle number: 1 to 5 are the ally ranks, 11 to 15 the enemy ranks. Characters are
@@ -1780,13 +1780,13 @@ See also: [`rq.battle.on_use`](rq.battle.md#rqbattleon_use), [`rq.monster.edit`]
 rq.battle.on_hp(fn) -> fun()
 ```
 
-`since 1.12.0`
+`since 1.12.0` `changed 2.91.8`
 
 Calls `fn` in a fight each time a character's HP changes.
 
 Damage, healing, revival and a mod's `rq.chara.set` all count, for allies and enemies. It also runs
 once with `first = true` when a character is first seen on a card, so one callback can set the
-first face too. HP is read once a frame, so two changes in one frame come as one. Up to 64
+first face too. HP is read once a frame, so two changes in one frame come as one. Up to 512
 callbacks.
 
 | Parameter | Type | Description |
@@ -1796,6 +1796,8 @@ callbacks.
 | Returns | Type | Description |
 | --- | --- | --- |
 | `remove` | `fun()` | Removes this callback. |
+
+> Changed in 2.91.8: Up to 512 callbacks, 64 before.
 
 ### rq.battle.on_shown
 

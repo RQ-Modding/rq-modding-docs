@@ -40,7 +40,7 @@ Field names are case sensitive: `loadAfter`, not `load_after`.
 
 ## Load order
 
-The engine loads up to 64 mods. For each start it:
+The engine loads up to 256 mods (64 before 2.91.8). For each start it:
 
 1. Reads every folder in `mods` that has a `mod.json` and an `init.lua`.
 2. Skips a mod whose `id` another folder already took, whose `loader` is newer than the running one
@@ -64,8 +64,10 @@ Every mod that is skipped has a line in `logs\rqmod.log`:
 | `skip cycle: <id>, <id>` | These mods wait on each other. |
 | `skip <folder>: bad mod.json` | Not valid JSON, empty, or over 64 KB. |
 | `skip <id>: no init.lua` | The folder has no `init.lua`. |
+| `skip <id>: RQ MOD loads at most 256 mods` | 256 mods were read before this one. Folders are read in alphabetical order. |
 
-Loaded mods are listed as `Loading <id> priority <n>`, in load order.
+Loaded mods are listed as `Loading <id> priority <n>`, in load order. A player sees the mods that did
+not load, each with its reason, on the RQ MOD page in the Mods tab of the game's Config screen.
 
 ## Load order and callbacks
 

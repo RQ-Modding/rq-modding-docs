@@ -55,11 +55,11 @@ Raises an error when the AIN is not loaded or the patch cannot be placed.
 rq.counter.on_guard_counter(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.91.8`
 
 Calls `fn` when the game would clear the Counter rate after Ally Guard.
 
-One callback returning true keeps the rate. With no callback, the game's rule stays. Up to 16
+One callback returning true keeps the rate. With no callback, the game's rule stays. Up to 512
 callbacks in all. The first call places the patch.
 
 | Parameter | Type | Description |
@@ -75,5 +75,7 @@ callbacks in all. The first call places the patch.
 > Changed in 0.23.0: Returns a remover.
 
 > Changed in 2.35.0: Places the patch itself; before, it needed `rq.counter.install`.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
 
 See also: [`rq.combat.on_counter`](rq.combat.md#rqcombaton_counter)

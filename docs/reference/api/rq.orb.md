@@ -223,12 +223,12 @@ as they are, as the game's party heals do.
 rq.orb.on_heal(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.91.8`
 
 Calls `fn` when the spring heals, in place of the game's party heal.
 
 Every callback runs, so two mods that heal both heal. The game's heal runs only with no callback, or
-when all of them failed. Up to 16 callbacks.
+when all of them failed. Up to 512 callbacks.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -241,3 +241,5 @@ when all of them failed. Up to 16 callbacks.
 > Changed in 0.14.0: Every mod's callback runs.
 
 > Changed in 0.23.0: Returns a remover.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.

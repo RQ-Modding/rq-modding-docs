@@ -250,11 +250,11 @@ local key = family[1]  -- the lowest number: one key for the whole family
 rq.skill.on_describe(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.91.8`
 
 Calls `fn` for a skill's hover text, to rewrite it.
 
-Each callback gets the text the one before left. Up to 16 callbacks.
+Each callback gets the text the one before left. Up to 512 callbacks.
 
 ```lua
 rq.skill.on_describe(function(no, text)
@@ -276,3 +276,5 @@ end)
 > Changed in 0.23.0: Returns a remover.
 
 > Changed in 2.35.0: Wraps the hover text itself; before, it needed `rq.skill.install`.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.

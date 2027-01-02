@@ -1541,11 +1541,11 @@ See also: [`rq.chara.add_exp`](rq.chara.md#rqcharaadd_exp)
 rq.chara.on_recalc(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.66.0`
+`since 0.2.0` `changed 0.14.0` `changed 0.23.0` `changed 2.35.0` `changed 2.66.0` `changed 2.91.8`
 
 Calls `fn` after the game recalculates a character (`Ｃ再計算`).
 
-Up to 16 callbacks in all.
+Up to 512 callbacks in all.
 
 The loader also recalculates inside its tries (`rq.chara.learnable`'s `after`, `rq.chara.price`),
 on a character it puts back after: `preview` is true there. Whatever `fn` changes on the character
@@ -1573,18 +1573,20 @@ end)
 
 > Changed in 2.66.0: The second argument, `preview`.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 ### rq.chara.on_offer
 
 ```lua
 rq.chara.on_offer(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.13.0` `changed 0.23.0` `changed 2.66.0`
+`since 0.2.0` `changed 0.13.0` `changed 0.23.0` `changed 2.66.0` `changed 2.91.8`
 
 Calls `fn` after the game filled a character's skill buy list, to add rows.
 
 `fn` returns nil, one `rq.Offer`, or a list of them. Each row goes through the game's own level
-check (`スキルレベル制限表示`). Up to 16 callbacks in all. Since 2.35.0 it places its hook itself.
+check (`スキルレベル制限表示`). Up to 512 callbacks in all. Since 2.35.0 it places its hook itself.
 A list made inside one of the loader's tries has `ctx.preview` true.
 
 ```lua
@@ -1607,17 +1609,19 @@ end)
 
 > Changed in 2.66.0: `ctx.preview`.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 ### rq.chara.on_create
 
 ```lua
 rq.chara.on_create(fn) -> fun()
 ```
 
-`since 0.4.0` `changed 0.23.0`
+`since 0.4.0` `changed 0.23.0` `changed 2.91.8`
 
 Calls `fn` after any character is created (`Ｃ生成`), base game or mod.
 
-The engine then recalculates and heals the character. Up to 16 callbacks in all.
+The engine then recalculates and heals the character. Up to 512 callbacks in all.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -1629,13 +1633,15 @@ The engine then recalculates and heals the character. Up to 16 callbacks in all.
 
 > Changed in 0.23.0: Returns a remover.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 ### rq.chara.on_forget
 
 ```lua
 rq.chara.on_forget(fn) -> fun()
 ```
 
-`since 0.4.0` `changed 0.23.0` `changed 2.45.0` `changed 2.48.0` `changed 2.51.0` `changed 2.52.0`
+`since 0.4.0` `changed 0.23.0` `changed 2.45.0` `changed 2.48.0` `changed 2.51.0` `changed 2.52.0` `changed 2.91.8`
 
 Calls `fn` before a skill row is emptied, to give skill points back.
 
@@ -1645,7 +1651,7 @@ else. `player` tells the
 erasures the player chose (the skill window's ERASE, and a mod's `rq.chara.forget` with
 `player = true`) from the game's other removals (its recalculation, the story, the reset) and a
 mod's own; `caller` names the AIN function, or "lua". `kept` tells a Boost whose effect the
-character keeps once it is erased (`rq.chara.boosts`), so its points were not lost. Up to 16
+character keeps once it is erased (`rq.chara.boosts`), so its points were not lost. Up to 512
 callbacks in all.
 
 ```lua
@@ -1672,6 +1678,8 @@ end)
 > Changed in 2.51.0: `player` and `mod`.
 
 > Changed in 2.52.0: `n` and `preview`; `rq.chara.forget_points` calls the callbacks with `preview`.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
 
 ### rq.chara.on_learn
 

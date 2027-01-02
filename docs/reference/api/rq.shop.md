@@ -272,11 +272,11 @@ See also: [`rq.shop.donations`](rq.shop.md#rqshopdonations)
 rq.shop.on_stock(fn) -> fun()
 ```
 
-`since 0.2.0` `changed 0.9.0` `changed 0.23.0` `changed 2.35.0`
+`since 0.2.0` `changed 0.9.0` `changed 0.23.0` `changed 2.35.0` `changed 2.91.8`
 
 Registers a function that runs after the game refills the shop's stock.
 
-It runs on every shop open. Up to 16 callbacks. An error in a callback is written to the log and the
+It runs on every shop open. Up to 512 callbacks. An error in a callback is written to the log and the
 others still run.
 
 | Parameter | Type | Description |
@@ -293,6 +293,8 @@ others still run.
 
 > Changed in 2.35.0: Wraps the shop itself; before `rq.shop.install` it never ran.
 
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
+
 See also: [`rq.shop.stock`](rq.shop.md#rqshopstock)
 
 ### rq.shop.on_buy
@@ -301,13 +303,13 @@ See also: [`rq.shop.stock`](rq.shop.md#rqshopstock)
 rq.shop.on_buy(fn) -> fun()
 ```
 
-`since 0.9.0` `changed 0.23.0` `changed 2.49.0`
+`since 0.9.0` `changed 0.23.0` `changed 2.49.0` `changed 2.91.8`
 
 Registers a function that runs after each Frostbuy purchase.
 
 It wraps the end of `T_Shop@buyItem` the first time it is used, so it needs no `install`. It runs
 for `rq.item.buy` too, so a mod's purchase counts as the player's drag. Use it to count purchases,
-and raise the next price in `on_stock`. Up to 16 callbacks; an error in one is written to the log.
+and raise the next price in `on_stock`. Up to 512 callbacks; an error in one is written to the log.
 
 ```lua
 rq.shop.on_buy(function(ctx)
@@ -326,6 +328,8 @@ end)
 > Changed in 0.23.0: Returns a remover.
 
 > Changed in 2.49.0: Runs for `rq.item.buy` too.
+
+> Changed in 2.91.8: Up to 512 callbacks, 16 before.
 
 ### rq.shop.on_can_buy
 
