@@ -1,7 +1,7 @@
 {
   "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/catalog.schema.json",
   "format": 1,
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "manager": {
     "version": "1.1.0",
     "tag": "v1.1.0",
@@ -53,6 +53,60 @@
         "url": "https://github.com/RQ-Modding/am-qol/releases/download/v1.0.0/am-qol-1.0.0.zip",
         "size": 3407,
         "sha256": "4532e9bfa007b0aba8d2da059ba182f54e897fff913cb86d5d7bacc5445e581e"
+      }
+    },
+    {
+      "id": "arlcoate-qol",
+      "name": "Arlcoate QoL",
+      "author": "Moru Zerinho6",
+      "description": "Arlcoate is the bait: an enemy that attacks her takes a critical from the next physical hit.",
+      "tags": [
+        "characters",
+        "battle"
+      ],
+      "save": "stays",
+      "version": "1.0.0",
+      "loader": "2.46.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/arlcoate-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "arlcoate-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/arlcoate-qol/releases/download/v1.0.0/arlcoate-qol-1.0.0.zip",
+        "size": 4510,
+        "sha256": "ff37af20cdb303198400470935f8dfebab328abd99a13812de3a120b16426f79"
+      }
+    },
+    {
+      "id": "atago-qol",
+      "name": "Atago QoL",
+      "author": "Moru Zerinho6",
+      "description": "One on the house: with Atago, each new area gives the party a use of its basic attacks back.",
+      "tags": [
+        "characters",
+        "dungeons"
+      ],
+      "save": "stays",
+      "version": "1.0.0",
+      "loader": "2.63.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/atago-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "atago-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/atago-qol/releases/download/v1.0.0/atago-qol-1.0.0.zip",
+        "size": 4528,
+        "sha256": "82ad1e09c9040a0f8832f4dbc0a1614aa09f0ffc1e33202c71be6cec5b539415"
       }
     },
     {
@@ -239,6 +293,33 @@
         "url": "https://github.com/RQ-Modding/chest-safe-luck/releases/download/v1.0.1/chest-safe-luck-1.0.1.zip",
         "size": 4146,
         "sha256": "2d955f8a00cd969c3e157916bfd6e154f4d1141b01f831641057a8e26659bde2"
+      }
+    },
+    {
+      "id": "civilians-qol",
+      "name": "Civilians QoL",
+      "author": "Moru Zerinho6",
+      "description": "Civilians can buy more uses of Melee Attack 1, for 2 skill points each.",
+      "tags": [
+        "characters",
+        "skills"
+      ],
+      "save": "none",
+      "version": "1.0.0",
+      "loader": "2.46.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/civilians-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "civilians-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/civilians-qol/releases/download/v1.0.0/civilians-qol-1.0.0.zip",
+        "size": 3725,
+        "sha256": "cd4e0566315f24c6c057de088be920f353831cf99152e87525053e0f19788ccd"
       }
     },
     {
@@ -667,6 +748,60 @@
       }
     },
     {
+      "id": "meg-qol",
+      "name": "Meg QoL",
+      "author": "Moru Zerinho6",
+      "description": "Meg is a miko of sorts: a small heal, and allies who fell in a won battle stay in the party.",
+      "tags": [
+        "characters",
+        "skills"
+      ],
+      "save": "stays",
+      "version": "1.0.0",
+      "loader": "2.46.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/meg-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "meg-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/meg-qol/releases/download/v1.0.0/meg-qol-1.0.0.zip",
+        "size": 4699,
+        "sha256": "fe50a793bfc4d1a3eb8047ae77b23160e54423cfa19f37e03cab37a1c5980137"
+      }
+    },
+    {
+      "id": "merim-qol",
+      "name": "Merim QoL",
+      "author": "Moru Zerinho6",
+      "description": "Merim finds the silver lining of every trap: gold.",
+      "tags": [
+        "characters",
+        "dungeons"
+      ],
+      "save": "stays",
+      "version": "1.0.0",
+      "loader": "2.63.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/merim-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "merim-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/merim-qol/releases/download/v1.0.0/merim-qol-1.0.0.zip",
+        "size": 4707,
+        "sha256": "5f69ba917158cd5d2ac742651eaf9ceb37ddb2b1b85220b2c1b204b527664a38"
+      }
+    },
+    {
       "id": "modern-ui",
       "name": "Modern UI",
       "author": "Moru Zerinho6",
@@ -905,6 +1040,33 @@
         "url": "https://github.com/RQ-Modding/potential-skill-pages/releases/download/v1.1.1/potential-skill-pages-1.1.1.zip",
         "size": 5736,
         "sha256": "4348c8d1e049c8aba5ae0c9706bb0327c9e206101f2ae7a966df919e6d3fd2f1"
+      }
+    },
+    {
+      "id": "prima-qol",
+      "name": "Prima QoL",
+      "author": "Moru Zerinho6",
+      "description": "Everything is in Prima's kit: medicine that heals twice as much, and First Aid once per battle for an ally about to fall.",
+      "tags": [
+        "characters",
+        "skills"
+      ],
+      "save": "stays",
+      "version": "1.0.0",
+      "loader": "2.55.0",
+      "dependencies": [],
+      "loadAfter": [],
+      "loadBefore": [],
+      "conflicts": [],
+      "license": "MIT",
+      "repo": "https://github.com/RQ-Modding/prima-qol",
+      "tag": "v1.0.0",
+      "published": "2027-01-02",
+      "zip": {
+        "name": "prima-qol-1.0.0.zip",
+        "url": "https://github.com/RQ-Modding/prima-qol/releases/download/v1.0.0/prima-qol-1.0.0.zip",
+        "size": 5774,
+        "sha256": "8d4bbb0b5f5b00b0dd49d6797a06d1d3f7e1da88a0c8c57d9814d6b52e4c7559"
       }
     },
     {
